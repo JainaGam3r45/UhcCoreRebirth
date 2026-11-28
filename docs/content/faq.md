@@ -156,6 +156,31 @@ such as item type, amount, display name, lore, enchantments etc.
 
 [flattening]: https://minecraft.fandom.com/wiki/Java_Edition_1.13/Flattening
 
+## How can I change the items the plugin gives to players?
+
+Use the `lobby-items` section of config.yml. It has one entry for each item
+that opens a menu or does something: `kit-selection`, `scenario-viewer`,
+`team-selection` (the team menu), `team-list`, `craft-book` (custom crafts),
+`bungee-return` and `compass` (the playing compass, given when the game
+starts). Each one takes `enabled`, `slot` (0 to 35, the hotbar is 0-8),
+`material`, `name`, `lore`, `glow`, `hide-attributes` and
+`custom-model-data`. Without any of them the items are the same ones the
+plugin always gave: the first free hotbar slot (the bungee return keeps slot 8),
+the usual materials and the text of your lang.yml. An item that has nothing to
+do, like the team menu in a solo game, is skipped whatever you set here. A value
+that doesn't work is reported in the console and only that value goes back to
+its default. `/uhccore reload` hands the items out again to the players
+waiting in the lobby, the compass and the craft book of a running game stay as
+they were.
+
+Two items that can be in the inventory together can't share a slot, the later
+one in the config goes to the first free slot and the console says so. Two items
+that look exactly the same can't be told apart on a click either, the later one
+goes back to its default look.
+
+The gray "UHC Item" line always stays on top of the lore, it is how the plugin
+knows the item is its own and can't be dropped or moved.
+
 ## Why is my config/kit/craft not working or missing?
 
 The most likely reason is that you have a syntax error in your YAML file,
