@@ -47,7 +47,8 @@ public enum GameItem{
 
 	UNKNOWN(UniversalMaterial.AIR);
 
-	private static final String LORE_PREFIX = ChatColor.DARK_GRAY + "UHC Item";
+	// Also the marker that makes an item a game item (see isGameItem), so it always stays on the lore of the openers.
+	static final String LORE_PREFIX = ChatColor.DARK_GRAY + "UHC Item";
 	public static final GameItem[] LOBBY_ITEMS = new GameItem[]{
 			TEAM_LIST,
 			TEAM_SELECTION,
@@ -64,6 +65,11 @@ public enum GameItem{
 	}
 
 	public ItemStack getItem(){
+		ItemStack configured = OpenerItems.newIcon(this);
+		if (configured != null){
+			return configured;
+		}
+
 		ItemStack item = type.getStack();
 		ItemMeta meta = item.getItemMeta();
 		meta.setDisplayName(getItemName());
@@ -81,8 +87,18 @@ public enum GameItem{
 		return item;
 	}
 
+	/**
+	 * The plain item of the lobby, before lobby-items in config.yml touches it.
+	 */
+	ItemStack newDefaultIcon(){
+		return type.getStack();
+	}
+
 	public boolean equals(ItemStack item){
 		Validate.notNull(item);
+		if (OpenerItems.isConfigured(this)){
+			return OpenerItems.matches(this, item);
+		}
 		if (item.getType() != type.getType()){
 			return false;
 		}
@@ -92,6 +108,11 @@ public enum GameItem{
 	}
 
 	public boolean meetsUsageRequirements(){
+		// enabled: false in config.yml comes on top of the rules below, it never replaces them.
+		if (!OpenerItems.isEnabled(this)){
+			return false;
+		}
+
 		GameManager gm = GameManager.getGameManager();
 		MainConfig cfg = gm.getConfig();
 		switch (this){
@@ -117,7 +138,7 @@ public enum GameItem{
 		return true;
 	}
 
-	private String getItemName(){
+	String getItemName(){
 		switch (this){
 			case TEAM_SELECTION:
 				return Lang.ITEMS_SWORD;

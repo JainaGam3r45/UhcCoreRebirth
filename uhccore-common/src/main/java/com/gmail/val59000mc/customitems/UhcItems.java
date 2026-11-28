@@ -1,7 +1,9 @@
 package com.gmail.val59000mc.customitems;
 
 import com.gmail.val59000mc.configuration.MainConfig;
+import com.gmail.val59000mc.exceptions.UhcPlayerNotOnlineException;
 import com.gmail.val59000mc.game.GameManager;
+import com.gmail.val59000mc.game.GameState;
 import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.players.PlayerState;
 import com.gmail.val59000mc.players.UhcPlayer;
@@ -29,7 +31,10 @@ public class UhcItems{
 			return;
 		}
 
-		if (gameItem == GameItem.BUNGEE_ITEM){
+		Integer slot = OpenerItems.getSlot(gameItem);
+		if (slot != null){
+			player.getInventory().setItem(slot, gameItem.getItem());
+		}else if (gameItem == GameItem.BUNGEE_ITEM){
 			player.getInventory().setItem(8, gameItem.getItem());
 		}else {
 			player.getInventory().addItem(gameItem.getItem());
@@ -37,8 +42,41 @@ public class UhcItems{
 	}
 
 	public static void giveLobbyItemsTo(Player player){
+		// Items with a slot of their own go first. If the ones that take the first free slot went before them,
+		// they could be sitting in the slot the admin picked.
 		for (GameItem lobbyItem : GameItem.LOBBY_ITEMS){
-			giveGameItemTo(player, lobbyItem);
+			if (OpenerItems.getSlot(lobbyItem) != null){
+				giveGameItemTo(player, lobbyItem);
+			}
+		}
+		for (GameItem lobbyItem : GameItem.LOBBY_ITEMS){
+			if (OpenerItems.getSlot(lobbyItem) == null){
+				giveGameItemTo(player, lobbyItem);
+			}
+		}
+	}
+
+	/**
+	 * Hands the lobby items out again to everyone still waiting in the lobby, so a changed lobby-items section
+	 * shows up without rejoining. The old items would not be recognised anymore once their look changed.
+	 */
+	public static void refreshLobbyItems(){
+		GameManager gm = GameManager.getGameManager();
+		if (gm.getGameState() != GameState.WAITING){
+			return;
+		}
+
+		for (UhcPlayer uhcPlayer : gm.getPlayerManager().getPlayersList()){
+			if (uhcPlayer.getState() != PlayerState.WAITING){
+				continue;
+			}
+			try {
+				Player player = uhcPlayer.getPlayer();
+				player.getInventory().clear();
+				giveLobbyItemsTo(player);
+			} catch (UhcPlayerNotOnlineException ignored) {
+				// Offline players get a fresh set when they come back.
+			}
 		}
 	}
 

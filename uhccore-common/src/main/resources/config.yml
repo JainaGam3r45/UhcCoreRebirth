@@ -438,6 +438,99 @@ fast-mode:
 #You then have to give players permissions like uhc-core.kit.tools
 enable-kits-permissions: false
 
+# The items the plugin gives players to open a menu or do something: the kit menu, the scenario menu, the team menu and
+# team list, the custom crafts book, the bungee return and the playing compass. Left alone, they look and sit exactly
+# like they always did. The options of every item are the same:
+#   enabled: false takes the item away. Each one is also skipped when it has nothing to do (no kits, no scenarios to show,
+#     no teams, no custom crafts, bungee or the compass off), whatever you set here.
+#   slot: from 0 to 35, 0-8 is the hotbar and 0 its left end. Without a slot the item takes the first free one.
+#   material: any item name of your server version.
+#   name and lore: colors and hex (&#RRGGBB) work. Without a name the text of the language file is used.
+#     The gray "UHC Item" line stays on top of the lore, the plugin uses it to recognise its own items.
+#   glow: shines like an enchanted item without showing any enchantment.
+#   hide-attributes: hides the damage and armor lines of tools and weapons.
+#   custom-model-data: for resource packs, 1.14 and newer.
+# A wrong value is reported in the console and goes back to its default, the rest of the item stays as you wrote it.
+lobby-items:
+  kit-selection:
+    enabled: true
+    # Unique slot per item. If two items that can be in the inventory together share one (the bungee return sits in slot 8
+    # unless you give it another), the later one goes to the first free slot.
+    # slot: 1
+    material: IRON_PICKAXE
+    # name: '&aRight click to choose a kit'
+    # lore:
+    #   - '&7Pick the kit you start with'
+    # custom-model-data: 1001
+    glow: false
+    hide-attributes: false
+  scenario-viewer:
+    enabled: true
+    # slot: 3
+    material: PAPER
+    # name: '&6Right click to view active scenarios'
+    # lore:
+    #   - '&7See what this game is about'
+    # custom-model-data: 1002
+    glow: false
+    hide-attributes: false
+  # Opens the team menu. Skipped in solo games where everybody is always ready.
+  team-selection:
+    enabled: true
+    # slot: 4
+    material: IRON_SWORD
+    # name: '&aRight click to open'
+    # lore:
+    #   - '&7A line under the name'
+    # custom-model-data: 1003
+    glow: false
+    hide-attributes: false
+  # Opens the list of teams. Only in games with more than one player per team.
+  team-list:
+    enabled: true
+    # slot: 5
+    # The default is a player head, name it PLAYER_HEAD on 1.13 and newer.
+    # material: PLAYER_HEAD
+    # name: '&aRight click to open'
+    # lore:
+    #   - '&7A line under the name'
+    # custom-model-data: 1003
+    glow: false
+    hide-attributes: false
+  # Opens the custom crafts book, in the lobby and again when the game starts. Only with custom crafts.
+  craft-book:
+    enabled: true
+    # slot: 7
+    material: ENCHANTED_BOOK
+    # name: '&aRight click to open'
+    # lore:
+    #   - '&7A line under the name'
+    # custom-model-data: 1003
+    glow: false
+    hide-attributes: false
+  # Sends the player back to the bungee lobby. Needs the bungee support and its lobby item. Without a slot it sits in slot 8.
+  bungee-return:
+    enabled: true
+    # slot: 8
+    material: BARRIER
+    # name: '&aRight click to open'
+    # lore:
+    #   - '&7A line under the name'
+    # custom-model-data: 1003
+    glow: false
+    hide-attributes: false
+  # Points to other players when the game is on, see playing-compass below for how. Given when the game starts.
+  compass:
+    enabled: true
+    # slot: 6
+    material: COMPASS
+    # name: '&aRight click to open'
+    # lore:
+    #   - '&7A line under the name'
+    # custom-model-data: 1003
+    glow: false
+    hide-attributes: false
+
 #Options to configure the playing compass
 playing-compass:
   #If set to false the playing compass will be removed from the game.

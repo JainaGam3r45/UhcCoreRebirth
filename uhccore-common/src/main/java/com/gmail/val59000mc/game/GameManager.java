@@ -6,6 +6,7 @@ import com.gmail.val59000mc.configuration.Dependencies;
 import com.gmail.val59000mc.configuration.MainConfig;
 import com.gmail.val59000mc.customitems.CraftsManager;
 import com.gmail.val59000mc.customitems.KitsManager;
+import com.gmail.val59000mc.customitems.OpenerItems;
 import com.gmail.val59000mc.events.UhcGameStateChangedEvent;
 import com.gmail.val59000mc.events.UhcStartingEvent;
 import com.gmail.val59000mc.events.UhcStartedEvent;
@@ -426,6 +427,8 @@ public class GameManager{
 
 		// Load kits
 		KitsManager.loadKits();
+
+		OpenerItems.load(config);
 
 		// Load crafts
 		CraftsManager.loadBannedCrafts();
