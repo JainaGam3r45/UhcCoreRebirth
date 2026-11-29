@@ -4,6 +4,7 @@ import com.gmail.val59000mc.events.PlayerStartsPlayingEvent;
 import com.gmail.val59000mc.exceptions.UhcPlayerNotOnlineException;
 import com.gmail.val59000mc.players.UhcPlayer;
 import com.gmail.val59000mc.scenarios.ScenarioListener;
+import com.gmail.val59000mc.utils.PotionEffects;
 import com.gmail.val59000mc.utils.RandomUtils;
 
 import java.util.logging.Logger;
@@ -82,19 +83,11 @@ public class SuperHeroesListener extends ScenarioListener{
 	}
 
 	private PotionEffectType getPotionEffectType(String... names) {
-		for (String name : names) {
-			PotionEffectType type = PotionEffectType.getByName(name);
-			if (type != null) {
-				return type;
-			}
-		}
-		return null;
+		return PotionEffects.find(names);
 	}
 
-	// Solution for https://gitlab.com/uhccore/uhccore/-/issues/120
 	private void forceApplyPotionEffect(Player player, PotionEffect effect) {
-		player.removePotionEffect(effect.getType());
-		player.addPotionEffect(effect);
+		PotionEffects.forceApply(player, effect);
 	}
 
 }

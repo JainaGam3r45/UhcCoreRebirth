@@ -20,6 +20,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
@@ -30,6 +31,9 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nullable;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.lang.reflect.Field;
 import java.util.*;
 import java.util.logging.Level;
@@ -44,6 +48,7 @@ public class ScenarioManager {
 
 	private final List<Scenario> registeredScenarios;
 	private final Map<Scenario, ScenarioListener> enabledScenarios;
+	private YamlConfiguration templateDefaults;
 
 	public ScenarioManager(){
 		registeredScenarios = new ArrayList<>();
@@ -109,6 +114,7 @@ public class ScenarioManager {
 			enabledScenarios.put(scenario, scenarioListener);
 
 			if (scenarioListener != null) {
+				scenarioListener.attach(scenario);
 				loadScenarioOptions(scenario, scenarioListener);
 				scenarioListener.onEnable();
 
@@ -141,6 +147,7 @@ public class ScenarioManager {
 		} catch (RuntimeException ex) {
 			LOGGER.log(Level.WARNING, "Scenario " + scenario.getKey() + " also failed while cleaning up after its failed start", ex);
 		}
+		listener.detach();
 	}
 
 	/**
@@ -155,7 +162,11 @@ public class ScenarioManager {
 
 		if (scenarioListener != null) {
 			HandlerList.unregisterAll(scenarioListener);
-			scenarioListener.onDisable();
+			try {
+				scenarioListener.onDisable();
+			} finally {
+				scenarioListener.detach();
+			}
 		}
 	}
 
@@ -249,6 +260,18 @@ public class ScenarioManager {
 	 */
 	public ScenarioListener getScenarioListener(Scenario scenario){
 		return enabledScenarios.get(scenario);
+	}
+
+	/**
+	 * @return true when an active scenario wants the right click on this block left alone
+	 */
+	public boolean claimsBlock(Block block) {
+		for (ScenarioListener listener : new ArrayList<>(enabledScenarios.values())) {
+			if (listener.claimsBlock(block)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	// This is an attempt to centralize the priority logic for the custom block drop scenarios.
@@ -442,6 +465,13 @@ public class ScenarioManager {
 			String key = option.key().isEmpty() ? field.getName() : option.key();
 			String path = scenario.getKey() + "." + key;
 			Object defaultValue = field.get(listener);
+			// Options that have no default in code (lists of items, mostly) take the one of the scenarios.yml inside the jar.
+			if (defaultValue == null || (defaultValue instanceof Collection && ((Collection<?>) defaultValue).isEmpty())) {
+				final Object fromTemplate = getTemplateDefaults().get(path);
+				if (fromTemplate != null) {
+					defaultValue = fromTemplate;
+				}
+			}
 			Object value = cfg.get(path, defaultValue);
 
 			// A typo in scenarios.yml costs the admin that one option, not the whole scenario.
@@ -521,6 +551,20 @@ public class ScenarioManager {
 			return "between " + option.min() + " and " + option.max();
 		}
 		return hasMin ? "at least " + option.min() : "at most " + option.max();
+	}
+
+	private YamlConfiguration getTemplateDefaults() {
+		if (templateDefaults == null) {
+			templateDefaults = new YamlConfiguration();
+			try (InputStream stream = UhcCore.getPlugin().getResource("scenarios.yml")) {
+				if (stream != null) {
+					templateDefaults = YamlConfiguration.loadConfiguration(new InputStreamReader(stream, StandardCharsets.UTF_8));
+				}
+			} catch (IOException ex) {
+				LOGGER.log(Level.WARNING, "Unable to read the default scenarios.yml from the jar", ex);
+			}
+		}
+		return templateDefaults;
 	}
 
 	private boolean isVotable(Scenario scenario) {

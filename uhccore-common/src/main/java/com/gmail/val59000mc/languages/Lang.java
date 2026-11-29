@@ -3,6 +3,7 @@ package com.gmail.val59000mc.languages;
 import com.gmail.val59000mc.UhcCore;
 import com.gmail.val59000mc.configuration.YamlFile;
 import com.gmail.val59000mc.scenarios.Scenario;
+import com.gmail.val59000mc.utils.ColorUtils;
 import com.gmail.val59000mc.utils.FileUtils;
 import com.gmail.val59000mc.versionadapters.PreGenerationProgress;
 import com.google.gson.JsonArray;
@@ -23,8 +24,10 @@ import java.io.*;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -283,6 +286,9 @@ public class Lang{
 			LOGGER.log(Level.WARNING, "Unable to load lang.yml", ex);
 			return;
 		}
+
+		loadedLang = lang;
+		loadedLangFile = langFile;
 
 		// Game
 		GAME_ENOUGH_TEAMS_READY = getString(lang, "game.enough-teams-ready", "Ok, enough teams are ready.");
@@ -575,6 +581,41 @@ public class Lang{
 				LOGGER.log(Level.WARNING, "Unable to save lang.yml", ex);
 			}
 		}
+	}
+
+	// The lang.yml of the last load, scenarios read their own messages from it when they are enabled.
+	private static YamlFile loadedLang;
+	private static File loadedLangFile;
+
+	/**
+	 * Reads the messages of a scenario from lang.yml (scenarios.&lt;key&gt;.messages.&lt;id&gt;), writing the default of
+	 * every one the file doesn't have yet so admins can find and translate them.
+	 */
+	public static Map<String, String> loadScenarioMessages(String scenarioKey, Map<String, String> defaults) {
+		final Map<String, String> result = new LinkedHashMap<>();
+		boolean added = false;
+
+		for (Map.Entry<String, String> entry : defaults.entrySet()) {
+			final String path = "scenarios." + scenarioKey + ".messages." + entry.getKey();
+			String text = loadedLang == null ? null : loadedLang.getString(path);
+			if (text == null) {
+				text = entry.getValue();
+				if (loadedLang != null) {
+					loadedLang.set(path, text);
+					added = true;
+				}
+			}
+			result.put(entry.getKey(), ColorUtils.colorize(text));
+		}
+
+		if (added) {
+			try {
+				loadedLang.save(loadedLangFile);
+			} catch (IOException ex) {
+				LOGGER.log(Level.WARNING, "Unable to save lang.yml", ex);
+			}
+		}
+		return result;
 	}
 
 	private boolean replaceOldDefault(FileConfiguration lang, String path, String oldDefault, String newDefault) {
