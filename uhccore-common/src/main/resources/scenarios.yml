@@ -78,3 +78,59 @@ vein_miner:
   calculate-tool-damage: true
   # If true, Vein Miner will only be active while the player is sneaking.
   require-sneaking: true
+advent_calendar:
+  # How many doors the calendar has.
+  doors: 24
+  # Seconds between two doors. "auto" spreads all the doors over the time until the deathmatch, so the last
+  # one opens right when the deathmatch starts (180 seconds when the deathmatch is off).
+  interval: auto
+  # How the countdown to the next door shows: countdown (only in the last seconds), always or off.
+  hud: countdown
+  # Seconds before a door at which the countdown shows up.
+  countdown-seconds: 15
+  # Every Nth door is a "sunday" with a bigger gift. 0 for none.
+  sunday-every: 7
+  rewards:
+    # Normal doors give one item of this list each, in order, and it starts over when it ends.
+    # Items are written like the ones of a kit (material, amount, name, lore, enchantments...).
+    normal:
+      - material: BREAD
+        amount: 6
+      - material: ARROW
+        amount: 8
+      - material: TORCH
+        amount: 16
+      - material: COOKED_BEEF
+        amount: 4
+      - material: IRON_INGOT
+        amount: 3
+      - material: LEATHER
+        amount: 2
+      - material: GOLDEN_CARROT
+        amount: 3
+      - material: COBBLESTONE
+        amount: 32
+      - material: STRING
+        amount: 4
+      - material: COAL
+        amount: 6
+      - material: EXPERIENCE_BOTTLE
+        amount: 4
+      - material: GOLD_INGOT
+        amount: 2
+    # What a "sunday" door gives, all of it.
+    sunday:
+      - material: GOLDEN_APPLE
+        amount: 1
+      - material: IRON_INGOT
+        amount: 4
+    # What the last door gives, all of it.
+    final:
+      - material: GOLDEN_APPLE
+        amount: 2
+      - material: DIAMOND
+        amount: 1
+      - material: EXPERIENCE_BOTTLE
+        amount: 16
+      - material: COOKED_BEEF
+        amount: 8

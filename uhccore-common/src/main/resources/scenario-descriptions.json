@@ -301,5 +301,12 @@
 		"description": [
 			"You start the game in the nether."
 		]
+	},
+	"advent_calendar": {
+		"name": "Advent Calendar",
+		"description": [
+			"Every few minutes a new door of the calendar opens and everybody gets the gift of the day.",
+			"Every 7th door is bigger, and the last one opens when the deathmatch starts."
+		]
 	}
 }
