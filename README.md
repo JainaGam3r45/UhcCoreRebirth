@@ -19,6 +19,9 @@ not to take unnecessary damage! The original gamemode was
 
 - 40+ scenarios (Nether start, randomized drops, upside down crafting,
 Dragon Rush, Superheroes and more), with an optional voting system
+- Christmas scenarios: Advent Calendar, Snowball Fight, Santa's Presents,
+Blizzard and Scrooge, all tunable in scenarios.yml
+- Scenario menus (active, editor and vote) you can restyle from scenarios.yml
 - GUI menu for team creation, no commands required
 - Configurable start kits and crafting recipes
 - Shrinking world border, deathmatch and world pre-generation

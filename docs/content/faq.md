@@ -198,6 +198,34 @@ adds it with its default values on the next start, so the menus look the same
 until you edit them. A value that doesn't work is reported in the console and
 only that value goes back to its default.
 
+## What are the Christmas scenarios and how do I tune them?
+
+There are five, all off until you enable them like any other scenario, and
+every number lives in its own block of scenarios.yml:
+
+- **Advent Calendar** (`advent_calendar`): a door opens every few minutes with
+  a gift, and the last one lines up with the deathmatch. `doors`, `interval`
+  and the `rewards` lists.
+- **Snowball Fight** (`snowball_fight`): snowballs hurt and slow down, headshots
+  hurt more. Start amount, regeneration, damage and headshot multiplier.
+  Minecraft 26.4 makes snowballs push players, `knockback: false` cancels the
+  push so every version plays the same.
+- **Santa's Presents** (`santas_presents`): a chest lands inside the border
+  every few minutes and everybody is told where. Golden ones have better loot,
+  a few are a coal trap that never kills (`trap-chance`).
+- **Blizzard** (`blizzard`): storms that freeze whoever stays in the open.
+  A roof, a cave, a fire or leather armor keeps you safe, swimming does not.
+  Only players in the overworld are warned or affected, and `can-kill` is off by
+  default.
+- **Scrooge** (`scrooge`): one random player is secretly Scrooge and gets
+  tougher with every kill until the cover is blown. Needs `min-players` playing
+  when PvP opens.
+
+The action bar hud is not available on 1.8.8 (the chat and titles carry the
+same information), the frost on the screen of Blizzard needs 1.17 or newer and
+the glow of an exposed Scrooge needs 1.9 or newer. Rewards are written like the
+items of a kit.
+
 ## Why is my config/kit/craft not working or missing?
 
 The most likely reason is that you have a syntax error in your YAML file,

@@ -141,7 +141,8 @@ customize-game-behavior:
   # double_gold, goldless, flower_power, switcheroo, vein_miner, dragon_rush, love_at_first_sight, fast_leaves_decay, sky_high,
   # fast_smelting, superheroes, anonymous, gone_fishing, infinite_enchants, children_left_unattended, silent_night, permakill,
   # weakest_link, eggs, no_going_back, double_dates, fly_high, randomized_drops, upside_down_crafting, randomized_crafts,
-  # monsters_inc, achievement_hunter, nine_slots, nether_start
+  # monsters_inc, achievement_hunter, nine_slots, nether_start, advent_calendar, snowball_fight, santas_presents,
+  # blizzard, scrooge
   active-scenarios:
     - cutclean
     - hastey_boys
