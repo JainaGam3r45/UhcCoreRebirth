@@ -181,6 +181,23 @@ goes back to its default look.
 The gray "UHC Item" line always stays on top of the lore, it is how the plugin
 knows the item is its own and can't be dropped or moved.
 
+## How can I change how the scenario menus look?
+
+Use the `gui` section at the top of scenarios.yml. It has one block for each
+menu (`main` for the active scenarios, `edit` for the editor and `vote` for the
+vote) with `title`, `rows`, a `filler` for the empty slots and the buttons
+(`edit_button`, `back_button`, `next_button`, each with `enabled`, `material`,
+`name` and `slot`). `item` sets the name and the lore of every scenario, where
+`%description%`, `%status%` and `%name%` are replaced, and `sounds` turns on
+click, toggle and error sounds. Slots are numbers and ranges like `[0-8, 18]`,
+0 being the top left corner.
+
+The description of a scenario is part of its lore now, nothing is sent to the
+chat when you click it. If your scenarios.yml has no `gui` section the plugin
+adds it with its default values on the next start, so the menus look the same
+until you edit them. A value that doesn't work is reported in the console and
+only that value goes back to its default.
+
 ## Why is my config/kit/craft not working or missing?
 
 The most likely reason is that you have a syntax error in your YAML file,
