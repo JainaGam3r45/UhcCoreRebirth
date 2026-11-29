@@ -322,5 +322,12 @@
 			"Every few minutes a present lands somewhere inside the border and everybody is told where.",
 			"Golden ones hold better loot, and a few are only coal and a bad surprise."
 		]
+	},
+	"blizzard": {
+		"name": "Blizzard",
+		"description": [
+			"Every so often a polar wind warns everybody and a blizzard hits the overworld.",
+			"Out in the open you get cold, slow and finally hurt. A roof, a cave, a fire or leather armor keeps you alive."
+		]
 	}
 }

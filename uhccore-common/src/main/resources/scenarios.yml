@@ -359,3 +359,32 @@ santas_presents:
         amount: 2
   particles: true
   sounds: true
+blizzard:
+  # Game seconds until the first warning, and from the start of one warning to the start of the next.
+  first: 1200
+  interval: 900
+  # Seconds of warning before the storm, and how long the storm lasts. The last 10 seconds are the worst: double cold.
+  warning: 30
+  duration: 75
+  # Cold (0 to 100) per second out in the open, which is under the open sky with no heat source in reach. 4 is about 25 seconds.
+  gain-per-second: 4
+  # Cold lost per second under a roof, underground, in another dimension or once the storm is over.
+  decay-per-second: 8
+  # Cold lost per second near a lit campfire, lit furnace, fire, lava or magma block.
+  heat-decay: 25
+  # How far from the player, in blocks, those count.
+  heat-radius: 3
+  # Each piece of leather armor takes this off the cold gained, so 4 pieces with 0.25 make you immune.
+  leather-reduction: 0.25
+  # At 100 cold you lose this much health (1.0 is half a heart) every damage-interval seconds.
+  damage: 1.0
+  damage-interval: 5
+  # The cold stops hurting at min-health unless can-kill is true.
+  can-kill: false
+  min-health: 2.0
+  # Turn the overworld weather into a storm during the blizzard and put it back after.
+  weather: true
+  # The frost on the screen from 1.17 on, it follows the cold meter. Older versions only get the meter.
+  frost-overlay: true
+  particles: true
+  sounds: true

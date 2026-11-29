@@ -65,6 +65,7 @@ public class Scenario {
 	public static final Scenario ADVENT_CALENDAR = new Scenario("advent_calendar", UniversalMaterial.CAKE, AdventCalendarListener.class);
 	public static final Scenario SNOWBALL_FIGHT = new Scenario("snowball_fight", UniversalMaterial.SNOWBALL, SnowballFightListener.class);
 	public static final Scenario SANTAS_PRESENTS = new Scenario("santas_presents", UniversalMaterial.ENDER_CHEST, SantasPresentsListener.class);
+	public static final Scenario BLIZZARD = new Scenario("blizzard", UniversalMaterial.PACKED_ICE, BlizzardListener.class);
 
 	public static final Scenario[] BUILD_IN_SCENARIOS = new Scenario[]{
 			CUTCLEAN,
@@ -116,7 +117,8 @@ public class Scenario {
 			NETHER_START,
 			ADVENT_CALENDAR,
 			SNOWBALL_FIGHT,
-			SANTAS_PRESENTS
+			SANTAS_PRESENTS,
+			BLIZZARD
 	};
 
 	private final String key;
