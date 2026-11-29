@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.ServiceLoader;
 
 import com.gmail.val59000mc.versionadapters.adapters.ChunkyPreGenerator;
+import com.gmail.val59000mc.versionadapters.adapters.FreezeAdapter;
 import com.gmail.val59000mc.versionadapters.adapters.GetWorldMinHeightAdapter;
 import com.gmail.val59000mc.versionadapters.adapters.ItemDisplayAdapter;
 import com.gmail.val59000mc.versionadapters.adapters.SetBiomeProviderAdapter;
@@ -31,6 +32,7 @@ public class VersionAdapterLoader {
 		requireVersionAdapter(loadedAdapters, classLoader, ItemDisplayAdapter.class, true);
 
 		requireVersionAdapter(loadedAdapters, classLoader, ChunkyPreGenerator.class, false);
+		requireVersionAdapter(loadedAdapters, classLoader, FreezeAdapter.class, false);
 
 		return new VersionAdapterLoader(Collections.unmodifiableMap(loadedAdapters));
 	}
