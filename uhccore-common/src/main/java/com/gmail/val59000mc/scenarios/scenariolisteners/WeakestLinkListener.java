@@ -11,7 +11,7 @@ import org.bukkit.event.EventHandler;
 
 public class WeakestLinkListener extends ScenarioListener{
 
-	@Option
+	@Option(min = 1)
 	private long delay = 10*60;
 
 	@EventHandler

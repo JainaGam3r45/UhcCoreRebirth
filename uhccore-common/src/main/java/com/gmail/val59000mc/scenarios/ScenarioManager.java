@@ -16,6 +16,7 @@ import com.gmail.val59000mc.versionadapters.adapters.SetMaxStackSizeAdapter;
 
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.InvalidConfigurationException;
@@ -46,7 +47,8 @@ public class ScenarioManager {
 
 	public ScenarioManager(){
 		registeredScenarios = new ArrayList<>();
-		enabledScenarios = new HashMap<>();
+		// Linked so the menus and the scoreboard list active scenarios in the order they were enabled, not in hash order.
+		enabledScenarios = new LinkedHashMap<>();
 		Collections.addAll(registeredScenarios, Scenario.BUILD_IN_SCENARIOS);
 	}
 
@@ -66,6 +68,11 @@ public class ScenarioManager {
 	public void registerScenario(Scenario scenario) {
 		Validate.notNull(scenario.getInfo(), "Scenario info cannot be null!");
 		Validate.isTrue(!getScenarioByKey(scenario.getKey()).isPresent(), "An scenario with the key " + scenario.getKey() + " is already registered!");
+		registeredScenarios.stream()
+				.filter(other -> ChatColor.stripColor(other.getInfo().getName()).equals(ChatColor.stripColor(scenario.getInfo().getName())))
+				.findFirst()
+				.ifPresent(other -> LOGGER.warning("Scenario " + scenario.getKey() + " has the same name as " + other.getKey()
+						+ " (" + scenario.getInfo().getName() + "), the scenario menus can't tell them apart"));
 		registeredScenarios.add(scenario);
 	}
 
@@ -92,9 +99,9 @@ public class ScenarioManager {
 		}
 
 		Class<? extends ScenarioListener> listenerClass = scenario.getListener();
+		ScenarioListener scenarioListener = null;
 
 		try {
-			ScenarioListener scenarioListener = null;
 			if (listenerClass != null) {
 				scenarioListener = listenerClass.newInstance();
 			}
@@ -111,7 +118,28 @@ public class ScenarioManager {
 				}
 			}
 		} catch (Exception ex) {
-			LOGGER.log(Level.WARNING, "Unable to load scenario", ex);
+			LOGGER.log(Level.WARNING, "Unable to load scenario " + scenario.getKey() + ", it stays off", ex);
+			rollBackEnable(scenario, scenarioListener);
+		}
+	}
+
+	/**
+	 * Undoes a half done {@link #enableScenario(Scenario)}. Without this a scenario whose options or onEnable blew up
+	 * stayed in the active list (menus, scoreboard) while its listener was never registered, and the casts to the
+	 * listener class in other code would fail on a listener that never finished loading.
+	 */
+	private void rollBackEnable(Scenario scenario, @Nullable ScenarioListener listener) {
+		enabledScenarios.remove(scenario);
+
+		if (listener == null) {
+			return;
+		}
+
+		HandlerList.unregisterAll(listener);
+		try {
+			listener.onDisable();
+		} catch (RuntimeException ex) {
+			LOGGER.log(Level.WARNING, "Scenario " + scenario.getKey() + " also failed while cleaning up after its failed start", ex);
 		}
 	}
 
@@ -164,8 +192,16 @@ public class ScenarioManager {
 	 * @return Returns a scenario object matching the name, or null when not found.
 	 */
 	public Optional<Scenario> getScenarioByName(String name) {
+		// Menu items show the name with the item color in front, and the name can carry colors itself. Compared as
+		// a whole once the colors are gone: a substring match picked the first registered scenario whose name was
+		// part of another one ("Timber" inside "Frosty Timber").
+		final String plain = ChatColor.stripColor(name);
 		return registeredScenarios.stream()
-				.filter(s -> name.contains(s.getInfo().getName()))
+				.filter(s -> {
+					final String scenarioName = ChatColor.stripColor(s.getInfo().getName());
+					return scenarioName.equals(plain)
+							|| ChatColor.stripColor(Lang.SCENARIO_GLOBAL_ITEM_COLOR + s.getInfo().getName()).equals(plain);
+				})
 				.findFirst();
 	}
 
@@ -404,11 +440,87 @@ public class ScenarioManager {
 		for (Field field : optionFields){
 			Option option = field.getAnnotation(Option.class);
 			String key = option.key().isEmpty() ? field.getName() : option.key();
-			Object value = cfg.get(scenario.getKey() + "." + key, field.get(listener));
-			field.set(listener, value);
+			String path = scenario.getKey() + "." + key;
+			Object defaultValue = field.get(listener);
+			Object value = cfg.get(path, defaultValue);
+
+			// A typo in scenarios.yml costs the admin that one option, not the whole scenario.
+			try {
+				field.set(listener, convertOption(field, value, option));
+			} catch (IllegalArgumentException ex) {
+				LOGGER.warning("scenarios.yml " + path + ": " + ex.getMessage() + ". Using " + defaultValue);
+			}
 		}
 
 		cfg.addMissingKeysFromTemplate();
+	}
+
+	/**
+	 * Turns what the YAML holds into something the option's field accepts.
+	 * @throws IllegalArgumentException with the reason, when the value doesn't fit
+	 */
+	private static Object convertOption(Field field, @Nullable Object value, Option option) {
+		final Class<?> type = field.getType();
+
+		if (type == boolean.class || type == Boolean.class) {
+			if (value instanceof Boolean) {
+				return value;
+			}
+			throw new IllegalArgumentException("must be true or false, found: " + value);
+		}
+
+		if (type == String.class) {
+			if (value instanceof Collection || value instanceof Map || value == null) {
+				throw new IllegalArgumentException("must be a text, found: " + value);
+			}
+			return String.valueOf(value);
+		}
+
+		if (Number.class.isAssignableFrom(wrap(type))) {
+			if (!(value instanceof Number)) {
+				throw new IllegalArgumentException("must be a number, found: " + value);
+			}
+			final Number number = (Number) value;
+			final double asDouble = number.doubleValue();
+			if (asDouble < option.min() || asDouble > option.max()) {
+				throw new IllegalArgumentException("must be " + describeRange(option) + ", found: " + value);
+			}
+			if (type == int.class || type == Integer.class) {
+				return number.intValue();
+			} else if (type == long.class || type == Long.class) {
+				return number.longValue();
+			} else if (type == double.class || type == Double.class) {
+				return asDouble;
+			} else if (type == float.class || type == Float.class) {
+				return number.floatValue();
+			} else if (type == short.class || type == Short.class) {
+				return number.shortValue();
+			}
+			throw new IllegalArgumentException("this kind of number isn't supported");
+		}
+
+		if (type.isInstance(value)) {
+			return value;
+		}
+		throw new IllegalArgumentException("has the wrong type, found: " + value);
+	}
+
+	private static Class<?> wrap(Class<?> type) {
+		if (type == int.class) return Integer.class;
+		if (type == long.class) return Long.class;
+		if (type == double.class) return Double.class;
+		if (type == float.class) return Float.class;
+		if (type == short.class) return Short.class;
+		return type;
+	}
+
+	private static String describeRange(Option option) {
+		final boolean hasMin = option.min() != Double.NEGATIVE_INFINITY;
+		final boolean hasMax = option.max() != Double.POSITIVE_INFINITY;
+		if (hasMin && hasMax) {
+			return "between " + option.min() + " and " + option.max();
+		}
+		return hasMin ? "at least " + option.min() : "at most " + option.max();
 	}
 
 	private boolean isVotable(Scenario scenario) {

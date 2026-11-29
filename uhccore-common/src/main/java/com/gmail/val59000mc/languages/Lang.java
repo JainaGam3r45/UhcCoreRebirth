@@ -6,9 +6,11 @@ import com.gmail.val59000mc.scenarios.Scenario;
 import com.gmail.val59000mc.utils.FileUtils;
 import com.gmail.val59000mc.versionadapters.PreGenerationProgress;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
 import org.apache.commons.lang.Validate;
 import org.bukkit.ChatColor;
 import org.bukkit.World.Environment;
@@ -495,9 +497,20 @@ public class Lang{
 		// load scenario info
 		JsonObject defaultInfo = getDefaultScenarioInfo();
 		for (Scenario scenario : Scenario.BUILD_IN_SCENARIOS){
-			JsonObject scenarioDefault = defaultInfo.get(scenario.getKey()).getAsJsonObject();
-			String defaultName = scenarioDefault.get("name").getAsString();
-			JsonArray defaultDescription = scenarioDefault.get("description").getAsJsonArray();
+			String defaultName;
+			JsonArray defaultDescription;
+			JsonElement defaultEntry = defaultInfo.get(scenario.getKey());
+			if (defaultEntry != null && defaultEntry.isJsonObject()
+					&& defaultEntry.getAsJsonObject().has("name") && defaultEntry.getAsJsonObject().has("description")) {
+				defaultName = defaultEntry.getAsJsonObject().get("name").getAsString();
+				defaultDescription = defaultEntry.getAsJsonObject().get("description").getAsJsonArray();
+			} else {
+				// A missing entry here used to be a NullPointerException that took the whole config load with it.
+				LOGGER.warning("scenario-descriptions.json has no name and description for " + scenario.getKey() + ", using placeholders");
+				defaultName = scenario.getKey().replace('_', ' ');
+				defaultDescription = new JsonArray();
+				defaultDescription.add(new JsonPrimitive("No description."));
+			}
 
 			String path = "scenarios." + scenario.getKey();
 

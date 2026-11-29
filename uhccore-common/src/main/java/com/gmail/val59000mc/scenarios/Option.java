@@ -22,4 +22,17 @@ public @interface Option{
 	 * @return Custom option key
 	 */
 	String key() default "";
+
+	/**
+	 * Lowest value a numeric option may have. A smaller value in scenarios.yml is reported and the default is kept,
+	 * which is what stops a period of 0 from becoming a task that runs every tick.
+	 * @return Lowest allowed value
+	 */
+	double min() default Double.NEGATIVE_INFINITY;
+
+	/**
+	 * Highest value a numeric option may have, see {@link #min()}.
+	 * @return Highest allowed value
+	 */
+	double max() default Double.POSITIVE_INFINITY;
 }

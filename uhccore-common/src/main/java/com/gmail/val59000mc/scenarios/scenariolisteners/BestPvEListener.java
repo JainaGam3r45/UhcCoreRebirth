@@ -30,7 +30,7 @@ public class BestPvEListener extends ScenarioListener implements Runnable{
 	private final Map<UhcPlayer,Boolean> pveList;
 	private int maxHealth;
 
-	@Option
+	@Option(min = 1)
 	private long delay = 600;
 
 	public BestPvEListener(){

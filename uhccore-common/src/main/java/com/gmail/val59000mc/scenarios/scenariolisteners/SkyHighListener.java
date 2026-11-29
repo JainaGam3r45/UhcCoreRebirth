@@ -18,9 +18,9 @@ import org.bukkit.event.EventHandler;
 public class SkyHighListener extends ScenarioListener{
 
 	private int taskId;
-	@Option(key = "time-before-start")
+	@Option(key = "time-before-start", min = 0)
 	private long delay = 60*30;
-	@Option(key = "time-between-damage")
+	@Option(key = "time-between-damage", min = 1)
 	private long period = 30;
 	@Option(key = "y-layer")
 	private int yLayer = 120;
