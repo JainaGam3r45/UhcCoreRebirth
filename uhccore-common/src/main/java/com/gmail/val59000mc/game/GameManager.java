@@ -456,6 +456,10 @@ public class GameManager{
 		listeners.add(new PlayerMovementListener(playerManager));
 		listeners.add(new PlayerHungerGainListener(playerManager));
 		listeners.add(new HostMenuListener());
+		// The off hand only exists from 1.9
+		if (VersionUtils.isAtLeast(9)) {
+			listeners.add(new HandSwapListener(this));
+		}
 		for(Listener listener : listeners){
 			Bukkit.getServer().getPluginManager().registerEvents(listener, UhcCore.getPlugin());
 		}

@@ -26,6 +26,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.Event.Result;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.inventory.*;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -76,15 +77,22 @@ public class ItemsListener implements Listener {
 
 		Player player = event.getPlayer();
 		UhcPlayer uhcPlayer = playerManager.getUhcPlayer(player);
-		ItemStack hand = player.getItemInHand();
+		// The item of this click, so the off hand event of 1.9+ gets its own item and not the main hand one
+		ItemStack hand = event.getItem();
+		boolean gameItemInHand = hand != null && GameItem.isGameItem(hand);
 
 		// A chest a scenario put there (the Santa's Presents one) has to open, the book or compass in hand would eat the click
 		if (event.getAction() == Action.RIGHT_CLICK_BLOCK && scenarioManager.claimsBlock(event.getClickedBlock())){
+			if (gameItemInHand){
+				event.setUseItemInHand(Result.DENY);
+			}
 			return;
 		}
 
-		if (GameItem.isGameItem(hand)){
+		if (gameItemInHand){
 			event.setCancelled(true);
+			// 1.19.4+ swaps armor on right click on the client side too, make it look like nothing happened
+			player.updateInventory();
 			GameItem gameItem = GameItem.getGameItem(hand);
 			handleGameItemInteract(gameItem, player, uhcPlayer, hand);
 			return;
@@ -139,7 +147,7 @@ public class ItemsListener implements Listener {
 
 		// Stop players from moving game items in their inventory.
 		// Above item == null check as item is null on hotbar swap.
-		if (gameManager.getGameState() == GameState.WAITING && event.getAction() == InventoryAction.HOTBAR_SWAP){
+		if (gameManager.getGameState() == GameState.WAITING && (event.getAction() == InventoryAction.HOTBAR_SWAP || movesGameItem(event, player))){
 			event.setCancelled(true);
 		}
 
@@ -254,7 +262,33 @@ public class ItemsListener implements Listener {
 			return;
 		}
 
+		if (gameManager.getGameState() == GameState.WAITING && dragsGameItem(event)) {
+			event.setCancelled(true);
+			return;
+		}
+
 		handleBrewingInventory(event);
+	}
+
+	// What the click carries or sends somewhere else: the cursor, or the hotbar slot of a number key swap.
+	// The clicked item itself is handled below, and F in an inventory (1.16+) swaps the hovered item, so that one is covered too.
+	private boolean movesGameItem(InventoryClickEvent event, Player player) {
+		ItemStack cursor = event.getCursor();
+		if (cursor != null && GameItem.isGameItem(cursor)) {
+			return true;
+		}
+
+		int button = event.getHotbarButton();
+		if (button < 0) {
+			return false;
+		}
+		ItemStack hotbarItem = player.getInventory().getItem(button);
+		return hotbarItem != null && GameItem.isGameItem(hotbarItem);
+	}
+
+	private boolean dragsGameItem(InventoryDragEvent event) {
+		ItemStack cursor = event.getOldCursor();
+		return cursor != null && GameItem.isGameItem(cursor);
 	}
 
 	private void handleBrewingInventory(InventoryInteractEvent event) {
@@ -474,9 +508,22 @@ public class ItemsListener implements Listener {
 		}
 	}
 
+	// The interact cancel should already stop this, a plugin with a later say could undo it
+	@EventHandler(priority = EventPriority.HIGHEST)
+	public void onGameItemPlace(BlockPlaceEvent event) {
+		if (GameItem.isGameItem(event.getItemInHand())) {
+			event.setCancelled(true);
+		}
+	}
+
 	@EventHandler
 	public void onPlayerItemConsume(PlayerItemConsumeEvent e){
 		if (e.getItem() == null) return;
+
+		if (GameItem.isGameItem(e.getItem())){
+			e.setCancelled(true);
+			return;
+		}
 
 		Craft craft = CraftsManager.getCraft(e.getItem());
 		if (craft != null){
