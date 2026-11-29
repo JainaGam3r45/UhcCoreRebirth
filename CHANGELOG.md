@@ -1,5 +1,39 @@
 # Changelog
 
+## [1.23.1] - 2026-11-29
+
+### New features
+
+- Five Christmas scenarios, all off until you enable them: Advent Calendar,
+Snowball Fight, Santa's Presents, Blizzard and Scrooge. Every number is in
+`scenarios.yml` and every text in `lang.yml`
+- The scenario menus (active scenarios, editor and vote) are set up in a `gui`
+section of `scenarios.yml`: title, rows, filler, buttons, item name, lore, slots
+and sounds. The description of a scenario is in its lore now, clicking it no
+longer dumps it in the chat
+- The items that open a menu or do something are set up in a `lobby-items`
+section of `config.yml`: kits, scenarios, team menu, team list, custom crafts
+book, bungee return and the playing compass. Each one takes `enabled`, `slot`,
+`material`, `name`, `lore`, `glow`, `hide-attributes` and `custom-model-data`.
+Left alone they are the same items in the same slots as before
+- Snowball Fight has a `knockback` option. 26.4 makes snowballs push players,
+`false` cancels the push. The plugin also looks for the 26.4 ice ball and
+Freezing effect by name and logs it when it finds them, nothing uses them.
+None of the 26.4 part was run on a 26.4 server, there is no Paper build for it
+
+### Bug fixes
+
+- On Paper 26.x the game rules were never applied: Mojang renamed them
+(`naturalRegeneration` is `natural_health_regeneration` now) and the plugin kept
+the old names. Natural regeneration stayed on during UHC games, and the daylight
+cycle and mob spawning settings were ignored
+- A scenario that failed to start still showed as active. It is switched off
+again and the console says why
+- A scenario option with a wrong value (text where a number goes, or out of
+range) logs one warning and keeps the default
+- Scenarios are found by their exact name, and two scenarios registered with the
+same name are reported
+
 ## [1.23.0] - 2026-11-23
 
 ### New features
