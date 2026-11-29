@@ -315,5 +315,12 @@
 			"Snowballs hurt and slow down whoever they hit, and a hit in the face hurts double.",
 			"You start with a few snowballs and get a new one every few seconds, much faster in the deathmatch."
 		]
+	},
+	"santas_presents": {
+		"name": "Santa's Presents",
+		"description": [
+			"Every few minutes a present lands somewhere inside the border and everybody is told where.",
+			"Golden ones hold better loot, and a few are only coal and a bad surprise."
+		]
 	}
 }

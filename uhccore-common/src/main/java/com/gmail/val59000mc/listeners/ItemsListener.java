@@ -78,6 +78,11 @@ public class ItemsListener implements Listener {
 		UhcPlayer uhcPlayer = playerManager.getUhcPlayer(player);
 		ItemStack hand = player.getItemInHand();
 
+		// A chest a scenario put there (the Santa's Presents one) has to open, the book or compass in hand would eat the click
+		if (event.getAction() == Action.RIGHT_CLICK_BLOCK && scenarioManager.claimsBlock(event.getClickedBlock())){
+			return;
+		}
+
 		if (GameItem.isGameItem(hand)){
 			event.setCancelled(true);
 			GameItem gameItem = GameItem.getGameItem(hand);

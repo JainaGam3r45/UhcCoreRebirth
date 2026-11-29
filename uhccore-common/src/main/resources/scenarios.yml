@@ -280,3 +280,82 @@ snowball_fight:
   knockback: true
   particles: true
   sounds: true
+santas_presents:
+  # Seconds into the game until the first present, then one every "interval" seconds.
+  first: 780
+  interval: 600
+  # How long a present waits to be opened. After that an elf takes it, loot and all.
+  lifetime: 300
+  # Seconds of warning (bells and a title) before a present lands. 0 for no warning.
+  warning: 30
+  # Blocks kept between a present and the border, so it never lands on the edge. A present that ends up outside the shrinking border is lost.
+  margin: 60
+  # Chance of a golden present: gold fireworks and the better loot. Between 0 and 1.
+  golden-chance: 0.2
+  # Chance of a trap, a present that only holds coal. Whoever opens it, and anybody within 3 blocks, gets blindness and slowness for 4 seconds, nobody gets hurt.
+  # Traps look like a normal present. Golden and trap are rolled together, so they can't add up to more than 1.
+  trap-chance: 0.1
+  # How the present shows on the action bar: arrow (points to it, turns with you), text (a compass direction) or off.
+  hud: arrow
+  # How many items a present gets, picked at random from the lists below.
+  normal-items: 6
+  golden-items: 10
+  rewards:
+    # Items are written like the ones of a kit (material, amount, name, lore, enchantments...).
+    # Enchantment names are different on 1.8 and on 1.13+, so none are used here.
+    normal:
+      - material: GOLDEN_APPLE
+        amount: 1
+      - material: ARROW
+        amount: 16
+      - material: COOKED_BEEF
+        amount: 8
+      - material: COOKED_PORKCHOP
+        amount: 8
+      - material: BREAD
+        amount: 8
+      - material: IRON_INGOT
+        amount: 6
+      - material: GOLD_INGOT
+        amount: 4
+      - material: EXPERIENCE_BOTTLE
+        amount: 8
+      - material: GOLDEN_CARROT
+        amount: 4
+      - material: STRING
+        amount: 4
+      - material: TORCH
+        amount: 16
+      - material: LEATHER
+        amount: 4
+    golden:
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: DIAMOND
+        amount: 2
+      - material: ARROW
+        amount: 32
+      - material: COOKED_BEEF
+        amount: 16
+      - material: IRON_INGOT
+        amount: 10
+      - material: GOLD_INGOT
+        amount: 8
+      - material: EXPERIENCE_BOTTLE
+        amount: 16
+      - material: ENDER_PEARL
+        amount: 2
+      - material: OBSIDIAN
+        amount: 4
+      - material: BOOK
+        amount: 3
+      - material: GOLDEN_CARROT
+        amount: 8
+      - material: WATER_BUCKET
+        amount: 1
+      - material: DIAMOND
+        amount: 1
+      - material: GOLDEN_APPLE
+        amount: 2
+  particles: true
+  sounds: true

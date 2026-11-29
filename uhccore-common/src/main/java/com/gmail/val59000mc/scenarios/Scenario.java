@@ -64,6 +64,7 @@ public class Scenario {
 	public static final Scenario NETHER_START = new Scenario("nether_start", UniversalMaterial.LAVA_BUCKET, NetherStartListener.class);
 	public static final Scenario ADVENT_CALENDAR = new Scenario("advent_calendar", UniversalMaterial.CAKE, AdventCalendarListener.class);
 	public static final Scenario SNOWBALL_FIGHT = new Scenario("snowball_fight", UniversalMaterial.SNOWBALL, SnowballFightListener.class);
+	public static final Scenario SANTAS_PRESENTS = new Scenario("santas_presents", UniversalMaterial.ENDER_CHEST, SantasPresentsListener.class);
 
 	public static final Scenario[] BUILD_IN_SCENARIOS = new Scenario[]{
 			CUTCLEAN,
@@ -114,7 +115,8 @@ public class Scenario {
 			NINE_SLOTS,
 			NETHER_START,
 			ADVENT_CALENDAR,
-			SNOWBALL_FIGHT
+			SNOWBALL_FIGHT,
+			SANTAS_PRESENTS
 	};
 
 	private final String key;
