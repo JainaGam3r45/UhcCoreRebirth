@@ -8,6 +8,7 @@ import com.gmail.val59000mc.players.DeathSnapshot;
 import com.gmail.val59000mc.scenarios.scenariolisteners.TimebombListener;
 import com.gmail.val59000mc.utils.PluginForwardingHandler;
 import com.gmail.val59000mc.utils.UpdateChecker;
+import com.gmail.val59000mc.utils.WinterDrop;
 import com.gmail.val59000mc.versionadapters.ServerVersion;
 import com.gmail.val59000mc.versionadapters.VersionAdapterLoader;
 
@@ -41,6 +42,10 @@ public class UhcCore extends JavaPlugin{
 		// Adapters first: loadConfig() builds the kits, and their icons go through the item display adapter.
 		versionAdapterLoader = VersionAdapterLoader.loadAll(getClassLoader());
 		gameManager.loadConfig();
+		final String winter = WinterDrop.describe();
+		if (winter != null) {
+			LOGGER.info("Minecraft 26.4 winter items on this server: " + winter);
+		}
 		if (gameManager.getConfig().get(MainConfig.CHECK_FOR_UPDATES)) {
 			UpdateChecker.checkForUpdates(this);
 		}
