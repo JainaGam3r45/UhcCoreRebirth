@@ -9,6 +9,7 @@ import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
@@ -180,10 +181,28 @@ public class ModernVersionUtils extends VersionUtils {
 		}
 	}
 
+	// 26.x renamed the game rules to snake_case and getByName stopped knowing the old names, so natural regeneration
+	// (and the daylight cycle, mob spawning...) was silently left on. Same meaning and polarity as before.
+	private static final Map<String, String> RENAMED_GAME_RULES = new HashMap<>();
+
+	static {
+		RENAMED_GAME_RULES.put("doDaylightCycle", "advance_time");
+		RENAMED_GAME_RULES.put("doMobSpawning", "spawn_mobs");
+		RENAMED_GAME_RULES.put("doWeatherCycle", "advance_weather");
+		RENAMED_GAME_RULES.put("naturalRegeneration", "natural_health_regeneration");
+		RENAMED_GAME_RULES.put("announceAdvancements", "show_advancement_messages");
+		RENAMED_GAME_RULES.put("commandBlockOutput", "command_block_output");
+		RENAMED_GAME_RULES.put("logAdminCommands", "log_admin_commands");
+		RENAMED_GAME_RULES.put("locatorBar", "locator_bar");
+	}
+
 	@Override
 	@SuppressWarnings("unchecked")
 	public void setGameRuleValue(World world, String gameRule, Object value) {
 		GameRule<?> rule = GameRule.getByName(gameRule);
+		if (rule == null && RENAMED_GAME_RULES.containsKey(gameRule)) {
+			rule = GameRule.getByName(RENAMED_GAME_RULES.get(gameRule));
+		}
 		if (rule != null) {
 			if (value instanceof Boolean) {
 				world.setGameRule((GameRule<Boolean>) rule, (Boolean) value);

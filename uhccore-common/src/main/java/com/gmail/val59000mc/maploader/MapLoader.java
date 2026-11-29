@@ -24,7 +24,6 @@ import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Difficulty;
-import org.bukkit.GameRule;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.World.Environment;
@@ -733,10 +732,8 @@ public class MapLoader {
 			return;
 		}
 		try {
-			GameRule<?> rule = GameRule.getByName(gameRuleName);
-			if (rule != null) {
-				VersionUtils.getVersionUtils().setGameRuleValue(world, gameRuleName, value);
-			}
+			// The version utils skip rules they don't know, and know the renamed ones of 26.x that getByName here doesn't.
+			VersionUtils.getVersionUtils().setGameRuleValue(world, gameRuleName, value);
 		} catch (Throwable ignored) {
 			// Game rule not available on this server version
 		}
