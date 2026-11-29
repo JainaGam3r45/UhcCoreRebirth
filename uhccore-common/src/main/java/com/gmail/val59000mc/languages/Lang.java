@@ -5,6 +5,7 @@ import com.gmail.val59000mc.configuration.YamlFile;
 import com.gmail.val59000mc.scenarios.Scenario;
 import com.gmail.val59000mc.utils.ColorUtils;
 import com.gmail.val59000mc.utils.FileUtils;
+import com.gmail.val59000mc.utils.VersionUtils;
 import com.gmail.val59000mc.versionadapters.PreGenerationProgress;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -13,7 +14,6 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import org.apache.commons.lang.Validate;
-import org.bukkit.ChatColor;
 import org.bukkit.World.Environment;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
@@ -664,9 +664,11 @@ public class Lang{
 	}
 
 	private String getString(FileConfiguration lang, String path, String def, int maxLenth){
-		String string = ChatColor.translateAlternateColorCodes('&', lang.getString(path, def));
+		String string = ColorUtils.colorize(lang.getString(path, def));
 
-		if (maxLenth != -1 && string.length() > maxLenth){
+		// The cap is the old inventory title limit. A hex color takes 14 characters, so past 1.14 (no limit there)
+		// cutting would only slice a color in half.
+		if (maxLenth != -1 && !VersionUtils.isAtLeast(14) && string.length() > maxLenth){
 			LOGGER.warning("The message " + path + " is too long, max length is " + maxLenth + " characters");
 			string = string.substring(0, maxLenth);
 		}
@@ -687,7 +689,7 @@ public class Lang{
 
 		// Translate color codes.
 		for (int i = 0; i < list.size(); i++) {
-			list.set(i, ChatColor.translateAlternateColorCodes('&', list.get(i)));
+			list.set(i, ColorUtils.colorize(list.get(i)));
 		}
 
 		return list;

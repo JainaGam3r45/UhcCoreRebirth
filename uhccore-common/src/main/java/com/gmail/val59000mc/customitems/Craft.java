@@ -1,6 +1,7 @@
 package com.gmail.val59000mc.customitems;
 
 import com.gmail.val59000mc.players.UhcPlayer;
+import com.gmail.val59000mc.utils.ColorUtils;
 import com.gmail.val59000mc.utils.VersionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -36,14 +37,14 @@ public class Craft {
 
 		if (!defaultName){
 			ItemMeta im = craft.getItemMeta();
-			im.setDisplayName(ChatColor.GREEN + ChatColor.translateAlternateColorCodes('&', name));
+			im.setDisplayName(ChatColor.GREEN + ColorUtils.colorize(name));
 			craft.setItemMeta(im);
 		}
 
 		displayItem = craft.clone();
 
 		ItemMeta im = displayItem.getItemMeta();
-		im.setDisplayName(ChatColor.GREEN + ChatColor.translateAlternateColorCodes('&', name));
+		im.setDisplayName(ChatColor.GREEN + ColorUtils.colorize(name));
 		displayItem.setItemMeta(im);
 
 		register();

@@ -4,7 +4,6 @@ import com.gmail.val59000mc.exceptions.ParseException;
 import com.google.gson.*;
 
 import org.apache.commons.lang.Validate;
-import org.bukkit.ChatColor;
 import org.bukkit.Color;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -223,7 +222,7 @@ public class JsonItemUtils{
 						meta = item.getItemMeta();
 						break;
 					case "display-name":
-						meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', entry.getValue().getAsString()));
+						meta.setDisplayName(ColorUtils.colorize(entry.getValue().getAsString()));
 						break;
 					case "lore":
 						meta = parseLore(meta, entry.getValue().getAsJsonArray());
@@ -314,7 +313,7 @@ public class JsonItemUtils{
 		Iterator<JsonElement> lines = jsonArray.iterator();
 		List<String> lore = new ArrayList<>();
 		while (lines.hasNext()){
-			lore.add(ChatColor.translateAlternateColorCodes('&', lines.next().getAsString()));
+			lore.add(ColorUtils.colorize(lines.next().getAsString()));
 		}
 		meta.setLore(lore);
 		return meta;

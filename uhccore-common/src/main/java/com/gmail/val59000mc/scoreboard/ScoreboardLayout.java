@@ -1,6 +1,7 @@
 package com.gmail.val59000mc.scoreboard;
 
 import com.gmail.val59000mc.UhcCore;
+import com.gmail.val59000mc.utils.ColorUtils;
 import com.gmail.val59000mc.utils.FileUtils;
 import com.gmail.val59000mc.configuration.YamlFile;
 import org.apache.commons.lang.Validate;
@@ -44,7 +45,7 @@ public class ScoreboardLayout {
 		playing = getOpsideDownLines(cfg.getStringList("playing"));
 		deathmatch = getOpsideDownLines(cfg.getStringList("deathmatch"));
 		spectating = getOpsideDownLines(cfg.getStringList("spectating"));
-		title = ChatColor.translateAlternateColorCodes('&', cfg.getString("title", ""));
+		title = ColorUtils.colorize(cfg.getString("title", ""));
 	}
 
 	public List<String> getLines(ScoreboardType scoreboardType){
@@ -101,7 +102,7 @@ public class ScoreboardLayout {
 				LOGGER.warning("Scoreboards can't have more than 15 lines!");
 				break;
 			}
-			newList.add(ChatColor.translateAlternateColorCodes('&',list.get(i)));
+			newList.add(ColorUtils.colorize(list.get(i)));
 		}
 
 		return newList;
