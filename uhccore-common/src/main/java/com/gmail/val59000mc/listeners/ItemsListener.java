@@ -9,7 +9,6 @@ import com.gmail.val59000mc.game.GameState;
 import com.gmail.val59000mc.game.handlers.ScoreboardHandler;
 import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.players.*;
-import com.gmail.val59000mc.scenarios.Scenario;
 import com.gmail.val59000mc.scenarios.ScenarioManager;
 import com.gmail.val59000mc.utils.UniversalMaterial;
 import net.wesjd.anvilgui.AnvilGUI;
@@ -33,7 +32,6 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.BrewerInventory;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
@@ -114,8 +112,6 @@ public class ItemsListener implements Listener {
 		// to tell this cancellation apart from other cancellations.
 		// Reference: https://hub.spigotmc.org/stash/projects/SPIGOT/repos/craftbukkit/commits/d4eaf226f97d66f35f4a62bf07626646ea2ec0b0
 
-		handleScenarioInventory(event);
-
 		ItemStack item = event.getCurrentItem();
 		Player player = (Player) event.getWhoClicked();
 		UhcPlayer uhcPlayer = playerManager.getUhcPlayer(player);
@@ -126,6 +122,13 @@ public class ItemsListener implements Listener {
 		if (KitsManager.isKitMenu(event.getInventory())){
 			event.setCancelled(true);
 			KitsManager.handleKitMenuClick(event, uhcPlayer);
+			return;
+		}
+
+		// Same for the scenario menus, found by their holder and not by the title they have in lang.yml.
+		if (scenarioManager.isScenarioMenu(event.getInventory())){
+			event.setCancelled(true);
+			scenarioManager.handleMenuClick(event, uhcPlayer);
 			return;
 		}
 
@@ -241,7 +244,7 @@ public class ItemsListener implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGHEST)
 	public void onInventoryDrag(InventoryDragEvent event) {
-		if (KitsManager.isKitMenu(event.getInventory())) {
+		if (KitsManager.isKitMenu(event.getInventory()) || scenarioManager.isScenarioMenu(event.getInventory())) {
 			event.setCancelled(true);
 			return;
 		}
@@ -484,100 +487,4 @@ public class ItemsListener implements Listener {
 			e.getPlayer().addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 200, 1));
 		}
 	}
-
-	private void handleScenarioInventory(InventoryClickEvent e){
-		if (!(e.getWhoClicked() instanceof Player)){
-			return;
-		}
-
-		InventoryView clickedInv = e.getView();
-
-		if (clickedInv == null || e.getCurrentItem() == null || !e.getCurrentItem().hasItemMeta()){
-			return;
-		}
-
-		Player player = (Player) e.getWhoClicked();
-		UhcPlayer uhcPlayer = playerManager.getUhcPlayer(player);
-		ItemStack item = e.getCurrentItem();
-		ItemMeta meta = item.getItemMeta();
-
-		boolean mainInventory = clickedInv.getTitle().equals(Lang.SCENARIO_GLOBAL_INVENTORY);
-		boolean editInventory = clickedInv.getTitle().equals(Lang.SCENARIO_GLOBAL_INVENTORY_EDIT);
-		boolean voteInventory = clickedInv.getTitle().equals(Lang.SCENARIO_GLOBAL_INVENTORY_VOTE);
-
-		// No scenario inventory!
-		if (!mainInventory && !editInventory && !voteInventory){
-			return;
-		}
-
-		e.setCancelled(true);
-		player.closeInventory();
-
-		// Get scenario info when right click or when on the global inventory menu.
-		if (e.getClick() == ClickType.RIGHT || mainInventory){
-			// Handle edit item
-			if (meta.getDisplayName().equals(Lang.SCENARIO_GLOBAL_ITEM_EDIT)) {
-				uhcPlayer.setBrowsingPage(0);
-				Inventory inv = scenarioManager.getScenarioEditInventory(0);
-				player.openInventory(inv);
-				return;
-			}
-
-			// Send scenario info
-			scenarioManager.getScenarioByName(meta.getDisplayName()).ifPresent(sce -> {
-				player.sendMessage(Lang.SCENARIO_GLOBAL_DESCRIPTION_HEADER.replace("%scenario%", sce.getInfo().getName()));
-				sce.getInfo().getDescription().forEach(s -> player.sendMessage(Lang.SCENARIO_GLOBAL_DESCRIPTION_PREFIX + s));
-			});
-		}else if (editInventory){
-			// Handle back item
-			if (item.getItemMeta().getDisplayName().equals(Lang.SCENARIO_GLOBAL_ITEM_BACK)) {
-				Inventory inv;
-
-				int page = uhcPlayer.getBrowsingPage() - 1;
-				if (page < 0) {
-					inv = scenarioManager.getScenarioMainInventory(true);
-				}else {
-					uhcPlayer.setBrowsingPage(page);
-					inv = scenarioManager.getScenarioEditInventory(page);
-				}
-				player.openInventory(inv);
-				return;
-			}
-			// Handle next item
-			if (item.getItemMeta().getDisplayName().equals(Lang.SCENARIO_GLOBAL_ITEM_NEXT)) {
-				int page = uhcPlayer.getBrowsingPage() + 1;
-				uhcPlayer.setBrowsingPage(page);
-				Inventory inv = scenarioManager.getScenarioEditInventory(page);
-				player.openInventory(inv);
-				return;
-			}
-
-			// toggle scenario
-			scenarioManager.getScenarioByName(meta.getDisplayName())
-					.ifPresent(scenarioManager::toggleScenario);
-
-			// Open edit inventory
-			player.openInventory(scenarioManager.getScenarioEditInventory(uhcPlayer.getBrowsingPage()));
-		}else if (voteInventory){
-			// Clicked scenario
-			final Scenario scenario = scenarioManager.getScenarioByName(meta.getDisplayName()).orElse(null);
-			if (scenario == null) {
-				return; // Player clicked on a menu item in the hotbar, ignore
-			}
-
-			// toggle scenario
-			if (uhcPlayer.getScenarioVotes().contains(scenario)){
-				uhcPlayer.getScenarioVotes().remove(scenario);
-			}else{
-				int maxVotes = config.get(MainConfig.MAX_SCENARIO_VOTES);
-				if (uhcPlayer.getScenarioVotes().size() == maxVotes){
-					player.sendMessage(Lang.SCENARIO_GLOBAL_VOTE_MAX.replace("%max%", String.valueOf(maxVotes)));
-					return;
-				}
-				uhcPlayer.getScenarioVotes().add(scenario);
-			}
-			player.openInventory(scenarioManager.getScenarioVoteInventory(uhcPlayer));
-		}
-	}
-
 }

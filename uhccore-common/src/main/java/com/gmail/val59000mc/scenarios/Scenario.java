@@ -156,6 +156,13 @@ public class Scenario {
 		return listener;
 	}
 
+	/**
+	 * @return a plain stack of the item that stands for this scenario in the menus
+	 */
+	public ItemStack newIcon() {
+		return material.getStack();
+	}
+
 	public ItemStack getScenarioItem() {
 		ItemStack item = material.getStack();
 		ItemMeta meta = item.getItemMeta();

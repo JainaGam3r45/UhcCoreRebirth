@@ -1,3 +1,125 @@
+# The scenario menus: the active scenarios (/scenarios and the lobby item), the editor and the vote.
+# Without this section they look like they always did, plus the description in the lore of each scenario.
+# A wrong value is reported in the console and goes back to its default. Colors work everywhere text is allowed:
+# legacy codes (&a, &l...) and hex (&#RRGGBB), servers older than 1.16 get the closest classic color instead.
+gui:
+  # How a scenario shows in the menus.
+  item:
+    # Name of the item, %name% is the name of the scenario. Without it the item color of lang.yml is used.
+    # name: '&5%name%'
+    # Lore of the item. %description% is the description of the scenario, %status% is what the menu says about it
+    # (see the status section below) and %name% the name of the scenario. Without it: description, blank line, status.
+    # lore:
+    #   - '%description%'
+    #   - ''
+    #   - '%status%'
+    # Color of the description lines.
+    description-color: '&7'
+    # Description lines longer than this many characters are wrapped, 0 to leave them alone.
+    wrap: 38
+    # Scenarios that are on (editor) or voted for (vote) shine and show this amount.
+    enabled-glow: true
+    enabled-amount: 2
+
+  # What %status% turns into in the lore.
+  status:
+    # The menu of active scenarios
+    active: '&aActive in this game'
+    # The editor
+    enabled: '&aEnabled &7(click to disable)'
+    disabled: '&cDisabled &7(click to enable)'
+    # The vote
+    voted: '&aVoted &7(click to remove your vote)'
+    not-voted: '&eClick to vote'
+
+  # The menu of the scenarios that are active.
+  main:
+    # Title of the menu. Without it the 'scenarios.global.inventory' text of lang.yml is used.
+    # Servers before 1.14 cut titles at 32 characters. In the editor and the vote %page% and %pages% work too.
+    # title: '&6&lScenarios'
+    # Number of rows, from 1 to 6.
+    rows: 3
+    # Decoration for the empty slots. Scenarios and buttons always go on top of it.
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: '&r'
+      # Numbers and ranges. Scenarios never go on these slots. Leave 'slots' out to fill every empty slot.
+      # slots: [0-8, 18-26]
+    # Opens the editor, only for players who can edit scenarios. Slot 0 is the top left corner, the default is the last slot.
+    edit_button:
+      enabled: true
+      material: BARRIER
+      # name: '&6Edit'
+      # slot: 26
+
+  # The editor, where scenarios are switched on and off.
+  edit:
+    # title: '&6&lScenarios &7(Edit)'
+    rows: 6
+    # Slots no scenario goes on. The bottom row by default, where the buttons are. Numbers and ranges.
+    # empty-slots: [45-53]
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: '&r'
+      # slots: [46-52]
+    # Goes to the page before, or back to the active scenarios from the first page.
+    back_button:
+      enabled: true
+      material: ARROW
+      # name: '&6Back'
+      # slot: 45
+    # Only there when there is another page.
+    next_button:
+      enabled: true
+      material: ARROW
+      # name: '&6Next'
+      # slot: 53
+
+  # The vote, where players pick the scenarios they want.
+  vote:
+    # title: '&6&lVote &7(Toggle votes)'
+    rows: 6
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: '&r'
+      # slots: [46-52]
+    # The buttons only show up when the scenarios don't fit in one page.
+    back_button:
+      enabled: true
+      material: ARROW
+      # name: '&6Back'
+      # slot: 45
+    next_button:
+      enabled: true
+      material: ARROW
+      # name: '&6Next'
+      # slot: 53
+
+  # Same four settings as every sound in config.yml: enabled, name, volume (1.0 is normal) and pitch (0.5 to 2.0).
+  # A sound this section doesn't mention stays silent.
+  sounds:
+    # Clicking a button or a scenario in the active scenarios menu
+    click:
+      enabled: false
+      name: CLICK
+      volume: 1.0
+      pitch: 1.0
+    # Switching a scenario on or off, or voting
+    toggle:
+      enabled: false
+      name: NOTE_PLING
+      volume: 1.0
+      pitch: 1.0
+    # Trying to vote with no votes left
+    error:
+      enabled: false
+      name: NOTE_BASS
+      volume: 1.0
+      pitch: 1.0
+
 cutclean:
   # Set to false to disable unlimited lapis in CutClean
   unlimited-lapis: true

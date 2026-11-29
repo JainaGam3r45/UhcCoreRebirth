@@ -2,6 +2,7 @@ package com.gmail.val59000mc.customitems;
 
 import com.gmail.val59000mc.exceptions.ParseException;
 import com.gmail.val59000mc.utils.JsonItemUtils;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
@@ -42,6 +43,17 @@ public final class ConfigItems {
 			}
 		}
 		return items;
+	}
+
+	/**
+	 * Reads a menu icon (material, name, lore, glow, custom-model-data) the way the kit menu does. Attribute lines are
+	 * always hidden, an icon is never meant to be used.
+	 *
+	 * @param defaultMaterial material to use when the section has none, null to make it mandatory
+	 * @param defaultName name to use when the section has none, null for the vanilla item name
+	 */
+	public static ItemStack parseIcon(ConfigurationSection section, @Nullable String defaultMaterial, @Nullable String defaultName) throws ParseException {
+		return KitItemParser.parseIcon(section, defaultMaterial, defaultName);
 	}
 
 	/**

@@ -429,6 +429,7 @@ public class GameManager{
 		KitsManager.loadKits();
 
 		OpenerItems.load(config);
+		scenarioManager.loadMenuSettings();
 
 		// Load crafts
 		CraftsManager.loadBannedCrafts();

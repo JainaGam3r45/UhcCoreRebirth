@@ -3,7 +3,6 @@ package com.gmail.val59000mc.scenarios;
 import com.gmail.val59000mc.UhcCore;
 import com.gmail.val59000mc.configuration.MainConfig;
 import com.gmail.val59000mc.configuration.YamlFile;
-import com.gmail.val59000mc.customitems.GameItem;
 import com.gmail.val59000mc.game.GameManager;
 import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.players.UhcPlayer;
@@ -12,22 +11,17 @@ import com.gmail.val59000mc.utils.FileUtils;
 import com.gmail.val59000mc.utils.NMSUtils;
 import com.gmail.val59000mc.utils.OreType;
 import com.gmail.val59000mc.utils.UniversalMaterial;
-import com.gmail.val59000mc.versionadapters.adapters.SetMaxStackSizeAdapter;
 
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.HandlerList;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemFlag;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nullable;
 import java.io.IOException;
@@ -44,14 +38,14 @@ public class ScenarioManager {
 
 	private static final Logger LOGGER = Logger.getLogger(ScenarioManager.class.getCanonicalName());
 
-	private static final int ROW = 9;
-
 	private final List<Scenario> registeredScenarios;
 	private final Map<Scenario, ScenarioListener> enabledScenarios;
+	private final ScenarioMenu menu;
 	private YamlConfiguration templateDefaults;
 
 	public ScenarioManager(){
 		registeredScenarios = new ArrayList<>();
+		menu = new ScenarioMenu(this);
 		// Linked so the menus and the scoreboard list active scenarios in the order they were enabled, not in hash order.
 		enabledScenarios = new LinkedHashMap<>();
 		Collections.addAll(registeredScenarios, Scenario.BUILD_IN_SCENARIOS);
@@ -319,93 +313,52 @@ public class ScenarioManager {
 		}
 	}
 
+	/**
+	 * @param editItem true to show the button that opens the editor
+	 * @return the menu of the active scenarios
+	 */
 	public Inventory getScenarioMainInventory(boolean editItem){
-
-		Inventory inv = Bukkit.createInventory(null,3*ROW, Lang.SCENARIO_GLOBAL_INVENTORY);
-
-		for (Scenario scenario : getEnabledScenarios()) {
-			if (scenario.isCompatibleWithVersion()) {
-				inv.addItem(scenario.getScenarioItem());
-			}
-		}
-
-		if (editItem){
-			// add edit item
-			ItemStack edit = new ItemStack(Material.BARRIER);
-			ItemMeta itemMeta = edit.getItemMeta();
-			itemMeta.setDisplayName(Lang.SCENARIO_GLOBAL_ITEM_EDIT);
-			edit.setItemMeta(itemMeta);
-
-			inv.setItem(26,edit);
-		}
-		return inv;
+		return menu.openMain(editItem);
 	}
 
 	public Inventory getScenarioEditInventory(int page) {
-		Inventory inv = Bukkit.createInventory(null,6*ROW, Lang.SCENARIO_GLOBAL_INVENTORY_EDIT);
-		int scenariosPerPage = 5*ROW;
-		int first = page * scenariosPerPage;
-		int last = first + scenariosPerPage;
-
-		inv.setItem(5*ROW, GameItem.SCENARIOS_BACK.getItem());
-
-		boolean isFull = true;
-		for (int i = first; i < last; i++) {
-			if (registeredScenarios.size() == i) {
-				isFull = false;
-				break;
-			}
-			Scenario scenario = registeredScenarios.get(i);
-
-			if (!scenario.isCompatibleWithVersion()){
-				continue;
-			}
-
-			ItemStack scenarioItem = scenario.getScenarioItem();
-			if (isEnabled(scenario)){
-				scenarioItem.addUnsafeEnchantment(Enchantment.DURABILITY, 1);
-
-				final ItemMeta stackSizeMeta = scenarioItem.getItemMeta();
-				UhcCore.getVersionAdapterLoader().getVersionAdapter(SetMaxStackSizeAdapter.class).setMaxStackSize(stackSizeMeta, 64);
-				scenarioItem.setItemMeta(stackSizeMeta);
-				scenarioItem.setAmount(2);
-
-				// Hide the enchantments, we don't want that text on the display item.
-				// Note: This only works if done AFTER adding the enchantment, as of Minecraft 1.20.5 (see https://github.com/PaperMC/Paper/issues/10693).
-				ItemMeta scenarioItemMeta = scenarioItem.getItemMeta();
-				scenarioItemMeta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
-				scenarioItem.setItemMeta(scenarioItemMeta);
-			}
-			inv.addItem(scenarioItem);
-		}
-
-		if (isFull) {
-			inv.setItem(5*ROW+8, GameItem.SCENARIOS_NEXT.getItem());
-		}
-
-		return inv;
+		return menu.openEdit(page);
 	}
 
 	public Inventory getScenarioVoteInventory(UhcPlayer uhcPlayer){
-		Set<Scenario> playerVotes = uhcPlayer.getScenarioVotes();
-		Inventory inv = Bukkit.createInventory(null,6*ROW, Lang.SCENARIO_GLOBAL_INVENTORY_VOTE);
+		return menu.openVote(uhcPlayer);
+	}
 
-		for (Scenario scenario : registeredScenarios){
-			if (!isVotable(scenario)) continue;
-
-			ItemStack item = scenario.getScenarioItem();
-
-			if (playerVotes.contains(scenario)) {
-				item.addUnsafeEnchantment(Enchantment.DURABILITY, 1);
-
-				final ItemMeta stackSizeMeta = item.getItemMeta();
-				UhcCore.getVersionAdapterLoader().getVersionAdapter(SetMaxStackSizeAdapter.class).setMaxStackSize(stackSizeMeta, 64);
-				item.setItemMeta(stackSizeMeta);
-				item.setAmount(2);
-			}
-			inv.addItem(item);
+	/**
+	 * Reads the gui section of scenarios.yml, the menus opened from now on use it.
+	 */
+	public void loadMenuSettings() {
+		try {
+			final YamlFile cfg = FileUtils.saveResourceIfNotAvailable(UhcCore.getPlugin(), "scenarios.yml");
+			// Brings the options of the scenarios added since the file was made, so admins can read them before enabling one.
+			cfg.addMissingKeysFromTemplate();
+			menu.load(cfg);
+		} catch (IOException | InvalidConfigurationException | RuntimeException ex) {
+			LOGGER.log(Level.WARNING, "Unable to read the gui section of scenarios.yml, the scenario menus use their defaults", ex);
 		}
-		return inv;
+	}
+
+	/**
+	 * @return true if the inventory is one of the scenario menus
+	 */
+	public boolean isScenarioMenu(Inventory inventory) {
+		return ScenarioMenu.isScenarioMenu(inventory);
+	}
+
+	/**
+	 * Handles a click in a scenario menu. The caller cancels the event.
+	 */
+	public void handleMenuClick(InventoryClickEvent event, UhcPlayer uhcPlayer) {
+		menu.handleClick(event, (Player) event.getWhoClicked(), uhcPlayer);
+	}
+
+	List<Scenario> getRegisteredScenarios() {
+		return Collections.unmodifiableList(registeredScenarios);
 	}
 
 	public void disableAllScenarios(){
@@ -567,7 +520,7 @@ public class ScenarioManager {
 		return templateDefaults;
 	}
 
-	private boolean isVotable(Scenario scenario) {
+	boolean isVotable(Scenario scenario) {
 		final List<String> blacklist = GameManager.getGameManager().getConfig().get(MainConfig.SCENARIO_VOTING_BLACKLIST);
 		return !blacklist.contains(scenario.getKey())
 			&& scenario.isCompatibleWithVersion()

@@ -489,7 +489,9 @@ public class Lang{
 		// Scenarios
 		SCENARIO_GLOBAL_DESCRIPTION_HEADER = getString(lang, "scenarios.global.description-header", "&5%scenario%&7:", 32);
 		SCENARIO_GLOBAL_DESCRIPTION_PREFIX = getString(lang, "scenarios.global.description-prefix", "&7- ", 32);
-		SCENARIO_GLOBAL_INVENTORY = getString(lang, "scenarios.global.inventory", "&6&lScenarios &7(Click for info)", 32);
+		// Clicking a scenario doesn't print its description anymore, it is in the lore of the item.
+		pathChanges |= replaceOldDefault(lang, "scenarios.global.inventory", "&6&lScenarios &7(Click for info)", "&6&lScenarios &7(Hover for info)");
+		SCENARIO_GLOBAL_INVENTORY = getString(lang, "scenarios.global.inventory", "&6&lScenarios &7(Hover for info)", 32);
 		SCENARIO_GLOBAL_INVENTORY_EDIT = getString(lang, "scenarios.global.inventory-edit", "&6&lScenarios &7(Edit)", 32);
 		SCENARIO_GLOBAL_INVENTORY_VOTE = getString(lang, "scenarios.global.inventory-vote", "&6&lVote &7(Toggle votes)", 32);
 		SCENARIO_GLOBAL_ITEM_EDIT = getString(lang, "scenarios.global.item-edit", "&6Edit");
