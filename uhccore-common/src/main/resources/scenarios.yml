@@ -388,3 +388,35 @@ blizzard:
   frost-overlay: true
   particles: true
   sounds: true
+scrooge:
+  # Players that have to be playing when PvP opens. With fewer, nobody is Scrooge this game and the ops are told.
+  min-players: 4
+  # Kills after which Scrooge is exposed to everybody.
+  reveal-kills: 2
+  # Max health Scrooge gains with each kill (2.0 is one heart), up to max-bonus-health in total. He is healed by the same amount.
+  bonus-health-per-kill: 2.0
+  max-bonus-health: 6.0
+  # Exposed Scrooge glows until he dies (1.9 and newer, older versions have no glowing).
+  glow: true
+  # Exposed Scrooge shows up on the action bar of everybody else as an arrow and a distance: for ping-duration
+  # seconds, every ping-interval seconds.
+  tracker: true
+  tracker-ping-interval: 30
+  tracker-ping-duration: 8
+  # Scrooge is exposed anyway when the deathmatch starts.
+  reveal-at-deathmatch: true
+  # What the killer's whole team gets for taking exposed Scrooge down (nothing if he dies to something else, or to his own team).
+  # Items are written like the ones of a kit (material, amount, name, lore, enchantments...).
+  bounty:
+    - material: GOLDEN_APPLE
+      amount: 3
+    - material: EXPERIENCE_BOTTLE
+      amount: 16
+    - material: COOKED_BEEF
+      amount: 8
+    - material: GOLDEN_CARROT
+      amount: 6
+  # Seconds of Regeneration II for the team that wins the bounty. 0 for none.
+  bounty-effect-seconds: 10
+  particles: true
+  sounds: true

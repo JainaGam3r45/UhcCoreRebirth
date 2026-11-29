@@ -329,5 +329,12 @@
 			"Every so often a polar wind warns everybody and a blizzard hits the overworld.",
 			"Out in the open you get cold, slow and finally hurt. A roof, a cave, a fire or leather armor keeps you alive."
 		]
+	},
+	"scrooge": {
+		"name": "Scrooge",
+		"description": [
+			"One random player is secretly Scrooge. Each kill makes him tougher, and after a couple of them everybody finds out who he is.",
+			"Exposed, he glows and the hunters get a tracker. Whoever kills him takes his hoard."
+		]
 	}
 }
