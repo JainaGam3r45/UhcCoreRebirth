@@ -134,3 +134,27 @@ advent_calendar:
         amount: 16
       - material: COOKED_BEEF
         amount: 8
+snowball_fight:
+  # Snowballs everybody starts with, and the most they can hold at once.
+  start-snowballs: 8
+  max-snowballs: 16
+  # Seconds until the next snowball. A fight lasts as long as the snowballs do.
+  regen-seconds: 6
+  # Health lost by a hit (1.0 is half a heart). Players that have PvP off, or are teammates with friendly fire off, take nothing.
+  damage: 1.0
+  # A hit in the face does this many times the damage, and blinds for a moment.
+  headshot-multiplier: 2.0
+  headshot-blindness-seconds: 1.5
+  # How many blocks above the feet of the target count as the face.
+  headshot-height: 1.25
+  # Slowness I after being hit, in seconds. 0 for none.
+  slowness-seconds: 2
+  # In the deathmatch the snowballs come back this many times faster.
+  deathmatch-regen-multiplier: 4
+  # Tell everybody when somebody dies to a snowball.
+  broadcast-kills: true
+  # Minecraft 26.4 makes snowballs push players. Set this to false to cancel that push, so every version plays the same.
+  # Older versions never push, this does nothing there.
+  knockback: true
+  particles: true
+  sounds: true
