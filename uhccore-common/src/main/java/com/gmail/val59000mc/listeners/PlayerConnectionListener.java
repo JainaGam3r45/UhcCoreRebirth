@@ -8,6 +8,7 @@ import com.gmail.val59000mc.game.GameManager;
 import com.gmail.val59000mc.game.GameState;
 import com.gmail.val59000mc.game.handlers.PlayerDeathHandler;
 import com.gmail.val59000mc.game.handlers.ScoreboardHandler;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.players.PlayerState;
 import com.gmail.val59000mc.players.PlayerManager;
 import com.gmail.val59000mc.players.UhcPlayer;
@@ -75,7 +76,7 @@ public class PlayerConnectionListener implements Listener{
 
 			if(gameManager.getGameState().equals(GameState.STARTING)){
 				playerManager.setPlayerSpectateAtLobby(uhcPlayer);
-				gameManager.broadcastInfoMessage(uhcPlayer.getName()+" has left while the game was starting and has been killed.");
+				gameManager.broadcastInfoMessage(Lang.PLAYERS_LEFT_WHILE_STARTING.replace("%player%", uhcPlayer.getName()));
 				if (gameManager.getConfig().get(MainConfig.STRIKE_LIGHTNING_ON_DEATH)) {
 					playerManager.strikeLightning(uhcPlayer);
 				}

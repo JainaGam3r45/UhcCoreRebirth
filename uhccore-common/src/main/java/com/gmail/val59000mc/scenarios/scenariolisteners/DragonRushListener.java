@@ -4,6 +4,7 @@ import com.gmail.val59000mc.UhcCore;
 import com.gmail.val59000mc.configuration.MainConfig;
 import com.gmail.val59000mc.exceptions.UhcPlayerNotOnlineException;
 import com.gmail.val59000mc.game.GameManager;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.versionadapters.adapters.GetWorldMinHeightAdapter;
 import com.gmail.val59000mc.players.PlayerState;
 import com.gmail.val59000mc.players.UhcPlayer;
@@ -43,7 +44,7 @@ public class DragonRushListener extends ScenarioListener {
 	@Override
 	public void onEnable() {
 		if (!GameManager.getGameManager().getConfig().get(MainConfig.ENABLE_THE_END)) {
-			Bukkit.broadcastMessage(ChatColor.RED + "[UhcCore] For DragonRush the end needs to be enabled first!");
+			Bukkit.broadcastMessage(Lang.SCENARIO_DRAGONRUSH_END_DISABLED_ERROR);
 			getScenarioManager().disableScenario(Scenario.DRAGON_RUSH);
 			return;
 		}

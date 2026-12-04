@@ -19,7 +19,7 @@ public class HubCommandExecutor implements CommandExecutor{
 	@Override
 	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
 		if (!(sender instanceof Player)){
-			sender.sendMessage("Only players can use this command!");
+			sender.sendMessage(Lang.COMMAND_ONLY_PLAYERS);
 			return true;
 		}
 

@@ -1,5 +1,6 @@
 package com.gmail.val59000mc.commands;
 
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.maploader.MapLoader;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -18,7 +19,7 @@ public class SeedCommandExecutor implements CommandExecutor{
 	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
 		World world = mapLoader.getUhcWorld(World.Environment.NORMAL);
 		if (world == null){
-			sender.sendMessage("Please wait for the game to fully load.");
+			sender.sendMessage(Lang.COMMAND_SEED_NOT_LOADED);
 			return true;
 		}
 

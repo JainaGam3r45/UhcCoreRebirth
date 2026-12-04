@@ -1,7 +1,6 @@
 package com.gmail.val59000mc.commands;
 
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -10,6 +9,7 @@ import org.bukkit.entity.Player;
 
 import com.gmail.val59000mc.game.GameManager;
 import com.gmail.val59000mc.game.GameState;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.players.PlayerManager;
 import com.gmail.val59000mc.players.UhcPlayer;
 
@@ -26,12 +26,12 @@ public class ReviveCommandExecutor implements CommandExecutor{
 	@Override
 	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
 		if (args.length != 1 && args.length != 2){
-			sender.sendMessage(ChatColor.RED + "Correct usage: '/revive <player>' or use '/revive <player> clear' to respawn the player without giving their items back.");
+			sender.sendMessage(Lang.COMMAND_REVIVE_USAGE);
 			return true;
 		}
 
 		if (gameManager.getGameState() != GameState.PLAYING && gameManager.getGameState() != GameState.DEATHMATCH){
-			sender.sendMessage(ChatColor.RED + "You can only use this command while playing!");
+			sender.sendMessage(Lang.COMMAND_PLAYING_ONLY);
 			return true;
 		}
 
@@ -40,7 +40,7 @@ public class ReviveCommandExecutor implements CommandExecutor{
 
 		OfflinePlayer player = findOnlineOrOfflinePlayer(name);
 		if (player == null) {
-			sender.sendMessage(ChatColor.RED + "Player not found!");
+			sender.sendMessage(Lang.COMMAND_REVIVE_PLAYER_NOT_FOUND);
 			return true;
 		}
 
@@ -49,15 +49,15 @@ public class ReviveCommandExecutor implements CommandExecutor{
 			.anyMatch(p -> p.getUuid().equals(player.getUniqueId()));
 
 		if (!playerIsDead) {
-			sender.sendMessage(ChatColor.RED + "Player is not dead!");
+			sender.sendMessage(Lang.COMMAND_REVIVE_PLAYER_NOT_DEAD);
 			return true;
 		}
 
 		playerManager.revivePlayer(player.getUniqueId(), player.getName(), spawnWithItems);
 		if (player.isOnline()) {
-			sender.sendMessage(ChatColor.GREEN + name + " has been revived!");
+			sender.sendMessage(Lang.COMMAND_REVIVE_REVIVED.replace("%player%", name));
 		} else {
-			sender.sendMessage(ChatColor.GREEN + name + " can now join the game!");
+			sender.sendMessage(Lang.COMMAND_REVIVE_CAN_JOIN.replace("%player%", name));
 		}
 		return true;
 	}

@@ -5,6 +5,7 @@ import com.gmail.val59000mc.events.PlayerStartsPlayingEvent;
 import com.gmail.val59000mc.events.UhcGameStateChangedEvent;
 import com.gmail.val59000mc.events.UhcPlayerStateChangedEvent;
 import com.gmail.val59000mc.game.GameState;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.players.PlayerState;
 import com.gmail.val59000mc.players.UhcPlayer;
 import com.gmail.val59000mc.scenarios.Scenario;
@@ -19,7 +20,7 @@ public class AnonymousListener extends ScenarioListener{
 	@Override
 	public void onEnable(){
 		if (!Dependencies.getProtocolLibLoaded()){
-			Bukkit.broadcastMessage(ChatColor.RED + "[UhcCore] For Anonymous ProtocolLib needs to be installed!");
+			Bukkit.broadcastMessage(Lang.SCENARIO_ANONYMOUS_PROTOCOLLIB_ERROR);
 			getScenarioManager().disableScenario(Scenario.ANONYMOUS);
 			return;
 		}

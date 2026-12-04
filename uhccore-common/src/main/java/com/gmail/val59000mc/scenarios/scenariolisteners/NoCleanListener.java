@@ -10,7 +10,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -71,14 +70,14 @@ public class NoCleanListener extends ScenarioListener {
 				if (now >= expiresAt) {
 					if (player != null && player.isOnline()) {
 						player.sendMessage(Lang.SCENARIO_NOCLEAN_VULNERABLE);
-						VersionBridgeProvider.getBridge().sendActionBar(player, ChatColor.RED + "NoClean protection expired!");
+						VersionBridgeProvider.getBridge().sendActionBar(player, Lang.SCENARIO_NOCLEAN_ACTIONBAR_EXPIRED);
 					}
 					return true;
 				}
 
 				if (player != null && player.isOnline()) {
 					long remainingSeconds = (expiresAt - now + 999) / 1000;
-					String message = ChatColor.GOLD + "NoClean: " + ChatColor.YELLOW + remainingSeconds + "s remaining";
+					String message = Lang.SCENARIO_NOCLEAN_ACTIONBAR_REMAINING.replace("%time%", String.valueOf(remainingSeconds));
 					VersionBridgeProvider.getBridge().sendActionBar(player, message);
 				}
 				return false;
@@ -102,9 +101,9 @@ public class NoCleanListener extends ScenarioListener {
 		if (pvpCooldown.remove(player.getUniqueId()) != null) {
 			player.sendMessage(Lang.SCENARIO_NOCLEAN_VULNERABLE);
 			if (reason != null && !reason.isEmpty()) {
-				player.sendMessage(ChatColor.RED + reason);
+				player.sendMessage(reason);
 			}
-			VersionBridgeProvider.getBridge().sendActionBar(player, ChatColor.RED + "NoClean protection lost!");
+			VersionBridgeProvider.getBridge().sendActionBar(player, Lang.SCENARIO_NOCLEAN_ACTIONBAR_LOST);
 		}
 	}
 
@@ -116,7 +115,7 @@ public class NoCleanListener extends ScenarioListener {
 			pvpCooldown.put(killer.getUniqueId(), System.currentTimeMillis() + duration * TimeUtils.SECOND);
 			String message = Lang.SCENARIO_NOCLEAN_INVULNERABLE.replace("%time%", String.valueOf(duration));
 			killer.sendMessage(message);
-			VersionBridgeProvider.getBridge().sendActionBar(killer, ChatColor.GREEN + "NoClean protection active (" + duration + "s)");
+			VersionBridgeProvider.getBridge().sendActionBar(killer, Lang.SCENARIO_NOCLEAN_ACTIONBAR_ACTIVE.replace("%time%", String.valueOf(duration)));
 		}
 	}
 
@@ -138,7 +137,7 @@ public class NoCleanListener extends ScenarioListener {
 	public void onEntityDamageByEntityMonitor(EntityDamageByEntityEvent e) {
 		Player damager = resolvePlayerAttack(e);
 		if (damager != null && isProtected(damager.getUniqueId())) {
-			breakProtection(damager, "Protection broken because you attacked another player!");
+			breakProtection(damager, Lang.SCENARIO_NOCLEAN_BROKEN_ATTACK);
 		}
 	}
 
@@ -177,7 +176,7 @@ public class NoCleanListener extends ScenarioListener {
 		}
 
 		if (projectile instanceof Arrow || projectile instanceof ThrownPotion || isOffensiveProjectile(projectile)) {
-			breakProtection(player, "Protection broken because you fired an offensive projectile!");
+			breakProtection(player, Lang.SCENARIO_NOCLEAN_BROKEN_PROJECTILE);
 		}
 	}
 
@@ -196,7 +195,7 @@ public class NoCleanListener extends ScenarioListener {
 				|| materialName.contains("TNT");
 
 		if (isHazard && isNearOtherPlayers(player, block.getLocation(), 15.0)) {
-			breakProtection(player, "Protection broken because you placed a hazard near another player!");
+			breakProtection(player, Lang.SCENARIO_NOCLEAN_BROKEN_HAZARD);
 		}
 	}
 
@@ -211,7 +210,7 @@ public class NoCleanListener extends ScenarioListener {
 		// getBlock() doesn't exist on 1.8.8, so work out the target from the clicked face.
 		Location target = e.getBlockClicked().getRelative(e.getBlockFace()).getLocation();
 		if (isNearOtherPlayers(player, target, 15.0)) {
-			breakProtection(player, "Protection broken because you placed a hazard near another player!");
+			breakProtection(player, Lang.SCENARIO_NOCLEAN_BROKEN_HAZARD);
 		}
 	}
 

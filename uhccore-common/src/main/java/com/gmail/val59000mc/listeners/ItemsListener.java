@@ -397,19 +397,19 @@ public class ItemsListener implements Listener {
 
 	private void handleTeamInviteReply(UhcPlayer uhcPlayer, ItemStack item, boolean accepted){
 		if (!item.hasItemMeta()){
-			uhcPlayer.sendMessage("Something went wrong!");
+			uhcPlayer.sendMessage(Lang.TEAM_MESSAGE_INVITE_REPLY_ERROR);
 			return;
 		}
 
 		ItemMeta meta = item.getItemMeta();
 
 		if (!meta.hasLore()){
-			uhcPlayer.sendMessage("Something went wrong!");
+			uhcPlayer.sendMessage(Lang.TEAM_MESSAGE_INVITE_REPLY_ERROR);
 			return;
 		}
 
 		if (meta.getLore().size() != 2){
-			uhcPlayer.sendMessage("Something went wrong!");
+			uhcPlayer.sendMessage(Lang.TEAM_MESSAGE_INVITE_REPLY_ERROR);
 			return;
 		}
 

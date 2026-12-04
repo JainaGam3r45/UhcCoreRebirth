@@ -1,6 +1,7 @@
 package com.gmail.val59000mc.commands;
 
 import com.gmail.val59000mc.exceptions.ParseException;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.utils.FileUtils;
 import com.gmail.val59000mc.utils.JsonItemStack;
 import com.gmail.val59000mc.utils.JsonItemUtils;
@@ -29,7 +30,7 @@ public class ItemInfoCommandExecutor implements CommandExecutor{
 	@Override @SuppressWarnings("deprecation")
 	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
 		if (!(sender instanceof Player)){
-			sender.sendMessage("Only players can use this command!");
+			sender.sendMessage(Lang.COMMAND_ONLY_PLAYERS);
 			return true;
 		}
 
@@ -47,7 +48,7 @@ public class ItemInfoCommandExecutor implements CommandExecutor{
 		}
 
 		if (item.getType() == Material.AIR){
-			player.sendMessage(ChatColor.RED + "Please hold a item first!");
+			player.sendMessage(Lang.COMMAND_ITEMINFO_NO_ITEM);
 			return true;
 		}
 
@@ -57,7 +58,7 @@ public class ItemInfoCommandExecutor implements CommandExecutor{
 				min = Integer.parseInt(args[0]);
 				max = Integer.parseInt(args[1]);
 			}catch (IllegalArgumentException ex){
-				player.sendMessage(ChatColor.RED + "Usage: /iteminfo [minimum] [maximum]");
+				player.sendMessage(Lang.COMMAND_ITEMINFO_USAGE);
 				return true;
 			}
 
@@ -91,13 +92,13 @@ public class ItemInfoCommandExecutor implements CommandExecutor{
 		String json = JsonItemUtils.getItemJson(item);
 
 		if (json.length() > 100){
-			player.sendMessage(ChatColor.GREEN + "Item Json is too big for chat, uploading to paste bin ...");
+			player.sendMessage(Lang.COMMAND_ITEMINFO_JSON_TOO_BIG);
 
 			String url;
 			try{
 				url = FileUtils.uploadTextFile(new StringBuilder(json));
 			}catch (IOException ex){
-				player.sendMessage(ChatColor.RED + "Failed to upload item json to paste bin, check console for more detail.");
+				player.sendMessage(Lang.COMMAND_ITEMINFO_UPLOAD_FAILED);
 				LOGGER.log(Level.WARNING, "Failed to upload item JSON", ex);
 				return;
 			}
@@ -108,7 +109,7 @@ public class ItemInfoCommandExecutor implements CommandExecutor{
 
 		String text = ChatColor.DARK_GREEN + " Json-Item: " + ChatColor.RESET + json;
 		if (PaperLib.isSpigot()){
-			SpigotUtils.sendMessage(player, text, ChatColor.GREEN + "Click to copy", json, SpigotUtils.Action.SUGGEST);
+			SpigotUtils.sendMessage(player, text, Lang.COMMAND_ITEMINFO_CLICK_TO_COPY, json, SpigotUtils.Action.SUGGEST);
 		}else{
 			player.sendMessage(text);
 		}

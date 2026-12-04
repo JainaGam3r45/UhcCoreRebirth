@@ -1,5 +1,7 @@
 package com.gmail.val59000mc.utils;
 
+import com.gmail.val59000mc.languages.Lang;
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -10,7 +12,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
@@ -86,9 +87,8 @@ public class UpdateChecker {
 
 	public static void notifyPlayerIfAdmin(Player player) {
 		if (updateAvailable && (player.isOp() || player.hasPermission("uhc-core.admin"))) {
-			player.sendMessage(ChatColor.GOLD + "[UhcCore] " + ChatColor.YELLOW + "A new update is available: "
-				+ ChatColor.GREEN + latestVersion + ChatColor.YELLOW + "!");
-			player.sendMessage(ChatColor.GOLD + "[UhcCore] " + ChatColor.AQUA + "Download: " + RELEASES_URL);
+			player.sendMessage(Lang.UPDATE_AVAILABLE.replace("%version%", latestVersion));
+			player.sendMessage(Lang.UPDATE_DOWNLOAD.replace("%url%", RELEASES_URL));
 		}
 	}
 

@@ -2,9 +2,9 @@ package com.gmail.val59000mc.scenarios.scenariolisteners;
 
 import com.gmail.val59000mc.events.PlayerStartsPlayingEvent;
 import com.gmail.val59000mc.exceptions.UhcPlayerNotOnlineException;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.scenarios.ScenarioListener;
 import com.gmail.val59000mc.utils.UniversalMaterial;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -22,7 +22,7 @@ public class NineSlotsListener extends ScenarioListener{
 	public void onEnable(){
 		fillItem = UniversalMaterial.LIGHT_GRAY_STAINED_GLASS_PANE.getStack();
 		ItemMeta meta = fillItem.getItemMeta();
-		meta.setDisplayName(ChatColor.RED.toString() + ChatColor.BOLD + "BLOCKED");
+		meta.setDisplayName(Lang.SCENARIO_NINESLOTS_BLOCKED);
 		fillItem.setItemMeta(meta);
 	}
 

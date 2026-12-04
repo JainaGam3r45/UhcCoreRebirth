@@ -6,7 +6,6 @@ import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.players.PlayerState;
 import com.gmail.val59000mc.players.UhcPlayer;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -24,7 +23,7 @@ public class TeleportCommandExecutor implements CommandExecutor{
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args){
 		if (!(sender instanceof Player)){
-			sender.sendMessage("Only players can teleport!");
+			sender.sendMessage(Lang.COMMAND_ONLY_PLAYERS_TELEPORT);
 			return true;
 		}
 
@@ -48,7 +47,7 @@ public class TeleportCommandExecutor implements CommandExecutor{
 				y = Double.parseDouble(args[1]);
 				z = Double.parseDouble(args[2]);
 			}catch (NumberFormatException ex){
-				sender.sendMessage(ChatColor.RED + "Invalid coordinates!");
+				sender.sendMessage(Lang.COMMAND_TELEPORT_INVALID_COORDINATES);
 				return true;
 			}
 
@@ -67,7 +66,7 @@ public class TeleportCommandExecutor implements CommandExecutor{
 			player2 = Bukkit.getPlayer(args[1]);
 
 			if (player1 == null || player2 == null){
-				sender.sendMessage(ChatColor.RED + "That player can not be found!");
+				sender.sendMessage(Lang.COMMAND_TELEPORT_PLAYER_NOT_FOUND);
 				return true;
 			}
 

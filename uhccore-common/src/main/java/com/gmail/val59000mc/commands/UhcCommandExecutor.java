@@ -8,6 +8,7 @@ import com.gmail.val59000mc.exceptions.UhcTeamException;
 import com.gmail.val59000mc.game.GameManager;
 import com.gmail.val59000mc.game.GameState;
 import com.gmail.val59000mc.host.HostMenu;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.players.PlayerState;
 import com.gmail.val59000mc.players.PlayerManager;
 import com.gmail.val59000mc.players.TeamManager;
@@ -19,7 +20,6 @@ import com.gmail.val59000mc.utils.TimeUtils;
 import java.util.logging.Logger;
 
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -39,13 +39,13 @@ public class UhcCommandExecutor implements CommandExecutor{
 	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args){
 
 		if (args.length == 1 && args[0].equalsIgnoreCase("version")){
-			sender.sendMessage(ChatColor.GREEN + "UhcCore version: " + UhcCore.getPlugin().getDescription().getVersion());
+			sender.sendMessage(Lang.COMMAND_UHC_VERSION.replace("%version%", UhcCore.getPlugin().getDescription().getVersion()));
 			return true;
 		}
 
 		if (args.length == 1 && args[0].equalsIgnoreCase("reload")){
 			if (!sender.hasPermission("uhc-core.commands.reload")){
-				sender.sendMessage(ChatColor.RED + "You don't have the permission to use this command");
+				sender.sendMessage(Lang.COMMAND_UHC_RELOAD_NO_PERMISSION);
 				return true;
 			}
 
@@ -53,13 +53,13 @@ public class UhcCommandExecutor implements CommandExecutor{
 			Bukkit.getServer().resetRecipes();
 			gameManager.loadConfig();
 			UhcItems.refreshLobbyItems();
-			sender.sendMessage(ChatColor.GREEN + "config.yml, lang.yml and scoreboard.yml have been reloaded");
+			sender.sendMessage(Lang.COMMAND_UHC_RELOADED);
 			return true;
 		}
 
 		if (args.length >= 1 && args[0].equalsIgnoreCase("revive")){
 			if (!sender.hasPermission("uhc-core.commands.revive")){
-				sender.sendMessage(ChatColor.RED + "You don't have permission to revive players.");
+				sender.sendMessage(Lang.COMMAND_UHC_REVIVE_NO_PERMISSION);
 				return true;
 			}
 			return handleReviveSubCommand(sender, args);
@@ -67,7 +67,7 @@ public class UhcCommandExecutor implements CommandExecutor{
 
 		if (args.length >= 1 && args[0].equalsIgnoreCase("latescatter")){
 			if (!sender.hasPermission("uhc-core.commands.latescatter")){
-				sender.sendMessage(ChatColor.RED + "You don't have permission to late scatter players.");
+				sender.sendMessage(Lang.COMMAND_UHC_LATESCATTER_NO_PERMISSION);
 				return true;
 			}
 			return handleLateScatterSubCommand(sender, args);
@@ -75,7 +75,7 @@ public class UhcCommandExecutor implements CommandExecutor{
 
 		if (args.length >= 1 && args[0].equalsIgnoreCase("timer")){
 			if (!sender.hasPermission("uhc-core.commands.timer")){
-				sender.sendMessage(ChatColor.RED + "You don't have permission to modify the game timer.");
+				sender.sendMessage(Lang.COMMAND_UHC_TIMER_NO_PERMISSION);
 				return true;
 			}
 			return handleTimerSubCommand(sender, args);
@@ -83,7 +83,7 @@ public class UhcCommandExecutor implements CommandExecutor{
 
 		if (args.length == 1 && args[0].equalsIgnoreCase("host")){
 			if (!sender.hasPermission(HostMenu.PERMISSION)){
-				sender.sendMessage(ChatColor.RED + "You don't have permission to change the host settings.");
+				sender.sendMessage(Lang.COMMAND_UHC_HOST_NO_PERMISSION);
 				return true;
 			}
 			return handleHostSubCommand(sender);
@@ -91,7 +91,7 @@ public class UhcCommandExecutor implements CommandExecutor{
 
 		// debug commands
 		if (!sender.hasPermission("uhc-core.commands.debug")){
-			sender.sendMessage(ChatColor.RED + "You don't have the permission to use UhcCore debug commands");
+			sender.sendMessage(Lang.COMMAND_UHC_DEBUG_NO_PERMISSION);
 			return true;
 		}
 
@@ -207,12 +207,12 @@ public class UhcCommandExecutor implements CommandExecutor{
 
 	private boolean handleReviveSubCommand(CommandSender sender, String[] args) {
 		if (gameManager.getGameState() != GameState.PLAYING && gameManager.getGameState() != GameState.DEATHMATCH) {
-			sender.sendMessage(ChatColor.RED + "You can only use this command while playing!");
+			sender.sendMessage(Lang.COMMAND_PLAYING_ONLY);
 			return true;
 		}
 
 		if (args.length < 2) {
-			sender.sendMessage(ChatColor.RED + "Usage: /uhc revive <player> [clear]");
+			sender.sendMessage(Lang.COMMAND_UHC_REVIVE_USAGE);
 			return true;
 		}
 
@@ -229,12 +229,12 @@ public class UhcCommandExecutor implements CommandExecutor{
 		}
 
 		if (targetUhcPlayer == null) {
-			sender.sendMessage(ChatColor.RED + "Player " + targetName + " not found!");
+			sender.sendMessage(Lang.COMMAND_UHC_PLAYER_NOT_FOUND.replace("%player%", targetName));
 			return true;
 		}
 
 		if (!targetUhcPlayer.isDead()) {
-			sender.sendMessage(ChatColor.RED + "Player " + targetName + " is not dead!");
+			sender.sendMessage(Lang.COMMAND_UHC_PLAYER_NOT_DEAD.replace("%player%", targetName));
 			return true;
 		}
 
@@ -242,22 +242,22 @@ public class UhcCommandExecutor implements CommandExecutor{
 
 		try {
 			Player onlinePlayer = targetUhcPlayer.getPlayer();
-			onlinePlayer.sendMessage(ChatColor.GREEN + "You have been revived by an administrator!");
-			sender.sendMessage(ChatColor.GREEN + targetUhcPlayer.getName() + " has been revived!");
+			onlinePlayer.sendMessage(Lang.COMMAND_UHC_REVIVED_BY_ADMIN);
+			sender.sendMessage(Lang.COMMAND_REVIVE_REVIVED.replace("%player%", targetUhcPlayer.getName()));
 		} catch (UhcPlayerNotOnlineException e) {
-			sender.sendMessage(ChatColor.GREEN + targetUhcPlayer.getName() + " can now join the game!");
+			sender.sendMessage(Lang.COMMAND_REVIVE_CAN_JOIN.replace("%player%", targetUhcPlayer.getName()));
 		}
 		return true;
 	}
 
 	private boolean handleLateScatterSubCommand(CommandSender sender, String[] args) {
 		if (gameManager.getGameState() != GameState.PLAYING && gameManager.getGameState() != GameState.DEATHMATCH) {
-			sender.sendMessage(ChatColor.RED + "You can only use this command while playing!");
+			sender.sendMessage(Lang.COMMAND_PLAYING_ONLY);
 			return true;
 		}
 
 		if (args.length < 2) {
-			sender.sendMessage(ChatColor.RED + "Usage: /uhc latescatter <player> [team]");
+			sender.sendMessage(Lang.COMMAND_UHC_LATESCATTER_USAGE);
 			return true;
 		}
 
@@ -273,7 +273,7 @@ public class UhcCommandExecutor implements CommandExecutor{
 		}
 
 		if (targetUhcPlayer == null) {
-			sender.sendMessage(ChatColor.RED + "Player " + targetName + " not found!");
+			sender.sendMessage(Lang.COMMAND_UHC_PLAYER_NOT_FOUND.replace("%player%", targetName));
 			return true;
 		}
 
@@ -281,19 +281,19 @@ public class UhcCommandExecutor implements CommandExecutor{
 		try {
 			onlinePlayer = targetUhcPlayer.getPlayer();
 		} catch (UhcPlayerNotOnlineException e) {
-			sender.sendMessage(ChatColor.RED + "Player " + targetUhcPlayer.getName() + " must be online to be late-scattered!");
+			sender.sendMessage(Lang.COMMAND_UHC_LATESCATTER_OFFLINE.replace("%player%", targetUhcPlayer.getName()));
 			return true;
 		}
 
 		if (targetUhcPlayer.getState() == PlayerState.PLAYING) {
-			sender.sendMessage(ChatColor.RED + "Player " + targetUhcPlayer.getName() + " is already playing!");
+			sender.sendMessage(Lang.COMMAND_UHC_LATESCATTER_ALREADY_PLAYING.replace("%player%", targetUhcPlayer.getName()));
 			return true;
 		}
 
 		// Mid-game joiners show up as DEAD spectators, and those are exactly who latescatter is for.
 		// Anyone who was actually in the game and died needs the revive cleanup (zombie, timebomb, snapshot).
 		if (targetUhcPlayer.getState() == PlayerState.DEAD && targetUhcPlayer.getHasBeenTeleportedToLocation()) {
-			sender.sendMessage(ChatColor.RED + "Player " + targetUhcPlayer.getName() + " is dead, use /uhc revive instead.");
+			sender.sendMessage(Lang.COMMAND_UHC_LATESCATTER_DEAD.replace("%player%", targetUhcPlayer.getName()));
 			return true;
 		}
 
@@ -313,11 +313,11 @@ public class UhcCommandExecutor implements CommandExecutor{
 				try {
 					targetTeam.join(targetUhcPlayer);
 				} catch (UhcTeamException e) {
-					sender.sendMessage(ChatColor.RED + "Failed to join team: " + e.getMessage());
+					sender.sendMessage(Lang.COMMAND_UHC_LATESCATTER_TEAM_ERROR.replace("%error%", String.valueOf(e.getMessage())));
 					return true;
 				}
 			} else {
-				sender.sendMessage(ChatColor.RED + "Team " + teamQuery + " not found!");
+				sender.sendMessage(Lang.COMMAND_UHC_LATESCATTER_TEAM_NOT_FOUND.replace("%team%", teamQuery));
 				return true;
 			}
 		} else {
@@ -328,18 +328,18 @@ public class UhcCommandExecutor implements CommandExecutor{
 		}
 
 		pm.lateScatterPlayer(targetUhcPlayer);
-		sender.sendMessage(ChatColor.GREEN + targetUhcPlayer.getName() + " has been late scattered into the game!");
-		onlinePlayer.sendMessage(ChatColor.GREEN + "You have been scattered into the game!");
+		sender.sendMessage(Lang.COMMAND_UHC_LATESCATTER_DONE.replace("%player%", targetUhcPlayer.getName()));
+		onlinePlayer.sendMessage(Lang.COMMAND_UHC_LATESCATTER_SCATTERED);
 		return true;
 	}
 
 	private boolean handleHostSubCommand(CommandSender sender) {
 		if (!(sender instanceof Player)) {
-			sender.sendMessage(ChatColor.RED + "Only players can open the host menu.");
+			sender.sendMessage(Lang.COMMAND_ONLY_PLAYERS_HOST);
 			return true;
 		}
 		if (gameManager.getGameState() != GameState.WAITING) {
-			sender.sendMessage(ChatColor.RED + "Host settings can only be changed while players wait in the lobby.");
+			sender.sendMessage(Lang.COMMAND_UHC_HOST_LOBBY_ONLY);
 			return true;
 		}
 
@@ -349,12 +349,12 @@ public class UhcCommandExecutor implements CommandExecutor{
 
 	private boolean handleTimerSubCommand(CommandSender sender, String[] args) {
 		if (gameManager.getGameState() != GameState.PLAYING && gameManager.getGameState() != GameState.DEATHMATCH) {
-			sender.sendMessage(ChatColor.RED + "You can only use this command while playing!");
+			sender.sendMessage(Lang.COMMAND_PLAYING_ONLY);
 			return true;
 		}
 
 		if (args.length < 2) {
-			sender.sendMessage(ChatColor.RED + "Usage: /uhc timer <set|add|pause> [seconds]");
+			sender.sendMessage(Lang.COMMAND_UHC_TIMER_USAGE);
 			return true;
 		}
 
@@ -363,17 +363,17 @@ public class UhcCommandExecutor implements CommandExecutor{
 			case "pause": {
 				boolean paused = gameManager.toggleTimerPause();
 				if (paused) {
-					gameManager.broadcastInfoMessage(ChatColor.GOLD + "The game timer has been paused by an administrator.");
-					sender.sendMessage(ChatColor.GREEN + "Timer paused.");
+					gameManager.broadcastInfoMessage(Lang.COMMAND_UHC_TIMER_PAUSED_BROADCAST);
+					sender.sendMessage(Lang.COMMAND_UHC_TIMER_PAUSED);
 				} else {
-					gameManager.broadcastInfoMessage(ChatColor.GOLD + "The game timer has been resumed.");
-					sender.sendMessage(ChatColor.GREEN + "Timer resumed.");
+					gameManager.broadcastInfoMessage(Lang.COMMAND_UHC_TIMER_RESUMED_BROADCAST);
+					sender.sendMessage(Lang.COMMAND_UHC_TIMER_RESUMED);
 				}
 				return true;
 			}
 			case "set": {
 				if (args.length < 3) {
-					sender.sendMessage(ChatColor.RED + "Usage: /uhc timer set <seconds>");
+					sender.sendMessage(Lang.COMMAND_UHC_TIMER_SET_USAGE);
 					return true;
 				}
 				Long parsed = parseTimerSeconds(sender, args[2], false);
@@ -382,13 +382,13 @@ public class UhcCommandExecutor implements CommandExecutor{
 				}
 				long seconds = parsed;
 				gameManager.setTimer(seconds);
-				gameManager.broadcastInfoMessage(ChatColor.GOLD + "Game timer set to " + TimeUtils.getFormattedTime(seconds) + " by an administrator.");
-				sender.sendMessage(ChatColor.GREEN + "Timer set to " + seconds + "s (" + TimeUtils.getFormattedTime(seconds) + ").");
+				gameManager.broadcastInfoMessage(Lang.COMMAND_UHC_TIMER_SET_BROADCAST.replace("%time%", TimeUtils.getFormattedTime(seconds)));
+				sender.sendMessage(Lang.COMMAND_UHC_TIMER_SET.replace("%seconds%", String.valueOf(seconds)).replace("%time%", TimeUtils.getFormattedTime(seconds)));
 				return true;
 			}
 			case "add": {
 				if (args.length < 3) {
-					sender.sendMessage(ChatColor.RED + "Usage: /uhc timer add <seconds>");
+					sender.sendMessage(Lang.COMMAND_UHC_TIMER_ADD_USAGE);
 					return true;
 				}
 				Long parsed = parseTimerSeconds(sender, args[2], true);
@@ -398,12 +398,12 @@ public class UhcCommandExecutor implements CommandExecutor{
 				long seconds = parsed;
 				gameManager.adjustTimer(seconds);
 				long current = gameManager.getElapsedTime();
-				gameManager.broadcastInfoMessage(ChatColor.GOLD + "Game timer adjusted by " + (seconds >= 0 ? "+" : "") + seconds + "s by an administrator.");
-				sender.sendMessage(ChatColor.GREEN + "Timer adjusted by " + seconds + "s. Current time: " + TimeUtils.getFormattedTime(current));
+				gameManager.broadcastInfoMessage(Lang.COMMAND_UHC_TIMER_ADD_BROADCAST.replace("%seconds%", (seconds >= 0 ? "+" : "") + seconds));
+				sender.sendMessage(Lang.COMMAND_UHC_TIMER_ADD.replace("%seconds%", String.valueOf(seconds)).replace("%time%", TimeUtils.getFormattedTime(current)));
 				return true;
 			}
 			default:
-				sender.sendMessage(ChatColor.RED + "Usage: /uhc timer <set|add|pause> [seconds]");
+				sender.sendMessage(Lang.COMMAND_UHC_TIMER_USAGE);
 				return true;
 		}
 	}
@@ -414,13 +414,13 @@ public class UhcCommandExecutor implements CommandExecutor{
 		try {
 			seconds = Long.parseLong(input);
 		} catch (NumberFormatException e) {
-			sender.sendMessage(ChatColor.RED + "Invalid number of seconds: " + input);
+			sender.sendMessage(Lang.COMMAND_UHC_TIMER_INVALID_NUMBER.replace("%input%", input));
 			return null;
 		}
 
 		long min = allowNegative ? -Integer.MAX_VALUE : 0;
 		if (seconds < min || seconds > Integer.MAX_VALUE) {
-			sender.sendMessage(ChatColor.RED + "Seconds must be between " + min + " and " + Integer.MAX_VALUE + ".");
+			sender.sendMessage(Lang.COMMAND_UHC_TIMER_OUT_OF_RANGE.replace("%min%", String.valueOf(min)).replace("%max%", String.valueOf(Integer.MAX_VALUE)));
 			return null;
 		}
 		return seconds;

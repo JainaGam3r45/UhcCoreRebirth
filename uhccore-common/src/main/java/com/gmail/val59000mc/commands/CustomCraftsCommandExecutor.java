@@ -3,7 +3,6 @@ package com.gmail.val59000mc.commands;
 import com.gmail.val59000mc.customitems.Craft;
 import com.gmail.val59000mc.customitems.CraftsManager;
 import com.gmail.val59000mc.languages.Lang;
-import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -25,7 +24,7 @@ public class CustomCraftsCommandExecutor implements CommandExecutor{
 	@Override
 	public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
 		if (!(sender instanceof Player)){
-			sender.sendMessage("Only players can use this command.");
+			sender.sendMessage(Lang.COMMAND_ONLY_PLAYERS_PERIOD);
 			return true;
 		}
 
@@ -43,24 +42,24 @@ public class CustomCraftsCommandExecutor implements CommandExecutor{
 		}
 
 		if (!player.hasPermission("uhc-core.commands.craft.create")){
-			player.sendMessage(ChatColor.RED + "Your not allowed to create recipes!");
+			player.sendMessage(Lang.COMMAND_CRAFT_NO_PERMISSION);
 			return true;
 		}
 
 		if (args[0].equalsIgnoreCase("name")){
 			if (args.length != 2){
-				player.sendMessage(ChatColor.RED + "Usage: /craft name <name>");
+				player.sendMessage(Lang.COMMAND_CRAFT_NAME_USAGE);
 				return true;
 			}
 
 			getCraftCreator(player).setCraftName(args[1]);
-			player.sendMessage(ChatColor.GREEN + "Changed craft name to: " + args[1]);
+			player.sendMessage(Lang.COMMAND_CRAFT_NAME_CHANGED.replace("%name%", args[1]));
 			return true;
 		}
 
 		if (args[0].equalsIgnoreCase("item")){
 			if (args.length != 2){
-				player.sendMessage(ChatColor.RED + "Usage: '/craft item <item-number (1-9)>' (While holding the item)");
+				player.sendMessage(Lang.COMMAND_CRAFT_ITEM_USAGE);
 				return true;
 			}
 
@@ -71,25 +70,25 @@ public class CustomCraftsCommandExecutor implements CommandExecutor{
 				number = Integer.parseInt(args[1]);
 				if (number < 1 || number > 9) throw new IllegalArgumentException();
 			}catch (IllegalArgumentException ex){
-				player.sendMessage(ChatColor.RED + "Usage: '/craft item <item-number (1-9)>' (While holding the item)");
+				player.sendMessage(Lang.COMMAND_CRAFT_ITEM_USAGE);
 				return true;
 			}
 
 			getCraftCreator(player).setRecipeItem(number-1, item);
-			player.sendMessage(ChatColor.GREEN + "Set recipe item " + number + " to " + item.getType());
+			player.sendMessage(Lang.COMMAND_CRAFT_ITEM_SET.replace("%number%", String.valueOf(number)).replace("%item%", String.valueOf(item.getType())));
 			return true;
 		}
 
 		if (args[0].equalsIgnoreCase("craft")){
 			getCraftCreator(player).setCraft(player.getItemInHand());
-			player.sendMessage(ChatColor.GREEN + "Set craft item to " + player.getItemInHand().getType());
+			player.sendMessage(Lang.COMMAND_CRAFT_CRAFT_SET.replace("%item%", String.valueOf(player.getItemInHand().getType())));
 			return true;
 		}
 
 		// limit
 		if (args[0].equalsIgnoreCase("limit")){
 			if (args.length != 2){
-				player.sendMessage(ChatColor.RED + "Usage: '/craft limit <amount>'");
+				player.sendMessage(Lang.COMMAND_CRAFT_LIMIT_USAGE);
 				return true;
 			}
 
@@ -98,19 +97,19 @@ public class CustomCraftsCommandExecutor implements CommandExecutor{
 			try {
 				number = Integer.parseInt(args[1]);
 			}catch (IllegalArgumentException ex){
-				player.sendMessage(ChatColor.RED + "Usage: '/craft limit <amount>'");
+				player.sendMessage(Lang.COMMAND_CRAFT_LIMIT_USAGE);
 				return true;
 			}
 
 			getCraftCreator(player).setCraftLimit(number);
-			player.sendMessage(ChatColor.GREEN + "Set craft limit to " + number);
+			player.sendMessage(Lang.COMMAND_CRAFT_LIMIT_SET.replace("%limit%", String.valueOf(number)));
 			return true;
 		}
 
 		// default name
 		if (args[0].equalsIgnoreCase("default-name")){
 			if (args.length != 2){
-				player.sendMessage(ChatColor.RED + "Usage: '/craft default-name <true | false>'");
+				player.sendMessage(Lang.COMMAND_CRAFT_DEFAULT_NAME_USAGE);
 				return true;
 			}
 
@@ -119,12 +118,12 @@ public class CustomCraftsCommandExecutor implements CommandExecutor{
 			try {
 				value = Boolean.parseBoolean(args[1]);
 			}catch (IllegalArgumentException ex){
-				player.sendMessage(ChatColor.RED + "Usage: '/craft default-name <true | false>'");
+				player.sendMessage(Lang.COMMAND_CRAFT_DEFAULT_NAME_USAGE);
 				return true;
 			}
 
 			getCraftCreator(player).useDefaultName(value);
-			player.sendMessage(ChatColor.GREEN + "Set craft default-name to " + value);
+			player.sendMessage(Lang.COMMAND_CRAFT_DEFAULT_NAME_SET.replace("%value%", String.valueOf(value)));
 			return true;
 		}
 
@@ -135,7 +134,7 @@ public class CustomCraftsCommandExecutor implements CommandExecutor{
 				craft = getCraftCreator(player).create();
 				craftCreators.remove(player.getUniqueId());
 			}catch (IllegalArgumentException ex){
-				player.sendMessage(ChatColor.RED + "Error while creating: " + ex.getMessage());
+				player.sendMessage(Lang.COMMAND_CRAFT_CREATE_ERROR.replace("%error%", String.valueOf(ex.getMessage())));
 				return true;
 			}
 
@@ -147,13 +146,13 @@ public class CustomCraftsCommandExecutor implements CommandExecutor{
 			return true;
 		}
 
-		player.sendMessage(ChatColor.DARK_GREEN + "Craft creation commands:");
-		player.sendMessage(ChatColor.GREEN + " - '/craft name <name>' (To change the craft name)");
-		player.sendMessage(ChatColor.GREEN + " - '/craft item <item-number (1-9)>' (While holding the item you want in your recipe)");
-		player.sendMessage(ChatColor.GREEN + " - '/craft craft' (While holding the item you want as craft)");
-		player.sendMessage(ChatColor.GREEN + " - '/craft limit <amount>' (To set the maximum times someone can craft a item)");
-		player.sendMessage(ChatColor.GREEN + " - '/craft default-name <true | false>' (Set to true to leave the crafted item name as default)");
-		player.sendMessage(ChatColor.GREEN + " - '/craft create' (Creates the craft)");
+		player.sendMessage(Lang.COMMAND_CRAFT_HELP_HEADER);
+		player.sendMessage(Lang.COMMAND_CRAFT_HELP_NAME);
+		player.sendMessage(Lang.COMMAND_CRAFT_HELP_ITEM);
+		player.sendMessage(Lang.COMMAND_CRAFT_HELP_CRAFT);
+		player.sendMessage(Lang.COMMAND_CRAFT_HELP_LIMIT);
+		player.sendMessage(Lang.COMMAND_CRAFT_HELP_DEFAULT_NAME);
+		player.sendMessage(Lang.COMMAND_CRAFT_HELP_CREATE);
 		return true;
 	}
 

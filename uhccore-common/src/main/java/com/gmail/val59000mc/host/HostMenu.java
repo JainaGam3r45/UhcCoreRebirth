@@ -5,6 +5,7 @@ import com.gmail.val59000mc.customitems.UhcItems;
 import com.gmail.val59000mc.exceptions.UhcPlayerNotOnlineException;
 import com.gmail.val59000mc.game.GameManager;
 import com.gmail.val59000mc.game.GameState;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.players.PlayerState;
 import com.gmail.val59000mc.players.UhcPlayer;
 import com.gmail.val59000mc.players.UhcTeam;
@@ -38,7 +39,6 @@ public class HostMenu implements InventoryHolder {
 
 	public static final String PERMISSION = "uhc-core.commands.host";
 
-	private static final String TITLE = ChatColor.DARK_GRAY + "UHC Host Settings";
 	private static final int SIZE = 5 * 9;
 	private static final int SCENARIOS_SLOT = 39;
 	private static final int CLOSE_SLOT = 41;
@@ -52,7 +52,7 @@ public class HostMenu implements InventoryHolder {
 		this.gameManager = gameManager;
 		this.config = gameManager.getConfig();
 		this.settings = createSettings(config);
-		this.inventory = Bukkit.createInventory(this, SIZE, TITLE);
+		this.inventory = Bukkit.createInventory(this, SIZE, Lang.HOST_MENU_TITLE);
 		render();
 	}
 
@@ -134,15 +134,15 @@ public class HostMenu implements InventoryHolder {
 		for (Map.Entry<Integer, HostSetting> entry : settings.entrySet()) {
 			inventory.setItem(entry.getKey(), entry.getValue().render(config));
 		}
-		inventory.setItem(SCENARIOS_SLOT, namedItem(Material.BOOK, ChatColor.GOLD + "Scenarios", ChatColor.GRAY + "Open the scenario editor."));
-		inventory.setItem(CLOSE_SLOT, namedItem(Material.BARRIER, ChatColor.RED + "Close"));
+		inventory.setItem(SCENARIOS_SLOT, namedItem(Material.BOOK, Lang.HOST_ITEM_SCENARIOS, Lang.HOST_ITEM_SCENARIOS_LORE));
+		inventory.setItem(CLOSE_SLOT, namedItem(Material.BARRIER, Lang.HOST_ITEM_CLOSE));
 	}
 
 	void handleClick(Player player, int slot, ClickType click) {
 		// The menu can stay open while the countdown fires and the scatter begins.
 		if (gameManager.getGameState() != GameState.WAITING) {
 			player.closeInventory();
-			player.sendMessage(ChatColor.RED + "The game is already starting, host settings are locked.");
+			player.sendMessage(Lang.HOST_LOCKED);
 			return;
 		}
 		if (!player.hasPermission(PERMISSION)) {
@@ -207,8 +207,7 @@ public class HostMenu implements InventoryHolder {
 			}
 		}
 		if (oversized > 0) {
-			host.sendMessage(ChatColor.YELLOW + "Heads up: " + oversized + " team(s) already have more than "
-					+ teamSize + " player(s). They stay as they are until someone leaves.");
+			host.sendMessage(Lang.HOST_OVERSIZED_TEAMS.replace("%count%", String.valueOf(oversized)).replace("%size%", String.valueOf(teamSize)));
 		}
 	}
 

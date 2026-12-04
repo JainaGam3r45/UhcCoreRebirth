@@ -1,8 +1,8 @@
 package com.gmail.val59000mc.commands;
 
 import com.gmail.val59000mc.UhcCore;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.utils.FileUtils;
-import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -46,7 +46,7 @@ public class UploadCommandExecutor implements CommandExecutor{
 	@Override
 	public boolean onCommand(CommandSender sender, Command command, String label, String[] args){
 		if (args.length != 1){
-			sender.sendMessage(ChatColor.RED + "Usage: /upload <file-type>");
+			sender.sendMessage(Lang.COMMAND_UPLOAD_USAGE);
 			return true;
 		}
 
@@ -55,25 +55,25 @@ public class UploadCommandExecutor implements CommandExecutor{
 		try {
 			fileType = FileType.valueOf(args[0].toUpperCase());
 		}catch (IllegalArgumentException ex){
-			sender.sendMessage(ChatColor.RED + "Invalid file type! Choose from this list:");
+			sender.sendMessage(Lang.COMMAND_UPLOAD_INVALID_TYPE);
 			for (FileType type : FileType.values()){
-				sender.sendMessage(ChatColor.GREEN + " - " + type.name().toLowerCase());
+				sender.sendMessage(Lang.COMMAND_UPLOAD_TYPE_ENTRY.replace("%type%", type.name().toLowerCase()));
 			}
 			return true;
 		}
 
-		sender.sendMessage(ChatColor.GREEN + "Uploading " + fileType.getFile() + " ...");
+		sender.sendMessage(Lang.COMMAND_UPLOAD_UPLOADING.replace("%file%", String.valueOf(fileType.getFile())));
 
 		String url;
 		try {
 			url = uploadFile(fileType);
 		}catch (IOException ex){
-			sender.sendMessage(ChatColor.RED + "Failed to upload file, check console for more details!");
+			sender.sendMessage(Lang.COMMAND_UPLOAD_FAILED);
 			LOGGER.log(Level.WARNING, "Unable to upload file", ex);
 			return true;
 		}
 
-		sender.sendMessage(ChatColor.DARK_GREEN + ChatColor.BOLD.toString() + "URL: " + ChatColor.GREEN + url);
+		sender.sendMessage(Lang.COMMAND_UPLOAD_URL.replace("%url%", url));
 		return true;
 	}
 

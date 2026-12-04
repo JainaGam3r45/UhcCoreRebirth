@@ -7,7 +7,6 @@ import com.gmail.val59000mc.players.PlayerManager;
 import com.gmail.val59000mc.players.UhcPlayer;
 import com.gmail.val59000mc.scenarios.Scenario;
 import com.gmail.val59000mc.scenarios.ScenarioManager;
-import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -26,7 +25,7 @@ public class TeamInventoryCommandExecutor implements CommandExecutor{
 	@Override
 	public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
 		if (!(sender instanceof Player)){
-			sender.sendMessage("Only players can use this command!");
+			sender.sendMessage(Lang.COMMAND_ONLY_PLAYERS);
 			return true;
 		}
 		Player player = (Player) sender;
@@ -42,12 +41,12 @@ public class TeamInventoryCommandExecutor implements CommandExecutor{
 			try {
 				uhcPlayer = playerManager.getUhcPlayer(args[0]);
 			}catch (UhcPlayerDoesNotExistException ex){
-				player.sendMessage(ChatColor.RED + "That player cannot be found!");
+				player.sendMessage(Lang.COMMAND_TEAMINVENTORY_PLAYER_NOT_FOUND);
 				return true;
 			}
 
 			if (uhcPlayer.getState() != PlayerState.PLAYING){
-				player.sendMessage(ChatColor.RED + "That player is currently not playing!");
+				player.sendMessage(Lang.COMMAND_TEAMINVENTORY_PLAYER_NOT_PLAYING);
 				return true;
 			}
 		}

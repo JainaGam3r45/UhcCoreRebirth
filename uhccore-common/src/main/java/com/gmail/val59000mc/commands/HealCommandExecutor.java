@@ -1,12 +1,12 @@
 package com.gmail.val59000mc.commands;
 
-import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 
 import com.gmail.val59000mc.exceptions.UhcPlayerDoesNotExistException;
 import com.gmail.val59000mc.exceptions.UhcPlayerNotOnlineException;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.players.PlayerManager;
 import com.gmail.val59000mc.players.UhcPlayer;
 
@@ -34,10 +34,10 @@ public class HealCommandExecutor implements CommandExecutor {
 				try {
 					playerManager.getUhcPlayer(playerName).healFully();
 				} catch (UhcPlayerDoesNotExistException | UhcPlayerNotOnlineException ignored) {
-					sender.sendMessage(ChatColor.RED + "Player '" + playerName + "' not found");
+					sender.sendMessage(Lang.COMMAND_HEAL_PLAYER_NOT_FOUND.replace("%player%", playerName));
 				}
 			} else { // Invalid usage
-				sender.sendMessage("Usage: " + command.getUsage().replace("<command>", label));
+				sender.sendMessage(Lang.COMMAND_USAGE.replace("%usage%", command.getUsage().replace("<command>", label)));
 			}
 		}
 		return true;

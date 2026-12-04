@@ -1,5 +1,6 @@
 package com.gmail.val59000mc.commands;
 
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.scenarios.ScenarioManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -30,7 +31,7 @@ public class ScenarioCommandExecutor implements CommandExecutor{
 			// get inventory
 			p.openInventory(scenarioManager.getScenarioMainInventory(p.hasPermission("uhc-core.scenarios.edit")));
 		}else {
-			sender.sendMessage("Only players can use this command.");
+			sender.sendMessage(Lang.COMMAND_ONLY_PLAYERS_PERIOD);
 		}
 		return true;
 	}

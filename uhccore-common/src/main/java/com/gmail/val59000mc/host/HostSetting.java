@@ -2,6 +2,7 @@ package com.gmail.val59000mc.host;
 
 import com.gmail.val59000mc.configuration.MainConfig;
 import com.gmail.val59000mc.configuration.options.BasicOption;
+import com.gmail.val59000mc.languages.Lang;
 import com.gmail.val59000mc.utils.TimeUtils;
 
 import java.util.ArrayList;
@@ -29,8 +30,6 @@ public class HostSetting {
 		boolean handle(MainConfig config, ClickType click);
 	}
 
-	private static final String NUMBER_CONTROLS = ChatColor.GRAY + "Left/Right click: " + ChatColor.WHITE + "+/- %small%"
-			+ "\n" + ChatColor.GRAY + "Shift click: " + ChatColor.WHITE + "+/- %big%";
 
 	private final String key;
 	private final Material icon;
@@ -73,7 +72,7 @@ public class HostSetting {
 			lore.add(ChatColor.GRAY + line);
 		}
 		lore.add("");
-		lore.add(ChatColor.GRAY + "Current: " + formatValue(config));
+		lore.add(Lang.HOST_CURRENT.replace("%value%", formatValue(config)));
 		lore.add("");
 		lore.addAll(Arrays.asList(controls.split("\n")));
 		meta.setLore(lore);
@@ -86,7 +85,7 @@ public class HostSetting {
 
 	public static HostSetting toggle(String key, Material icon, String name, BasicOption<Boolean> option, String... description) {
 		return new HostSetting(key, icon, name, Arrays.asList(description),
-				config -> config.get(option) ? ChatColor.GREEN + "Enabled" : ChatColor.RED + "Disabled",
+				config -> config.get(option) ? Lang.HOST_ENABLED : Lang.HOST_DISABLED,
 				(config, click) -> {
 					// A double click fires LEFT and then DOUBLE_CLICK, and isLeftClick() is true for both,
 					// so only plain and shift clicks may flip it or the toggle undoes itself.
@@ -96,7 +95,7 @@ public class HostSetting {
 					config.set(option, !config.get(option));
 					return true;
 				},
-				ChatColor.GRAY + "Click: " + ChatColor.WHITE + "toggle");
+				Lang.HOST_CONTROLS_TOGGLE);
 	}
 
 	public static HostSetting seconds(String key, Material icon, String name, BasicOption<Integer> option,
@@ -125,7 +124,7 @@ public class HostSetting {
 					config.set(option, next);
 					return true;
 				},
-				NUMBER_CONTROLS.replace("%small%", formatter.apply(step)).replace("%big%", formatter.apply(bigStep)));
+				numberControls(formatter.apply(step), formatter.apply(bigStep)));
 	}
 
 	public static HostSetting percentage(String key, Material icon, String name, BasicOption<Double> option,
@@ -146,7 +145,12 @@ public class HostSetting {
 					config.set(option, next);
 					return true;
 				},
-				NUMBER_CONTROLS.replace("%small%", formatPercentage(step)).replace("%big%", formatPercentage(bigStep)));
+				numberControls(formatPercentage(step), formatPercentage(bigStep)));
+	}
+
+	// Two lore lines joined by "\n", render() splits them again.
+	private static String numberControls(String small, String big) {
+		return Lang.HOST_CONTROLS_ADJUST.replace("%small%", small) + "\n" + Lang.HOST_CONTROLS_ADJUST_SHIFT.replace("%big%", big);
 	}
 
 	private static double delta(ClickType click, double step, double bigStep) {

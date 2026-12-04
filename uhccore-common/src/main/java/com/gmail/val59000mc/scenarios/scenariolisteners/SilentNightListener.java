@@ -10,7 +10,6 @@ import com.gmail.val59000mc.scenarios.Scenario;
 import com.gmail.val59000mc.scenarios.ScenarioListener;
 import com.gmail.val59000mc.utils.ProtocolUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.World;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -36,7 +35,7 @@ public class SilentNightListener extends ScenarioListener{
 
 		// Check for ProtocolLib
 		if (!Dependencies.getProtocolLibLoaded()){
-			Bukkit.broadcastMessage(ChatColor.RED + "[UhcCore] For Silent Night ProtocolLib needs to be installed!");
+			Bukkit.broadcastMessage(Lang.SCENARIO_SILENTNIGHT_PROTOCOLLIB_ERROR);
 			getScenarioManager().disableScenario(Scenario.SILENT_NIGHT);
 		}
 	}

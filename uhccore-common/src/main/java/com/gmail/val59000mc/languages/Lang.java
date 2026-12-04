@@ -73,6 +73,7 @@ public class Lang{
 	public static String PLAYERS_SEND_BUNGEE;
 	public static String PLAYERS_SEND_BUNGEE_NOW;
 	public static String PLAYERS_SEND_BUNGEE_DISABLED;
+	public static String PLAYERS_LEFT_WHILE_STARTING;
 
 
 	public static String DISPLAY_MESSAGE_PREFIX;
@@ -118,6 +119,95 @@ public class Lang{
 	public static String COMMAND_TEAMCOORDS_WORLD_OVERWORLD;
 	public static String COMMAND_TEAMCOORDS_WORLD_NETHER;
 	public static String COMMAND_TEAMCOORDS_WORLD_END;
+	public static String COMMAND_ONLY_PLAYERS;
+	public static String COMMAND_ONLY_PLAYERS_PERIOD;
+	public static String COMMAND_ONLY_PLAYERS_TELEPORT;
+	public static String COMMAND_ONLY_PLAYERS_HOST;
+	public static String COMMAND_USAGE;
+	public static String COMMAND_PLAYING_ONLY;
+	public static String COMMAND_CRAFT_NO_PERMISSION;
+	public static String COMMAND_CRAFT_NAME_USAGE;
+	public static String COMMAND_CRAFT_NAME_CHANGED;
+	public static String COMMAND_CRAFT_ITEM_USAGE;
+	public static String COMMAND_CRAFT_ITEM_SET;
+	public static String COMMAND_CRAFT_CRAFT_SET;
+	public static String COMMAND_CRAFT_LIMIT_USAGE;
+	public static String COMMAND_CRAFT_LIMIT_SET;
+	public static String COMMAND_CRAFT_DEFAULT_NAME_USAGE;
+	public static String COMMAND_CRAFT_DEFAULT_NAME_SET;
+	public static String COMMAND_CRAFT_CREATE_ERROR;
+	public static String COMMAND_CRAFT_HELP_HEADER;
+	public static String COMMAND_CRAFT_HELP_NAME;
+	public static String COMMAND_CRAFT_HELP_ITEM;
+	public static String COMMAND_CRAFT_HELP_CRAFT;
+	public static String COMMAND_CRAFT_HELP_LIMIT;
+	public static String COMMAND_CRAFT_HELP_DEFAULT_NAME;
+	public static String COMMAND_CRAFT_HELP_CREATE;
+	public static String COMMAND_DEATHMATCH_USAGE;
+	public static String COMMAND_DEATHMATCH_ERROR_GAME;
+	public static String COMMAND_DEATHMATCH_STARTING;
+	public static String COMMAND_DEATHMATCH_ALREADY_STARTING;
+	public static String COMMAND_HEAL_PLAYER_NOT_FOUND;
+	public static String COMMAND_ITEMINFO_NO_ITEM;
+	public static String COMMAND_ITEMINFO_USAGE;
+	public static String COMMAND_ITEMINFO_JSON_TOO_BIG;
+	public static String COMMAND_ITEMINFO_UPLOAD_FAILED;
+	public static String COMMAND_ITEMINFO_CLICK_TO_COPY;
+	public static String COMMAND_REVIVE_USAGE;
+	public static String COMMAND_REVIVE_PLAYER_NOT_FOUND;
+	public static String COMMAND_REVIVE_PLAYER_NOT_DEAD;
+	public static String COMMAND_REVIVE_REVIVED;
+	public static String COMMAND_REVIVE_CAN_JOIN;
+	public static String COMMAND_SEED_NOT_LOADED;
+	public static String COMMAND_START_TOGGLED;
+	public static String COMMAND_TEAM_INVITE_USAGE;
+	public static String COMMAND_TEAM_INVITE_REPLY_USAGE;
+	public static String COMMAND_TEAM_NO_INVITE;
+	public static String COMMAND_TEAM_INVALID_SUBCOMMAND;
+	public static String COMMAND_TEAMINVENTORY_PLAYER_NOT_FOUND;
+	public static String COMMAND_TEAMINVENTORY_PLAYER_NOT_PLAYING;
+	public static String COMMAND_TELEPORT_INVALID_COORDINATES;
+	public static String COMMAND_TELEPORT_PLAYER_NOT_FOUND;
+	public static String COMMAND_UPLOAD_USAGE;
+	public static String COMMAND_UPLOAD_INVALID_TYPE;
+	public static String COMMAND_UPLOAD_TYPE_ENTRY;
+	public static String COMMAND_UPLOAD_UPLOADING;
+	public static String COMMAND_UPLOAD_FAILED;
+	public static String COMMAND_UPLOAD_URL;
+	public static String COMMAND_UHC_VERSION;
+	public static String COMMAND_UHC_RELOAD_NO_PERMISSION;
+	public static String COMMAND_UHC_RELOADED;
+	public static String COMMAND_UHC_REVIVE_NO_PERMISSION;
+	public static String COMMAND_UHC_LATESCATTER_NO_PERMISSION;
+	public static String COMMAND_UHC_TIMER_NO_PERMISSION;
+	public static String COMMAND_UHC_HOST_NO_PERMISSION;
+	public static String COMMAND_UHC_DEBUG_NO_PERMISSION;
+	public static String COMMAND_UHC_REVIVE_USAGE;
+	public static String COMMAND_UHC_PLAYER_NOT_FOUND;
+	public static String COMMAND_UHC_PLAYER_NOT_DEAD;
+	public static String COMMAND_UHC_REVIVED_BY_ADMIN;
+	public static String COMMAND_UHC_LATESCATTER_USAGE;
+	public static String COMMAND_UHC_LATESCATTER_OFFLINE;
+	public static String COMMAND_UHC_LATESCATTER_ALREADY_PLAYING;
+	public static String COMMAND_UHC_LATESCATTER_DEAD;
+	public static String COMMAND_UHC_LATESCATTER_TEAM_ERROR;
+	public static String COMMAND_UHC_LATESCATTER_TEAM_NOT_FOUND;
+	public static String COMMAND_UHC_LATESCATTER_DONE;
+	public static String COMMAND_UHC_LATESCATTER_SCATTERED;
+	public static String COMMAND_UHC_HOST_LOBBY_ONLY;
+	public static String COMMAND_UHC_TIMER_USAGE;
+	public static String COMMAND_UHC_TIMER_PAUSED_BROADCAST;
+	public static String COMMAND_UHC_TIMER_PAUSED;
+	public static String COMMAND_UHC_TIMER_RESUMED_BROADCAST;
+	public static String COMMAND_UHC_TIMER_RESUMED;
+	public static String COMMAND_UHC_TIMER_SET_USAGE;
+	public static String COMMAND_UHC_TIMER_SET_BROADCAST;
+	public static String COMMAND_UHC_TIMER_SET;
+	public static String COMMAND_UHC_TIMER_ADD_USAGE;
+	public static String COMMAND_UHC_TIMER_ADD_BROADCAST;
+	public static String COMMAND_UHC_TIMER_ADD;
+	public static String COMMAND_UHC_TIMER_INVALID_NUMBER;
+	public static String COMMAND_UHC_TIMER_OUT_OF_RANGE;
 
 	// Team Inventories
 	public static String TEAM_INVENTORY_MAIN;
@@ -187,6 +277,7 @@ public class Lang{
 	public static String TEAM_MESSAGE_NAME_EMPTY;
 	public static String TEAM_MESSAGE_NAME_TOO_LONG;
 	public static String TEAM_MESSAGE_NAME_ILLEGAL_CHARACTERS;
+	public static String TEAM_MESSAGE_INVITE_REPLY_ERROR;
 
 	public static String ITEMS_TEAM_LIST;
 	public static String ITEMS_SWORD;
@@ -224,6 +315,22 @@ public class Lang{
 	public static String EVENT_KILL_REWARD;
 	public static String EVENT_WIN_REWARD;
 
+	// Host menu
+	public static String HOST_MENU_TITLE;
+	public static String HOST_ITEM_SCENARIOS;
+	public static String HOST_ITEM_SCENARIOS_LORE;
+	public static String HOST_ITEM_CLOSE;
+	public static String HOST_LOCKED;
+	public static String HOST_OVERSIZED_TEAMS;
+	public static String HOST_CURRENT;
+	public static String HOST_ENABLED;
+	public static String HOST_DISABLED;
+	public static String HOST_CONTROLS_TOGGLE;
+	public static String HOST_CONTROLS_ADJUST;
+	public static String HOST_CONTROLS_ADJUST_SHIFT;
+	public static String UPDATE_AVAILABLE;
+	public static String UPDATE_DOWNLOAD;
+
 	public static String SCENARIO_GLOBAL_DESCRIPTION_HEADER;
 	public static String SCENARIO_GLOBAL_DESCRIPTION_PREFIX;
 	public static String SCENARIO_GLOBAL_INVENTORY;
@@ -246,6 +353,13 @@ public class Lang{
 	public static String SCENARIO_NOCLEAN_INVULNERABLE;
 	public static String SCENARIO_NOCLEAN_VULNERABLE;
 	public static String SCENARIO_NOCLEAN_ERROR;
+	public static String SCENARIO_NOCLEAN_ACTIONBAR_ACTIVE;
+	public static String SCENARIO_NOCLEAN_ACTIONBAR_REMAINING;
+	public static String SCENARIO_NOCLEAN_ACTIONBAR_EXPIRED;
+	public static String SCENARIO_NOCLEAN_ACTIONBAR_LOST;
+	public static String SCENARIO_NOCLEAN_BROKEN_ATTACK;
+	public static String SCENARIO_NOCLEAN_BROKEN_PROJECTILE;
+	public static String SCENARIO_NOCLEAN_BROKEN_HAZARD;
 	public static String SCENARIO_RODLESS_ERROR;
 	public static String SCENARIO_SHIELDLESS_ERROR;
 	public static String SCENARIO_SWITCHEROO_SWITCH;
@@ -261,6 +375,12 @@ public class Lang{
 	public static String SCENARIO_NOGOINGBACK_ERROR;
 	public static String SCENARIO_MONSTERSINC_ERROR;
 	public static String SCENARIO_TIMEBOMB_CHEST;
+	public static String SCENARIO_ANONYMOUS_PROTOCOLLIB_ERROR;
+	public static String SCENARIO_DRAGONRUSH_END_DISABLED_ERROR;
+	public static String SCENARIO_NETHERSTART_NETHER_DISABLED_ERROR;
+	public static String SCENARIO_SILENTNIGHT_PROTOCOLLIB_ERROR;
+	public static String SCENARIO_CHILDRENLEFTUNATTENDED_POTION;
+	public static String SCENARIO_NINESLOTS_BLOCKED;
 
 	public Lang(){
 		loadLangConfig();
@@ -327,6 +447,7 @@ public class Lang{
 		PLAYERS_SEND_BUNGEE = getString(lang, "players.send-bungee", "&eSending you to the hub in %time%");
 		PLAYERS_SEND_BUNGEE_NOW = getString(lang, "players.send-bungee-now", "&eConnecting to Hub ...");
 		PLAYERS_SEND_BUNGEE_DISABLED = getString(lang, "players.send-bungee-disabled", "&cThis command is disabled");
+		PLAYERS_LEFT_WHILE_STARTING = getString(lang, "players.left-while-starting", "%player% has left while the game was starting and has been killed.");
 
 		// Display
 		DISPLAY_MESSAGE_PREFIX = getString(lang, "display.message-prefix", "&a[UhcCore]&r");
@@ -377,6 +498,95 @@ public class Lang{
 		COMMAND_TEAMCOORDS_WORLD_OVERWORLD = getString(lang, "command.teamcoords.world-overworld", "Overworld");
 		COMMAND_TEAMCOORDS_WORLD_NETHER = getString(lang, "command.teamcoords.world-nether", "Nether");
 		COMMAND_TEAMCOORDS_WORLD_END = getString(lang, "command.teamcoords.world-end", "The End");
+		COMMAND_ONLY_PLAYERS = getString(lang, "command.only-players", "Only players can use this command!");
+		COMMAND_ONLY_PLAYERS_PERIOD = getString(lang, "command.only-players-period", "Only players can use this command.");
+		COMMAND_ONLY_PLAYERS_TELEPORT = getString(lang, "command.only-players-teleport", "Only players can teleport!");
+		COMMAND_ONLY_PLAYERS_HOST = getString(lang, "command.only-players-host", "&cOnly players can open the host menu.");
+		COMMAND_USAGE = getString(lang, "command.usage", "Usage: %usage%");
+		COMMAND_PLAYING_ONLY = getString(lang, "command.playing-only", "&cYou can only use this command while playing!");
+		COMMAND_CRAFT_NO_PERMISSION = getString(lang, "command.craft.no-permission", "&cYour not allowed to create recipes!");
+		COMMAND_CRAFT_NAME_USAGE = getString(lang, "command.craft.name-usage", "&cUsage: /craft name <name>");
+		COMMAND_CRAFT_NAME_CHANGED = getString(lang, "command.craft.name-changed", "&aChanged craft name to: %name%");
+		COMMAND_CRAFT_ITEM_USAGE = getString(lang, "command.craft.item-usage", "&cUsage: '/craft item <item-number (1-9)>' (While holding the item)");
+		COMMAND_CRAFT_ITEM_SET = getString(lang, "command.craft.item-set", "&aSet recipe item %number% to %item%");
+		COMMAND_CRAFT_CRAFT_SET = getString(lang, "command.craft.craft-set", "&aSet craft item to %item%");
+		COMMAND_CRAFT_LIMIT_USAGE = getString(lang, "command.craft.limit-usage", "&cUsage: '/craft limit <amount>'");
+		COMMAND_CRAFT_LIMIT_SET = getString(lang, "command.craft.limit-set", "&aSet craft limit to %limit%");
+		COMMAND_CRAFT_DEFAULT_NAME_USAGE = getString(lang, "command.craft.default-name-usage", "&cUsage: '/craft default-name <true | false>'");
+		COMMAND_CRAFT_DEFAULT_NAME_SET = getString(lang, "command.craft.default-name-set", "&aSet craft default-name to %value%");
+		COMMAND_CRAFT_CREATE_ERROR = getString(lang, "command.craft.create-error", "&cError while creating: %error%");
+		COMMAND_CRAFT_HELP_HEADER = getString(lang, "command.craft.help-header", "&2Craft creation commands:");
+		COMMAND_CRAFT_HELP_NAME = getString(lang, "command.craft.help-name", "&a - '/craft name <name>' (To change the craft name)");
+		COMMAND_CRAFT_HELP_ITEM = getString(lang, "command.craft.help-item", "&a - '/craft item <item-number (1-9)>' (While holding the item you want in your recipe)");
+		COMMAND_CRAFT_HELP_CRAFT = getString(lang, "command.craft.help-craft", "&a - '/craft craft' (While holding the item you want as craft)");
+		COMMAND_CRAFT_HELP_LIMIT = getString(lang, "command.craft.help-limit", "&a - '/craft limit <amount>' (To set the maximum times someone can craft a item)");
+		COMMAND_CRAFT_HELP_DEFAULT_NAME = getString(lang, "command.craft.help-default-name", "&a - '/craft default-name <true | false>' (Set to true to leave the crafted item name as default)");
+		COMMAND_CRAFT_HELP_CREATE = getString(lang, "command.craft.help-create", "&a - '/craft create' (Creates the craft)");
+		COMMAND_DEATHMATCH_USAGE = getString(lang, "command.deathmatch.usage", "&cUsage: /deathmatch start");
+		COMMAND_DEATHMATCH_ERROR_GAME = getString(lang, "command.deathmatch.error-game", "&cYou may only use this command during the game.");
+		COMMAND_DEATHMATCH_STARTING = getString(lang, "command.deathmatch.starting", "&aStarting deathmatch!");
+		COMMAND_DEATHMATCH_ALREADY_STARTING = getString(lang, "command.deathmatch.already-starting", "&cDeathmatch is already starting!");
+		COMMAND_HEAL_PLAYER_NOT_FOUND = getString(lang, "command.heal.player-not-found", "&cPlayer '%player%' not found");
+		COMMAND_ITEMINFO_NO_ITEM = getString(lang, "command.iteminfo.no-item", "&cPlease hold a item first!");
+		COMMAND_ITEMINFO_USAGE = getString(lang, "command.iteminfo.usage", "&cUsage: /iteminfo [minimum] [maximum]");
+		COMMAND_ITEMINFO_JSON_TOO_BIG = getString(lang, "command.iteminfo.json-too-big", "&aItem Json is too big for chat, uploading to paste bin ...");
+		COMMAND_ITEMINFO_UPLOAD_FAILED = getString(lang, "command.iteminfo.upload-failed", "&cFailed to upload item json to paste bin, check console for more detail.");
+		COMMAND_ITEMINFO_CLICK_TO_COPY = getString(lang, "command.iteminfo.click-to-copy", "&aClick to copy");
+		COMMAND_REVIVE_USAGE = getString(lang, "command.revive.usage", "&cCorrect usage: '/revive <player>' or use '/revive <player> clear' to respawn the player without giving their items back.");
+		COMMAND_REVIVE_PLAYER_NOT_FOUND = getString(lang, "command.revive.player-not-found", "&cPlayer not found!");
+		COMMAND_REVIVE_PLAYER_NOT_DEAD = getString(lang, "command.revive.player-not-dead", "&cPlayer is not dead!");
+		COMMAND_REVIVE_REVIVED = getString(lang, "command.revive.revived", "&a%player% has been revived!");
+		COMMAND_REVIVE_CAN_JOIN = getString(lang, "command.revive.can-join", "&a%player% can now join the game!");
+		COMMAND_SEED_NOT_LOADED = getString(lang, "command.seed.not-loaded", "Please wait for the game to fully load.");
+		COMMAND_START_TOGGLED = getString(lang, "command.start.toggled", "&a[UhcCore] Force starting has toggled!");
+		COMMAND_TEAM_INVITE_USAGE = getString(lang, "command.team.invite-usage", "Usage: /team invite <player>");
+		COMMAND_TEAM_INVITE_REPLY_USAGE = getString(lang, "command.team.invite-reply-usage", "Usage: /team invite-reply <player>");
+		COMMAND_TEAM_NO_INVITE = getString(lang, "command.team.no-invite", "&cNo invite from that team!");
+		COMMAND_TEAM_INVALID_SUBCOMMAND = getString(lang, "command.team.invalid-subcommand", "Invalid sub command");
+		COMMAND_TEAMINVENTORY_PLAYER_NOT_FOUND = getString(lang, "command.teaminventory.player-not-found", "&cThat player cannot be found!");
+		COMMAND_TEAMINVENTORY_PLAYER_NOT_PLAYING = getString(lang, "command.teaminventory.player-not-playing", "&cThat player is currently not playing!");
+		COMMAND_TELEPORT_INVALID_COORDINATES = getString(lang, "command.teleport.invalid-coordinates", "&cInvalid coordinates!");
+		COMMAND_TELEPORT_PLAYER_NOT_FOUND = getString(lang, "command.teleport.player-not-found", "&cThat player can not be found!");
+		COMMAND_UPLOAD_USAGE = getString(lang, "command.upload.usage", "&cUsage: /upload <file-type>");
+		COMMAND_UPLOAD_INVALID_TYPE = getString(lang, "command.upload.invalid-type", "&cInvalid file type! Choose from this list:");
+		COMMAND_UPLOAD_TYPE_ENTRY = getString(lang, "command.upload.type-entry", "&a - %type%");
+		COMMAND_UPLOAD_UPLOADING = getString(lang, "command.upload.uploading", "&aUploading %file% ...");
+		COMMAND_UPLOAD_FAILED = getString(lang, "command.upload.failed", "&cFailed to upload file, check console for more details!");
+		COMMAND_UPLOAD_URL = getString(lang, "command.upload.url", "&2&lURL: &a%url%");
+		COMMAND_UHC_VERSION = getString(lang, "command.uhc.version", "&aUhcCore version: %version%");
+		COMMAND_UHC_RELOAD_NO_PERMISSION = getString(lang, "command.uhc.reload-no-permission", "&cYou don't have the permission to use this command");
+		COMMAND_UHC_RELOADED = getString(lang, "command.uhc.reloaded", "&aconfig.yml, lang.yml and scoreboard.yml have been reloaded");
+		COMMAND_UHC_REVIVE_NO_PERMISSION = getString(lang, "command.uhc.revive-no-permission", "&cYou don't have permission to revive players.");
+		COMMAND_UHC_LATESCATTER_NO_PERMISSION = getString(lang, "command.uhc.latescatter-no-permission", "&cYou don't have permission to late scatter players.");
+		COMMAND_UHC_TIMER_NO_PERMISSION = getString(lang, "command.uhc.timer-no-permission", "&cYou don't have permission to modify the game timer.");
+		COMMAND_UHC_HOST_NO_PERMISSION = getString(lang, "command.uhc.host-no-permission", "&cYou don't have permission to change the host settings.");
+		COMMAND_UHC_DEBUG_NO_PERMISSION = getString(lang, "command.uhc.debug-no-permission", "&cYou don't have the permission to use UhcCore debug commands");
+		COMMAND_UHC_REVIVE_USAGE = getString(lang, "command.uhc.revive-usage", "&cUsage: /uhc revive <player> [clear]");
+		COMMAND_UHC_PLAYER_NOT_FOUND = getString(lang, "command.uhc.player-not-found", "&cPlayer %player% not found!");
+		COMMAND_UHC_PLAYER_NOT_DEAD = getString(lang, "command.uhc.player-not-dead", "&cPlayer %player% is not dead!");
+		COMMAND_UHC_REVIVED_BY_ADMIN = getString(lang, "command.uhc.revived-by-admin", "&aYou have been revived by an administrator!");
+		COMMAND_UHC_LATESCATTER_USAGE = getString(lang, "command.uhc.latescatter-usage", "&cUsage: /uhc latescatter <player> [team]");
+		COMMAND_UHC_LATESCATTER_OFFLINE = getString(lang, "command.uhc.latescatter-offline", "&cPlayer %player% must be online to be late-scattered!");
+		COMMAND_UHC_LATESCATTER_ALREADY_PLAYING = getString(lang, "command.uhc.latescatter-already-playing", "&cPlayer %player% is already playing!");
+		COMMAND_UHC_LATESCATTER_DEAD = getString(lang, "command.uhc.latescatter-dead", "&cPlayer %player% is dead, use /uhc revive instead.");
+		COMMAND_UHC_LATESCATTER_TEAM_ERROR = getString(lang, "command.uhc.latescatter-team-error", "&cFailed to join team: %error%");
+		COMMAND_UHC_LATESCATTER_TEAM_NOT_FOUND = getString(lang, "command.uhc.latescatter-team-not-found", "&cTeam %team% not found!");
+		COMMAND_UHC_LATESCATTER_DONE = getString(lang, "command.uhc.latescatter-done", "&a%player% has been late scattered into the game!");
+		COMMAND_UHC_LATESCATTER_SCATTERED = getString(lang, "command.uhc.latescatter-scattered", "&aYou have been scattered into the game!");
+		COMMAND_UHC_HOST_LOBBY_ONLY = getString(lang, "command.uhc.host-lobby-only", "&cHost settings can only be changed while players wait in the lobby.");
+		COMMAND_UHC_TIMER_USAGE = getString(lang, "command.uhc.timer-usage", "&cUsage: /uhc timer <set|add|pause> [seconds]");
+		COMMAND_UHC_TIMER_PAUSED_BROADCAST = getString(lang, "command.uhc.timer-paused-broadcast", "&6The game timer has been paused by an administrator.");
+		COMMAND_UHC_TIMER_PAUSED = getString(lang, "command.uhc.timer-paused", "&aTimer paused.");
+		COMMAND_UHC_TIMER_RESUMED_BROADCAST = getString(lang, "command.uhc.timer-resumed-broadcast", "&6The game timer has been resumed.");
+		COMMAND_UHC_TIMER_RESUMED = getString(lang, "command.uhc.timer-resumed", "&aTimer resumed.");
+		COMMAND_UHC_TIMER_SET_USAGE = getString(lang, "command.uhc.timer-set-usage", "&cUsage: /uhc timer set <seconds>");
+		COMMAND_UHC_TIMER_SET_BROADCAST = getString(lang, "command.uhc.timer-set-broadcast", "&6Game timer set to %time% by an administrator.");
+		COMMAND_UHC_TIMER_SET = getString(lang, "command.uhc.timer-set", "&aTimer set to %seconds%s (%time%).");
+		COMMAND_UHC_TIMER_ADD_USAGE = getString(lang, "command.uhc.timer-add-usage", "&cUsage: /uhc timer add <seconds>");
+		COMMAND_UHC_TIMER_ADD_BROADCAST = getString(lang, "command.uhc.timer-add-broadcast", "&6Game timer adjusted by %seconds%s by an administrator.");
+		COMMAND_UHC_TIMER_ADD = getString(lang, "command.uhc.timer-add", "&aTimer adjusted by %seconds%s. Current time: %time%");
+		COMMAND_UHC_TIMER_INVALID_NUMBER = getString(lang, "command.uhc.timer-invalid-number", "&cInvalid number of seconds: %input%");
+		COMMAND_UHC_TIMER_OUT_OF_RANGE = getString(lang, "command.uhc.timer-out-of-range", "&cSeconds must be between %min% and %max%.");
 
 		// Team Inventories
 		TEAM_INVENTORY_MAIN = getString(lang, "team.inventory.main", "&2Team Menu", 32);
@@ -446,6 +656,7 @@ public class Lang{
 		TEAM_MESSAGE_NAME_EMPTY = getString(lang, "team.message.name-empty", "&cThat team name is empty!");
 		TEAM_MESSAGE_NAME_TOO_LONG = getString(lang, "team.message.name-too-long", "&cThat team name is too long!");
 		TEAM_MESSAGE_NAME_ILLEGAL_CHARACTERS = getString(lang, "team.message.name-illegal-characters", "&cThat team name contains illegal characters!");
+		TEAM_MESSAGE_INVITE_REPLY_ERROR = getString(lang, "team.message.invite-reply-error", "Something went wrong!");
 
 		// Items
 		ITEMS_TEAM_LIST = getString(lang, "items.team-list", "&9Right click to view teams");
@@ -485,6 +696,22 @@ public class Lang{
 		EVENT_TIME_REWARD = getString(lang, "event.time-reward", "&eYou have received %money% in your account for playing %time% , total playing time %totaltime%");
 		EVENT_KILL_REWARD = getString(lang, "event.kill-reward", "&eYou have received %money% in your account for killing a player");
 		EVENT_WIN_REWARD = getString(lang, "event.win-reward", "&eYou have received %money% in your account for winning the game");
+
+		// Host menu
+		HOST_MENU_TITLE = getString(lang, "host.title", "&8UHC Host Settings", 32);
+		HOST_ITEM_SCENARIOS = getString(lang, "host.item-scenarios", "&6Scenarios");
+		HOST_ITEM_SCENARIOS_LORE = getString(lang, "host.item-scenarios-lore", "&7Open the scenario editor.");
+		HOST_ITEM_CLOSE = getString(lang, "host.item-close", "&cClose");
+		HOST_LOCKED = getString(lang, "host.locked", "&cThe game is already starting, host settings are locked.");
+		HOST_OVERSIZED_TEAMS = getString(lang, "host.oversized-teams", "&eHeads up: %count% team(s) already have more than %size% player(s). They stay as they are until someone leaves.");
+		HOST_CURRENT = getString(lang, "host.current", "&7Current: %value%");
+		HOST_ENABLED = getString(lang, "host.enabled", "&aEnabled");
+		HOST_DISABLED = getString(lang, "host.disabled", "&cDisabled");
+		HOST_CONTROLS_TOGGLE = getString(lang, "host.controls-toggle", "&7Click: &ftoggle");
+		HOST_CONTROLS_ADJUST = getString(lang, "host.controls-adjust", "&7Left/Right click: &f+/- %small%");
+		HOST_CONTROLS_ADJUST_SHIFT = getString(lang, "host.controls-adjust-shift", "&7Shift click: &f+/- %big%");
+		UPDATE_AVAILABLE = getString(lang, "update.available", "&6[UhcCore] &eA new update is available: &a%version%&e!");
+		UPDATE_DOWNLOAD = getString(lang, "update.download", "&6[UhcCore] &bDownload: %url%");
 
 		// Scenarios
 		SCENARIO_GLOBAL_DESCRIPTION_HEADER = getString(lang, "scenarios.global.description-header", "&5%scenario%&7:", 32);
@@ -560,6 +787,13 @@ public class Lang{
 		SCENARIO_NOCLEAN_INVULNERABLE = getString(lang, "scenarios.no_clean.invulnerable", "&4[NoClean] &aYou are now invulnerable for %time% seconds!");
 		SCENARIO_NOCLEAN_VULNERABLE = getString(lang, "scenarios.no_clean.vulnerable", "&4[NoClean] &cYou can now take damage again!");
 		SCENARIO_NOCLEAN_ERROR = getString(lang, "scenarios.no_clean.error", "&4[NoClean] &cYou can't damage this player!");
+		SCENARIO_NOCLEAN_ACTIONBAR_ACTIVE = getString(lang, "scenarios.no_clean.actionbar-active", "&aNoClean protection active (%time%s)");
+		SCENARIO_NOCLEAN_ACTIONBAR_REMAINING = getString(lang, "scenarios.no_clean.actionbar-remaining", "&6NoClean: &e%time%s remaining");
+		SCENARIO_NOCLEAN_ACTIONBAR_EXPIRED = getString(lang, "scenarios.no_clean.actionbar-expired", "&cNoClean protection expired!");
+		SCENARIO_NOCLEAN_ACTIONBAR_LOST = getString(lang, "scenarios.no_clean.actionbar-lost", "&cNoClean protection lost!");
+		SCENARIO_NOCLEAN_BROKEN_ATTACK = getString(lang, "scenarios.no_clean.broken-attack", "&cProtection broken because you attacked another player!");
+		SCENARIO_NOCLEAN_BROKEN_PROJECTILE = getString(lang, "scenarios.no_clean.broken-projectile", "&cProtection broken because you fired an offensive projectile!");
+		SCENARIO_NOCLEAN_BROKEN_HAZARD = getString(lang, "scenarios.no_clean.broken-hazard", "&cProtection broken because you placed a hazard near another player!");
 		SCENARIO_RODLESS_ERROR = getString(lang, "scenarios.rodless.error", "&4[Rodless] &cYou can't craft fishing rods!");
 		SCENARIO_SHIELDLESS_ERROR = getString(lang, "scenarios.shieldless.error", "&4[Shieldless] &cYou can't craft shields!");
 		SCENARIO_SWITCHEROO_SWITCH = getString(lang, "scenarios.switcheroo.switch", "&4[Switcheroo] &6You have switched positions with &3%player%");
@@ -575,6 +809,12 @@ public class Lang{
 		SCENARIO_NOGOINGBACK_ERROR = getString(lang, "scenarios.no_going_back.error", "&4[No Going Back] &cYou are stuck in the nether!");
 		SCENARIO_MONSTERSINC_ERROR = getString(lang, "scenarios.monsters_inc.error", "&4[Monsters Inc.] &cStop that!");
 		SCENARIO_TIMEBOMB_CHEST = getString(lang, "scenarios.timebomb.chest", "&6&l%player%'s Timebomb");
+		SCENARIO_ANONYMOUS_PROTOCOLLIB_ERROR = getString(lang, "scenarios.anonymous.protocollib-error", "&c[UhcCore] For Anonymous ProtocolLib needs to be installed!");
+		SCENARIO_DRAGONRUSH_END_DISABLED_ERROR = getString(lang, "scenarios.dragon_rush.end-disabled-error", "&c[UhcCore] For DragonRush the end needs to be enabled first!");
+		SCENARIO_NETHERSTART_NETHER_DISABLED_ERROR = getString(lang, "scenarios.nether_start.nether-disabled-error", "&c[UhcCore] For NetherStart the nether needs to be enabled first!");
+		SCENARIO_SILENTNIGHT_PROTOCOLLIB_ERROR = getString(lang, "scenarios.silent_night.protocollib-error", "&c[UhcCore] For Silent Night ProtocolLib needs to be installed!");
+		SCENARIO_CHILDRENLEFTUNATTENDED_POTION = getString(lang, "scenarios.children_left_unattended.potion-name", "&fPotion of Swiftness");
+		SCENARIO_NINESLOTS_BLOCKED = getString(lang, "scenarios.nine_slots.blocked-item", "&c&lBLOCKED");
 
 		if (lang.addedDefaultValues() || pathChanges) {
 			try {
