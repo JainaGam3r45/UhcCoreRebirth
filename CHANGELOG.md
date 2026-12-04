@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.23.2] - 2026-12-04
+
+### Bug fixes
+
+- Hex colors (`&#rrggbb`) showed up raw in menus, messages and scoreboards
+- The lobby items (kits, scenarios, team menu...) acted like their material:
+right click could equip a chestplate or place a crafting table, and number keys,
+drags and F moved them around. Now they are just buttons
+
+### Configuration
+
+- About a hundred texts that players and admins see were written in the code,
+so they could not be translated or recolored. They are in `lang.yml` now with
+the exact same text and colors, so nothing changes until you edit them. The first
+start adds the new keys and leaves yours alone
+  - NoClean: the action bar texts and the three "protection broken" reasons
+  (`scenarios.no_clean`)
+  - Commands: the replies and usages of `/uhc`, `/craft`, `/deathmatch`, `/heal`,
+  `/iteminfo`, `/revive`, `/seed`, `/start`, `/team`, `/teaminventory`,
+  `/teleport` and `/upload`, and the "only players" lines (`command`)
+  - The host menu: title, buttons and messages (`host`)
+  - The update notice for admins (`update`)
+  - Anonymous, Silent Night, Dragon Rush and Nether Start errors, the Nine Slots
+  filler item and the Children Left Unattended potion (`scenarios`)
+  - The "left while starting" announcement (`players.left-while-starting`) and
+  the team invite error (`team.message.invite-reply-error`)
+- Left in the code on purpose: the `/uhc` debug subcommands, the `/iteminfo`
+data dump, and the names and descriptions of each host menu setting
+
 ## [1.23.1] - 2026-11-29
 
 ### New features
