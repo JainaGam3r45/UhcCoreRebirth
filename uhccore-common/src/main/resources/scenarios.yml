@@ -212,6 +212,8 @@ advent_calendar:
   countdown-seconds: 15
   # Every Nth door is a "sunday" with a bigger gift. 0 for none.
   sunday-every: 7
+  # Minecraft 26.4 only: the sunday doors also give 8 ice balls and a splash potion of Freezing, on top of the sunday list below.
+  winter-loot: true
   rewards:
     # Normal doors give one item of this list each, in order, and it starts over when it ends.
     # Items are written like the ones of a kit (material, amount, name, lore, enchantments...).
@@ -309,6 +311,9 @@ santas_presents:
   # How many items a present gets, picked at random from the lists below.
   normal-items: 6
   golden-items: 10
+  # Minecraft 26.4 only: adds 8 ice balls, a potion and a splash potion of Freezing and 8 Freezing arrows to the golden list below, as
+  # four more entries picked at random like the rest.
+  winter-loot: true
   rewards:
     # Items are written like the ones of a kit (material, amount, name, lore, enchantments...).
     # Enchantment names are different on 1.8 and on 1.13+, so none are used here.

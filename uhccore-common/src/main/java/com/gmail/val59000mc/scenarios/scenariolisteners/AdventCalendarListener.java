@@ -12,6 +12,7 @@ import com.gmail.val59000mc.utils.ScenarioBar;
 import com.gmail.val59000mc.utils.ScenarioFx;
 import com.gmail.val59000mc.utils.TimeUtils;
 import com.gmail.val59000mc.utils.UniversalSound;
+import com.gmail.val59000mc.utils.WinterDrop;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
 import org.bukkit.Location;
@@ -59,6 +60,8 @@ public class AdventCalendarListener extends ScenarioListener {
 	private int countdownSeconds = 15;
 	@Option(key = "sunday-every", min = 0)
 	private int sundayEvery = 7;
+	@Option(key = "winter-loot")
+	private boolean winterLoot = true;
 	@Option(key = "rewards.normal")
 	private List<?> normalRewards = new ArrayList<>();
 	@Option(key = "rewards.sunday")
@@ -100,6 +103,9 @@ public class AdventCalendarListener extends ScenarioListener {
 		sundayGifts = ConfigItems.parseList(sundayRewards, "scenarios.yml advent_calendar.rewards.sunday");
 		finalGifts = ConfigItems.parseList(finalRewards, "scenarios.yml advent_calendar.rewards.final");
 
+		if (winterLoot) {
+			sundayGifts.addAll(WinterDrop.sundayGift());
+		}
 		if (normalGifts.isEmpty() && sundayGifts.isEmpty() && finalGifts.isEmpty()) {
 			LOGGER.warning("The Advent Calendar has no gifts to give, check advent_calendar.rewards in scenarios.yml");
 		}

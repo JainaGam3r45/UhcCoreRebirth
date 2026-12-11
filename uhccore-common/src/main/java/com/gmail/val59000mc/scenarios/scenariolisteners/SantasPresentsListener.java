@@ -12,6 +12,7 @@ import com.gmail.val59000mc.utils.PotionEffects;
 import com.gmail.val59000mc.utils.ScenarioFx;
 import com.gmail.val59000mc.utils.UniversalMaterial;
 import com.gmail.val59000mc.utils.UniversalSound;
+import com.gmail.val59000mc.utils.WinterDrop;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
@@ -119,6 +120,8 @@ public class SantasPresentsListener extends ScenarioListener {
 	private int normalItems = 6;
 	@Option(key = "golden-items", min = 1, max = 27)
 	private int goldenItems = 10;
+	@Option(key = "winter-loot")
+	private boolean winterLoot = true;
 	@Option(key = "rewards.normal")
 	private List<?> normalRewards = new ArrayList<>();
 	@Option(key = "rewards.golden")
@@ -173,6 +176,9 @@ public class SantasPresentsListener extends ScenarioListener {
 
 		normalPool = ConfigItems.parseList(normalRewards, "scenarios.yml santas_presents.rewards.normal");
 		goldenPool = ConfigItems.parseList(goldenRewards, "scenarios.yml santas_presents.rewards.golden");
+		if (winterLoot) {
+			goldenPool.addAll(WinterDrop.lootPool());
+		}
 		if (normalPool.isEmpty() || goldenPool.isEmpty()) {
 			LOGGER.warning("Santa's Presents has an empty loot pool, check santas_presents.rewards in scenarios.yml");
 		}

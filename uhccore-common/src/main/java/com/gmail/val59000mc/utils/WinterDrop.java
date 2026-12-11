@@ -11,7 +11,9 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
@@ -75,6 +77,24 @@ public final class WinterDrop {
 	@Nullable
 	public static ItemStack freezingArrows(int amount) {
 		return potion("TIPPED_ARROW", false, amount);
+	}
+
+	public static List<ItemStack> lootPool() {
+		return present(iceBalls(8), freezingPotion("POTION", false, 1), freezingPotion("SPLASH_POTION", false, 1), freezingArrows(8));
+	}
+
+	public static List<ItemStack> sundayGift() {
+		return present(iceBalls(8), freezingPotion("SPLASH_POTION", false, 1));
+	}
+
+	private static List<ItemStack> present(ItemStack... items) {
+		final List<ItemStack> present = new ArrayList<>();
+		for (ItemStack item : items) {
+			if (item != null) {
+				present.add(item);
+			}
+		}
+		return present;
 	}
 
 	// Reuse the kit parser so potion metadata goes through the right adapter.
