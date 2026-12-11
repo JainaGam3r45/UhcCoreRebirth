@@ -275,8 +275,8 @@ snowball_fight:
   deathmatch-regen-multiplier: 4
   # Tell everybody when somebody dies to a snowball.
   broadcast-kills: true
-  # Minecraft 26.4 makes snowballs push players. Set this to false to cancel that push, so every version plays the same.
-  # Older versions never push, this does nothing there.
+  # A snowball that hurts also pushes the player it hits, and Minecraft 26.4 pushes harder than 26.3 did.
+  # Set this to false to cancel the push, so every version plays the same.
   knockback: true
   particles: true
   sounds: true

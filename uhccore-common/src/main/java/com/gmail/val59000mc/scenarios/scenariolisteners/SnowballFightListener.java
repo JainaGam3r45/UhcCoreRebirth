@@ -44,6 +44,9 @@ public class SnowballFightListener extends ScenarioListener {
 	private static final long KILL_WINDOW_MILLIS = 3000;
 	// The push of a hit is sent right after the damage event, a few ticks of margin are plenty
 	private static final long PUSH_WINDOW_MILLIS = 250;
+	// Cancelling velocity leaves it queued. The server tries again next tick.
+	private static final long PUSH_RETRY_MILLIS = 150;
+	private static final long PUSH_MAX_MILLIS = 1500;
 
 	@Option(key = "start-snowballs", min = 0, max = 64)
 	private int startSnowballs = 8;
@@ -77,7 +80,7 @@ public class SnowballFightListener extends ScenarioListener {
 	// Victim -> whether the hit being resolved is a headshot, set when the damage is changed and read once the event is final
 	private final Map<UUID, Boolean> pendingHeadshot = new HashMap<>();
 	private final Map<UUID, Long> lastSnowballHit = new HashMap<>();
-	private final Map<UUID, Long> pushUntil = new HashMap<>();
+	private final Map<UUID, PushWindow> pushWindows = new HashMap<>();
 
 	@Override
 	protected Map<String, String> defaultMessages() {
@@ -92,7 +95,7 @@ public class SnowballFightListener extends ScenarioListener {
 	public void onEnable() {
 		onCleanup(() -> {
 			ActionBarHud.clearChannel(HUD_CHANNEL);
-			pushUntil.clear();
+			pushWindows.clear();
 		});
 	}
 
@@ -152,21 +155,25 @@ public class SnowballFightListener extends ScenarioListener {
 		event.setDamage(headshot ? damage * headshotMultiplier : damage);
 		pendingHeadshot.put(victim.getUniqueId(), headshot);
 		if (!knockback) {
-			pushUntil.put(victim.getUniqueId(), System.currentTimeMillis() + PUSH_WINDOW_MILLIS);
+			final long now = System.currentTimeMillis();
+			pushWindows.put(victim.getUniqueId(), new PushWindow(now + PUSH_WINDOW_MILLIS, now + PUSH_MAX_MILLIS));
 		}
 	}
 
-	// Snowballs push players from 26.4 on, older versions never did and this simply never fires for them
+	// The damage that Snowball Fight adds is enough for a snowball to push, it did on 26.3 too, and 26.4 pushes harder
 	@EventHandler(ignoreCancelled = true)
 	public void onPush(PlayerVelocityEvent event) {
-		final Long until = pushUntil.get(event.getPlayer().getUniqueId());
-		if (until == null) {
+		final UUID id = event.getPlayer().getUniqueId();
+		final PushWindow window = pushWindows.get(id);
+		if (window == null) {
 			return;
 		}
-		if (System.currentTimeMillis() <= until) {
+		final long now = System.currentTimeMillis();
+		if (now <= window.until) {
 			event.setCancelled(true);
+			window.until = Math.min(now + PUSH_RETRY_MILLIS, window.limit);
 		} else {
-			pushUntil.remove(event.getPlayer().getUniqueId());
+			pushWindows.remove(id);
 		}
 	}
 
@@ -261,6 +268,16 @@ public class SnowballFightListener extends ScenarioListener {
 	private void give(Player player, int amount) {
 		if (amount > 0) {
 			player.getInventory().addItem(UniversalMaterial.SNOWBALL.getStack(amount));
+		}
+	}
+
+	private static final class PushWindow {
+		private long until;
+		private final long limit;
+
+		private PushWindow(long until, long limit) {
+			this.until = until;
+			this.limit = limit;
 		}
 	}
 

@@ -208,8 +208,8 @@ every number lives in its own block of scenarios.yml:
   and the `rewards` lists.
 - **Snowball Fight** (`snowball_fight`): snowballs hurt and slow down, headshots
   hurt more. Start amount, regeneration, damage and headshot multiplier.
-  Minecraft 26.4 makes snowballs push players, `knockback: false` cancels the
-  push so every version plays the same.
+  A snowball that hurts also pushes, and 26.4 pushes harder than 26.3 did.
+  `knockback: false` cancels the push so every version plays the same.
 - **Santa's Presents** (`santas_presents`): a chest lands inside the border
   every few minutes and everybody is told where. Golden ones have better loot,
   a few are a coal trap that never kills (`trap-chance`).
