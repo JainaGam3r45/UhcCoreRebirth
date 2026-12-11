@@ -12,6 +12,7 @@ import com.gmail.val59000mc.utils.PotionEffects;
 import com.gmail.val59000mc.utils.ScenarioFx;
 import com.gmail.val59000mc.utils.UniversalMaterial;
 import com.gmail.val59000mc.utils.UniversalSound;
+import com.gmail.val59000mc.utils.WinterDrop;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
 import org.bukkit.Location;
@@ -27,8 +28,11 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.projectiles.ProjectileSource;
 
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -37,6 +41,7 @@ import java.util.UUID;
  * back much faster.
  */
 public class SnowballFightListener extends ScenarioListener {
+
 
 	private static final String HUD_CHANNEL = "snowball_fight";
 	private static final int TICKS_PER_SECOND = 20;
@@ -71,16 +76,26 @@ public class SnowballFightListener extends ScenarioListener {
 	private boolean broadcastKills = true;
 	@Option
 	private boolean knockback = true;
+	@Option(key = "ice-balls")
+	private boolean iceBalls = true;
+	@Option(key = "ice-ball-every", min = 1, max = 100)
+	private int iceBallEvery = 5;
+	@Option(key = "max-ice-damage", min = 0, max = 20)
+	private double maxIceDamage = 4.0;
+	@Option(key = "ice-ball-freeze-seconds", min = 0, max = 30)
+	private double iceBallFreezeSeconds = 3;
 	@Option
 	private boolean particles = true;
 	@Option
 	private boolean sounds = true;
 
 	private final Map<UUID, Integer> regenProgress = new HashMap<>();
-	// Victim -> whether the hit being resolved is a headshot, set when the damage is changed and read once the event is final
-	private final Map<UUID, Boolean> pendingHeadshot = new HashMap<>();
+	// A damage handler can trigger another hit on the same victim before MONITOR runs.
+	private final Map<EntityDamageByEntityEvent, Boolean> pendingHeadshot = new IdentityHashMap<>();
 	private final Map<UUID, Long> lastSnowballHit = new HashMap<>();
 	private final Map<UUID, PushWindow> pushWindows = new HashMap<>();
+	private final Map<UUID, Integer> regenerated = new HashMap<>();
+	private final Set<UUID> toldAboutIce = new HashSet<>();
 
 	@Override
 	protected Map<String, String> defaultMessages() {
@@ -88,14 +103,22 @@ public class SnowballFightListener extends ScenarioListener {
 		messages.put("start", "&b[%scenario%] &7You have &f%count% &7snowballs and a new one comes every &f%seconds%s&7. Aim for the head!");
 		messages.put("headshot", "&b&lSNOWBALL TO THE FACE!");
 		messages.put("kill", "&b[%scenario%] &f%victim% &7was snowballed by &f%killer%");
+		messages.put("ice-ball", "&b[%scenario%] &7That one is an ice ball. It hits harder and freezes whoever it hits.");
 		return messages;
 	}
 
 	@Override
 	public void onEnable() {
+		iceBalls = iceBalls && WinterDrop.hasIceBall();
+
 		onCleanup(() -> {
 			ActionBarHud.clearChannel(HUD_CHANNEL);
 			pushWindows.clear();
+			pendingHeadshot.clear();
+			lastSnowballHit.clear();
+			regenProgress.clear();
+			regenerated.clear();
+			toldAboutIce.clear();
 		});
 	}
 
@@ -131,7 +154,7 @@ public class SnowballFightListener extends ScenarioListener {
 				final Player player = uhcPlayer.getPlayer();
 				final int room = maxSnowballs - count(player);
 				if (room > 0) {
-					give(player, Math.min(room, Math.max(1, progress / regenSeconds)));
+					giveRegenerated(player, Math.min(room, Math.max(1, progress / regenSeconds)));
 				}
 			} catch (UhcPlayerNotOnlineException ignored) {
 				// Offline players don't regenerate
@@ -152,15 +175,13 @@ public class SnowballFightListener extends ScenarioListener {
 		}
 
 		final boolean headshot = event.getDamager().getLocation().getY() >= victim.getLocation().getY() + headshotHeight;
-		event.setDamage(headshot ? damage * headshotMultiplier : damage);
-		pendingHeadshot.put(victim.getUniqueId(), headshot);
-		if (!knockback) {
-			final long now = System.currentTimeMillis();
-			pushWindows.put(victim.getUniqueId(), new PushWindow(now + PUSH_WINDOW_MILLIS, now + PUSH_MAX_MILLIS));
+		if (isIceBall(event.getDamager())) {
+			event.setDamage(Math.min(maxIceDamage, event.getDamage() * (headshot ? headshotMultiplier : 1)));
+		} else {
+			event.setDamage(headshot ? damage * headshotMultiplier : damage);
 		}
+		pendingHeadshot.put(event, headshot);
 	}
-
-	// The damage that Snowball Fight adds is enough for a snowball to push, it did on 26.3 too, and 26.4 pushes harder
 	@EventHandler(ignoreCancelled = true)
 	public void onPush(PlayerVelocityEvent event) {
 		final UUID id = event.getPlayer().getUniqueId();
@@ -178,24 +199,30 @@ public class SnowballFightListener extends ScenarioListener {
 	}
 
 	// Another plugin can still cancel the hit after the handler above, so the effects wait for the final word.
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	@EventHandler(priority = EventPriority.MONITOR)
 	public void onSnowballHitFinal(EntityDamageByEntityEvent event) {
+		final Boolean headshot = pendingHeadshot.remove(event);
+		if (headshot == null || event.isCancelled()) {
+			return;
+		}
 		final Player shooter = shooterOf(event.getDamager());
-		if (shooter == null || !(event.getEntity() instanceof Player)) {
+		if (shooter == null) {
 			return;
 		}
-
 		final Player victim = (Player) event.getEntity();
-		final Boolean headshot = pendingHeadshot.remove(victim.getUniqueId());
-		if (headshot == null) {
-			return;
+		final boolean ice = isIceBall(event.getDamager());
+		final long now = System.currentTimeMillis();
+		if (!knockback) {
+			pushWindows.put(victim.getUniqueId(), new PushWindow(now + PUSH_WINDOW_MILLIS, now + PUSH_MAX_MILLIS));
 		}
-
-		lastSnowballHit.put(victim.getUniqueId(), System.currentTimeMillis());
+		lastSnowballHit.put(victim.getUniqueId(), now);
 		final Location hitAt = event.getDamager().getLocation();
 
 		if (slownessSeconds > 0) {
 			PotionEffects.apply(victim, PotionEffects.SLOWNESS, (int) (slownessSeconds * TICKS_PER_SECOND), 0);
+		}
+		if (ice && iceBallFreezeSeconds > 0) {
+			WinterDrop.freeze(victim, iceBallFreezeSeconds);
 		}
 
 		if (particles) {
@@ -242,8 +269,12 @@ public class SnowballFightListener extends ScenarioListener {
 		}
 	}
 
+	private boolean isIceBall(Entity entity) {
+		return iceBalls && WinterDrop.isIceBall(entity);
+	}
+
 	private Player shooterOf(Entity damager) {
-		if (!(damager instanceof Snowball)) {
+		if (!(damager instanceof Snowball) && !isIceBall(damager)) {
 			return null;
 		}
 		final ProjectileSource source = ((Projectile) damager).getShooter();
@@ -257,11 +288,34 @@ public class SnowballFightListener extends ScenarioListener {
 	private int count(Player player) {
 		int total = 0;
 		for (ItemStack item : player.getInventory().getContents()) {
-			if (item != null && item.getType() == UniversalMaterial.SNOWBALL.getType()) {
+			if (item != null && (item.getType() == UniversalMaterial.SNOWBALL.getType() || (iceBalls && WinterDrop.isIceBallItem(item)))) {
 				total += item.getAmount();
 			}
 		}
 		return total;
+	}
+	private void giveRegenerated(Player player, int amount) {
+		if (!iceBalls) {
+			give(player, amount);
+			return;
+		}
+
+		int made = regenerated.getOrDefault(player.getUniqueId(), 0);
+		int ice = 0;
+		for (int i = 0; i < amount; i++) {
+			if (++made % iceBallEvery == 0) {
+				ice++;
+			}
+		}
+		regenerated.put(player.getUniqueId(), made);
+
+		give(player, amount - ice);
+		if (ice > 0) {
+			player.getInventory().addItem(WinterDrop.iceBalls(ice));
+			if (toldAboutIce.add(player.getUniqueId())) {
+				player.sendMessage(message("ice-ball"));
+			}
+		}
 	}
 
 	// Whatever doesn't fit in the inventory is simply not given, a full inventory is the player's problem
