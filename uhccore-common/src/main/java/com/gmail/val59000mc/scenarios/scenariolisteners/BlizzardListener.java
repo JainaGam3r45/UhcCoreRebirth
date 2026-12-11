@@ -18,12 +18,14 @@ import com.gmail.val59000mc.utils.ScenarioBar;
 import com.gmail.val59000mc.utils.ScenarioFx;
 import com.gmail.val59000mc.utils.TimeUtils;
 import com.gmail.val59000mc.utils.UniversalSound;
+import com.gmail.val59000mc.utils.WinterDrop;
 import com.gmail.val59000mc.versionadapters.adapters.FreezeAdapter;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
@@ -68,6 +70,8 @@ public class BlizzardListener extends ScenarioListener {
 	private static final int FROST_REFRESH_TICKS = 4;
 	private static final int PARTICLE_REFRESH_TICKS = 5;
 	private static final int WIND_SOUND_EVERY = 4;
+	private static final int FREEZE_TICKS = 60;
+	private static final int FREEZE_REFRESH_BELOW_TICKS = 20;
 	// A cold hit this recent is what killed the player, for the death message
 	private static final long KILL_WINDOW_MILLIS = 1500;
 
@@ -97,6 +101,8 @@ public class BlizzardListener extends ScenarioListener {
 	private int heatRadius = 3;
 	@Option(key = "leather-reduction", min = 0, max = 1)
 	private double leatherReduction = 0.25;
+	@Option(key = "cold-damage")
+	private String coldDamage = "vanilla";
 	@Option
 	private boolean weather = true;
 	@Option(key = "frost-overlay")
@@ -119,6 +125,7 @@ public class BlizzardListener extends ScenarioListener {
 		private boolean maxed;
 		private long nextDamageAt;
 		private boolean frost;
+		private boolean freezing;
 		private int chatStage;
 		private long hurtAtMillis;
 	}
@@ -135,6 +142,7 @@ public class BlizzardListener extends ScenarioListener {
 	private ScenarioBar bar;
 	private FreezeAdapter freeze;
 	private int windTicks;
+	private boolean vanillaCold;
 
 	private boolean weatherSaved;
 	private boolean previousStorm;
@@ -166,6 +174,12 @@ public class BlizzardListener extends ScenarioListener {
 	public void onEnable() {
 		if (isEnabled(Scenario.SKY_HIGH)) {
 			LOGGER.warning("Blizzard and Sky High are both on: the cold and the Sky High damage add up in the open");
+		}
+
+		if ("vanilla".equals(coldDamage)) {
+			vanillaCold = WinterDrop.hasFreezing();
+		} else if (!"plugin".equals(coldDamage)) {
+			LOGGER.warning("blizzard.cold-damage in scenarios.yml must be plugin or vanilla, found: " + coldDamage + ". Using plugin");
 		}
 
 		// A blizzard can't last longer than the time between two of them
@@ -489,6 +503,11 @@ public class BlizzardListener extends ScenarioListener {
 	private void hurtIfFrozen(Player player, Cold state, long elapsed) {
 		if (state.level < FULL_COLD) {
 			state.maxed = false;
+			stopFreezing(player, state);
+			return;
+		}
+		if (vanillaCold) {
+			keepFreezing(player, state);
 			return;
 		}
 		if (!state.maxed) {
@@ -514,6 +533,75 @@ public class BlizzardListener extends ScenarioListener {
 		state.hurtAtMillis = System.currentTimeMillis();
 		// Cold goes through armor like it does in vanilla, so a chestplate of iron doesn't stop it
 		UhcPlayer.damageIrreducible(player, amount);
+	}
+
+	private void keepFreezing(Player player, Cold state) {
+		final PotionEffectType type = WinterDrop.freezingEffect();
+		final PotionEffect current = freezingOn(player);
+		if (current != null) {
+			if (!fromBlizzard(current, state)) {
+				state.freezing = false;
+				return;
+			}
+			if (current.getDuration() > FREEZE_REFRESH_BELOW_TICKS) {
+				return;
+			}
+		}
+		state.freezing = player.addPotionEffect(new PotionEffect(type, FREEZE_TICKS, 0, true, false));
+	}
+
+	private PotionEffect freezingOn(Player player) {
+		final PotionEffectType type = WinterDrop.freezingEffect();
+		if (type != null && player.hasPotionEffect(type)) {
+			for (PotionEffect effect : player.getActivePotionEffects()) {
+				if (effect.getType().equals(type)) {
+					return effect;
+				}
+			}
+		}
+		return null;
+	}
+
+	// Bukkit doesn't track the source. A potion or an ice ball can replace our short, hidden effect.
+	private boolean fromBlizzard(PotionEffect effect, Cold state) {
+		return state.freezing && effect != null && effect.isAmbient() && !effect.hasParticles()
+				&& effect.getAmplifier() == 0 && effect.getDuration() > 0 && effect.getDuration() <= FREEZE_TICKS;
+	}
+
+	private boolean hasOtherFreezing(Player player, Cold state) {
+		final PotionEffect effect = freezingOn(player);
+		return effect != null && !fromBlizzard(effect, state);
+	}
+
+	private void stopFreezing(Player player, Cold state) {
+		if (state.freezing && fromBlizzard(freezingOn(player), state)) {
+			WinterDrop.unfreeze(player);
+		}
+		state.freezing = false;
+	}
+
+	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+	public void onFreezeDamage(EntityDamageEvent event) {
+		if (!vanillaCold || !(event.getEntity() instanceof Player) || !"FREEZE".equals(event.getCause().name())) {
+			return;
+		}
+		final Player player = (Player) event.getEntity();
+		final Cold state = cold.get(player.getUniqueId());
+		if (state == null || !fromBlizzard(freezingOn(player), state)) {
+			return;
+		}
+
+		if (!canKill) {
+			final double room = player.getHealth() - minHealth;
+			if (room <= 0) {
+				event.setCancelled(true);
+				return;
+			}
+			if (event.getFinalDamage() > room) {
+				event.setDamage(room);
+			}
+		}
+		state.hurtAtMillis = System.currentTimeMillis();
 	}
 
 	private void showMeter(Player player, Cold state) {
@@ -623,11 +711,16 @@ public class BlizzardListener extends ScenarioListener {
 		for (Map.Entry<UUID, Cold> entry : cold.entrySet()) {
 			final Cold state = entry.getValue();
 			final Player player = Bukkit.getPlayer(entry.getKey());
-			if (player == null || (state.level <= 0 && !state.frost)) {
+			if (player == null || (state.level <= 0 && !state.frost) || hasOtherFreezing(player, state)) {
 				continue;
 			}
 			// One under the maximum: from there on vanilla itself starts hurting, and the damage is ours to decide
 			final int ceiling = freeze.getMaxFreezeTicks(player) - 1;
+			// Resetting the ticks here would prevent vanilla freeze damage.
+			if (state.freezing && state.level >= FULL_COLD && freeze.getFreezeTicks(player) > ceiling) {
+				state.frost = true;
+				continue;
+			}
 			freeze.setFreezeTicks(player, (int) Math.round(state.level / FULL_COLD * ceiling));
 			state.frost = state.level > 0;
 		}
@@ -645,8 +738,11 @@ public class BlizzardListener extends ScenarioListener {
 		if (bar != null) {
 			bar.hide(player);
 		}
-		if (state != null && state.frost && freeze != null) {
+		if (state != null && state.frost && freeze != null && !hasOtherFreezing(player, state)) {
 			freeze.setFreezeTicks(player, 0);
+		}
+		if (state != null) {
+			stopFreezing(player, state);
 		}
 	}
 

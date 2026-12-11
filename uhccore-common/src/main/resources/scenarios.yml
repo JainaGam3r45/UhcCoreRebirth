@@ -391,6 +391,12 @@ blizzard:
   # The cold stops hurting at min-health unless can-kill is true.
   can-kill: false
   min-health: 2.0
+  # Who does the hurting at 100 cold: plugin (our own damage, with the numbers above) or vanilla (Minecraft 26.4 only, the real Freezing effect).
+  # Vanilla ignores damage and damage-interval: it takes 1.5 every 2 seconds, with no grace period, and armor doesn't reduce it.
+  # min-health and can-kill still apply. Be aware that ONE piece of leather armor makes the player immune to that damage
+  # (leather-reduction only slows the meter down), and so does being on fire. Heat sources lower the cold meter.
+  # Older servers use plugin damage automatically. Set this to plugin for the same rules on every version.
+  cold-damage: vanilla
   # Turn the overworld weather into a storm during the blizzard and put it back after.
   weather: true
   # The frost on the screen from 1.17 on, it follows the cold meter. Older versions only get the meter.

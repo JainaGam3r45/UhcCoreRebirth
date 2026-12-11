@@ -15,6 +15,8 @@ public interface FreezeAdapter extends VersionAdapter {
 	 */
 	int getMaxFreezeTicks(Player player);
 
+	int getFreezeTicks(Player player);
+
 	/**
 	 * Sets the freeze ticks of the player. They fade by themselves (about two per tick) unless they are set again,
 	 * and a value under {@link #getMaxFreezeTicks(Player)} never makes vanilla deal damage.

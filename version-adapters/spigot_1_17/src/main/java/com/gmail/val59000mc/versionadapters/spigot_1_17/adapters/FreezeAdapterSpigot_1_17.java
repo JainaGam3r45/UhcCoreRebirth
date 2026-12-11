@@ -20,6 +20,11 @@ public class FreezeAdapterSpigot_1_17 implements FreezeAdapter {
 	}
 
 	@Override
+	public int getFreezeTicks(Player player) {
+		return player.getFreezeTicks();
+	}
+
+	@Override
 	public void setFreezeTicks(Player player, int ticks) {
 		player.setFreezeTicks(ticks);
 	}
