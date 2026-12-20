@@ -226,6 +226,47 @@ same information), the frost on the screen of Blizzard needs 1.17 or newer and
 the glow of an exposed Scrooge needs 1.9 or newer. Rewards are written like the
 items of a kit.
 
+## What is the Christmas snow and how do I tune or turn it off?
+
+From December 1 to January 6, each player sees snow around them. The particles
+leave the world untouched. In the glass lobby, look through the walls or up
+through the roof. Elsewhere the snow needs open sky and skips the Nether and
+the End. Snow is lighter in games and thins out further during combat.
+
+Everything lives in `plugins/UhcCore/snowfall.yml`, created on first start. Edit
+it and run `/snowfall reload`, no restart needed:
+
+- `window` holds the dates (`MM-DD`, it can cross the new year). `force: true`
+  makes it snow whatever the date, handy to try it out in July.
+- `preset` is `calm`, `default` or `magical` (denser, more sparkles, brighter
+  lights). Pick one by eye first, then touch `density` and the `tuning` block.
+- `welcome`: when a player joins the lobby, a short swirl of snow climbs round
+  them with a chime and a line saying `Merry Christmas, <name>!` (action bar, or
+  chat on 1.8). Once a day per player, never in the middle of a game.
+- `shooting-star`: every 2 to 5 minutes a golden star crosses the sky in front
+  of each player in the lobby (`lobby-only: false` lets it fly in games too).
+- `wind`, `day-night`, `sparkle` and `festive-colors` shape the look.
+
+Players type `/snowfall` to switch it off or on for themselves (saved across
+restarts). Admins (`uhc-core.snowfall.admin`) get `/snowfall reload`, `preset
+<name>`, `density <factor>`, `force <on|off>` and `stats`, and two commands to
+try the shows on a real client without waiting: `/snowfall welcome [player]` and
+`/snowfall star [player]`. They ignore the dates and the opt-out.
+
+The cost is capped three ways: a packet budget per player (`budget`), a ramp that
+thins the snow as more players are served (`scale`, full snow up to 40 players)
+and `max-ms-per-tick`, which lowers the density by itself when the task takes
+longer than that. `/snowfall stats` shows packets per second and the time it
+takes, so you can check it on your own server before an event. If it ever fails
+five ticks in a row it switches itself off with a console warning, and
+`/snowfall reload` brings it back.
+
+On 1.8.8 the snow is simpler: the old particle system can't bend flakes with
+the wind or draw colour well, and the shooting star is a plain firework spark.
+To turn the whole thing off set `enabled: false` in `snowfall.yml`. Players keep
+`/snowfall off` for themselves, and the permission `uhc-core.snowfall` (on for
+everybody by default) can be taken away.
+
 ## Why is my config/kit/craft not working or missing?
 
 The most likely reason is that you have a syntax error in your YAML file,

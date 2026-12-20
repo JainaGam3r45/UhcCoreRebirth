@@ -21,6 +21,8 @@ not to take unnecessary damage! The original gamemode was
 Dragon Rush, Superheroes and more), with an optional voting system
 - Christmas scenarios: Advent Calendar, Snowball Fight, Santa's Presents,
 Blizzard and Scrooge, all tunable in scenarios.yml
+- Christmas snow from December 1 to January 6, with a welcome swirl and
+shooting stars in the lobby. Use `/snowfall off` to hide it or tune it in `snowfall.yml`
 - Scenario menus (active, editor and vote) you can restyle from scenarios.yml
 - GUI menu for team creation, no commands required
 - Configurable start kits and crafting recipes
