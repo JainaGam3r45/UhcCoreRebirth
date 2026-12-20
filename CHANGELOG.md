@@ -1,5 +1,35 @@
 # Changelog
 
+## [1.23.3] - 2026-12-20
+
+### Snow Day
+
+- Snow falls around each player from December 1 to January 6. Watch for a
+welcome swirl and shooting stars in the lobby. The snow thins out during combat
+and leaves the map untouched
+- Use `/snowfall off` or `/snowfall on`. The server remembers your choice.
+Admins can tune the dates, wind, lights and density in `snowfall.yml`, then run
+`/snowfall reload`. Use `/snowfall stats` to check the cost
+
+### Scenarios
+
+- On Minecraft 26.4.x, the following extras turn on automatically when you
+play the matching scenario. Existing settings in `scenarios.yml` take priority
+  - Snowball Fight mixes ice balls into the supply of new snowballs
+  - Blizzard uses vanilla Freezing when the cold meter fills up
+  - Santa's Presents and Advent Calendar add winter loot to golden presents
+  and Sunday doors
+- Set `ice-balls` or either `winter-loot` option to `false` to opt out.
+Set Blizzard's `cold-damage` to `plugin` to keep the original damage rules.
+Older servers use the original rules automatically
+- These extras haven't been tested on stable Paper 26.4.x because no stable
+build was available at release time
+
+### Bug fixes
+
+- Snowball Fight now blocks repeated pushes when `knockback` is off, even
+when the server retries the same push on the next tick
+
 ## [1.23.2] - 2026-12-04
 
 ### Bug fixes
