@@ -209,12 +209,13 @@ every number lives in its own block of scenarios.yml:
 - **Snowball Fight** (`snowball_fight`): snowballs hurt and slow down, headshots
   hurt more. Start amount, regeneration, damage and headshot multiplier.
   A snowball that hurts also pushes, and 26.4 pushes harder than 26.3 did.
-  `knockback: false` cancels the push so every version plays the same.
+  `knockback: false` cancels the push so every version plays the same. Ice balls
+  are an extra for 26.4, see below.
 - **Santa's Presents** (`santas_presents`): a chest lands inside the border
   every few minutes and everybody is told where. Golden ones have better loot,
   a few are a coal trap that never kills (`trap-chance`).
 - **Blizzard** (`blizzard`): storms that freeze whoever stays in the open.
-  A roof, a cave, a fire or leather armor keeps you safe, swimming does not.
+  Shelter and heat lower the cold meter. Leather slows its rise. Swimming does not.
   Only players in the overworld are warned or affected, and `can-kill` is off by
   default.
 - **Scrooge** (`scrooge`): one random player is secretly Scrooge and gets
@@ -225,6 +226,35 @@ The action bar hud is not available on 1.8.8 (the chat and titles carry the
 same information), the frost on the screen of Blizzard needs 1.17 or newer and
 the glow of an exposed Scrooge needs 1.9 or newer. Rewards are written like the
 items of a kit.
+
+### Minecraft 26.4 extras
+
+On Minecraft 26.4.x, these extras turn on automatically when you play the
+matching scenario. Older servers keep the original rules. To opt out, set
+`ice-balls` or either `winter-loot` option to `false`, or set `cold-damage`
+to `plugin`. Your existing settings take precedence.
+
+There was no stable Paper 26.4.x build available to test at release time.
+
+- `snowball_fight.ice-balls`: one of every `ice-ball-every` regenerated
+  snowballs is an ice ball (the start kit is always snowballs). An
+  ice ball hurts for what vanilla gives it, 2 on a normal throw and more if it
+  flies faster, never above `max-ice-damage` (headshots included), and freezes
+  who it hits for `ice-ball-freeze-seconds`. Freezing needs about 7 seconds to
+  start hurting, so a short one only frosts the screen and slows, and a single
+  piece of leather armor makes the target immune to it. Ice balls push like
+  snowballs do, so `knockback: false` covers both.
+- `blizzard.cold-damage: vanilla`: at full cold the real Freezing effect hurts
+  instead of our own damage. It takes 1.5 every 2 seconds, armor doesn't reduce
+  it and there is no grace period, `damage` and `damage-interval` don't apply.
+  `min-health` and `can-kill` still do. One piece of leather armor stops it
+  completely (in `plugin` mode leather only slows the cold down), and so does
+  burning. Campfires and other heat sources lower the cold meter and end
+  the blizzard's Freezing effect. To have the same cold on every version, keep
+  `plugin`.
+- `santas_presents.winter-loot` and `advent_calendar.winter-loot`: add ice balls,
+  a potion and a splash potion of Freezing and Freezing arrows to the golden
+  presents, and ice balls plus a splash potion to the Sunday doors.
 
 ## What is the Christmas snow and how do I tune or turn it off?
 
