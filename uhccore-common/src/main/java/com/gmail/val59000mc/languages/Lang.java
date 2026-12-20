@@ -382,6 +382,44 @@ public class Lang{
 	public static String SCENARIO_CHILDRENLEFTUNATTENDED_POTION;
 	public static String SCENARIO_NINESLOTS_BLOCKED;
 
+	public static String SNOWFALL_ON;
+	public static String SNOWFALL_OFF;
+	public static String SNOWFALL_OUT_OF_SEASON;
+	public static String SNOWFALL_DISABLED;
+	public static String SNOWFALL_NO_PERMISSION;
+	public static String SNOWFALL_ADMIN_NO_PERMISSION;
+	public static String SNOWFALL_USAGE;
+	public static String SNOWFALL_ADMIN_USAGE;
+	public static String SNOWFALL_RELOADED;
+	public static String SNOWFALL_PRESET_SET;
+	public static String SNOWFALL_PRESET_UNKNOWN;
+	public static String SNOWFALL_DENSITY_SET;
+	public static String SNOWFALL_DENSITY_INVALID;
+	public static String SNOWFALL_FORCE_SET;
+	public static String SNOWFALL_STATS_HEADER;
+	public static String SNOWFALL_STATS_WINDOW;
+	public static String SNOWFALL_STATS_PRESET;
+	public static String SNOWFALL_STATS_PLAYERS;
+	public static String SNOWFALL_STATS_PLACES;
+	public static String SNOWFALL_STATS_RATES;
+	public static String SNOWFALL_STATS_COST;
+	public static String SNOWFALL_STATS_WIND;
+	public static String SNOWFALL_STATS_RENDERER;
+	public static String SNOWFALL_STATS_WIND_GUSTING;
+	public static String SNOWFALL_STATS_WIND_CALM;
+	public static String SNOWFALL_WINDOW_RANGE;
+	public static String SNOWFALL_WINDOW_DISABLED;
+	public static String SNOWFALL_WINDOW_FORCED;
+	public static String SNOWFALL_WINDOW_OPEN;
+	public static String SNOWFALL_WINDOW_CLOSED;
+	public static String SNOWFALL_STATE_ON;
+	public static String SNOWFALL_STATE_OFF;
+	public static String SNOWFALL_RELOAD_FAILED;
+	public static String SNOWFALL_PLAYER_REQUIRED;
+	public static String SNOWFALL_PLAYER_NOT_FOUND;
+	public static String SNOWFALL_WELCOME_SENT;
+	public static String SNOWFALL_STAR_SENT;
+
 	public Lang(){
 		loadLangConfig();
 	}
@@ -815,6 +853,45 @@ public class Lang{
 		SCENARIO_SILENTNIGHT_PROTOCOLLIB_ERROR = getString(lang, "scenarios.silent_night.protocollib-error", "&c[UhcCore] For Silent Night ProtocolLib needs to be installed!");
 		SCENARIO_CHILDRENLEFTUNATTENDED_POTION = getString(lang, "scenarios.children_left_unattended.potion-name", "&fPotion of Swiftness");
 		SCENARIO_NINESLOTS_BLOCKED = getString(lang, "scenarios.nine_slots.blocked-item", "&c&lBLOCKED");
+
+		// Snowfall
+		SNOWFALL_ON = getString(lang, "command.snowfall.on", "&bSnowfall is now &aon&b.");
+		SNOWFALL_OFF = getString(lang, "command.snowfall.off", "&bSnowfall is now &coff&b. Type /snowfall to bring it back.");
+		SNOWFALL_OUT_OF_SEASON = getString(lang, "command.snowfall.out-of-season", "&7It only snows from %window%, you will see it then.");
+		SNOWFALL_DISABLED = getString(lang, "command.snowfall.disabled", "&7Snowfall is switched off on this server.");
+		SNOWFALL_NO_PERMISSION = getString(lang, "command.snowfall.no-permission", "&cYou're not allowed to use snowfall.");
+		SNOWFALL_ADMIN_NO_PERMISSION = getString(lang, "command.snowfall.admin-no-permission", "&cYou're not allowed to manage snowfall.");
+		SNOWFALL_USAGE = getString(lang, "command.snowfall.usage", "&7Usage: /%label% [on|off]");
+		SNOWFALL_ADMIN_USAGE = getString(lang, "command.snowfall.admin-usage", "&7Admin: /%label% <reload | preset <calm|default|magical> | density <factor> | force <on|off> | stats | welcome [player] | star [player]>");
+		SNOWFALL_RELOADED = getString(lang, "command.snowfall.reloaded", "&aSnowfall reloaded from snowfall.yml.");
+		SNOWFALL_PRESET_SET = getString(lang, "command.snowfall.preset-set", "&aSnowfall preset is now &f%preset%&a, until the next reload.");
+		SNOWFALL_PRESET_UNKNOWN = getString(lang, "command.snowfall.preset-unknown", "&cUnknown preset, use calm, default or magical.");
+		SNOWFALL_DENSITY_SET = getString(lang, "command.snowfall.density-set", "&aSnowfall density factor is now &f%factor%&a, until the next reload.");
+		SNOWFALL_DENSITY_INVALID = getString(lang, "command.snowfall.density-invalid", "&cUse a number from 0 to 5, like /%label% density 1.5");
+		SNOWFALL_FORCE_SET = getString(lang, "command.snowfall.force-set", "&aSnow outside its dates: &f%state%&a, until the next reload.");
+		SNOWFALL_STATS_HEADER = getString(lang, "command.snowfall.stats.header", "&b&lSnowfall");
+		SNOWFALL_STATS_WINDOW = getString(lang, "command.snowfall.stats.window", "&7Dates: &f%window%");
+		SNOWFALL_STATS_PRESET = getString(lang, "command.snowfall.stats.preset", "&7Preset &f%preset%&7, your factor &f%factor%&7, global multiplier &f%multiplier%&7, player ramp &f%scale%");
+		SNOWFALL_STATS_PLAYERS = getString(lang, "command.snowfall.stats.players", "&7Players: &f%served% &7served, &f%eligible% &7with snow on, &f%online% &7online");
+		SNOWFALL_STATS_PLACES = getString(lang, "command.snowfall.stats.places", "&7Where they are: &f%lobby% &7lobby, &f%playing% &7game, &f%deathmatch% &7deathmatch, &f%other% &7other worlds, &f%nowhere% &7without snow (nether, end...), &f%covered% &7under a roof");
+		SNOWFALL_STATS_RATES = getString(lang, "command.snowfall.stats.rates", "&7Sending &f%packets% &7packets/s and &f%particles% &7particles/s (&f%perPlayer% &7packets/s per player served)");
+		SNOWFALL_STATS_COST = getString(lang, "command.snowfall.stats.cost", "&7Cost: &f%ms% ms &7per tick on average, worst tick of the last second &f%peak% ms&7, limit &f%limit% ms");
+		SNOWFALL_STATS_WIND = getString(lang, "command.snowfall.stats.wind", "&7Wind: &f%wind%");
+		SNOWFALL_STATS_RENDERER = getString(lang, "command.snowfall.stats.renderer", "&7Drawing with: &f%renderer%");
+		SNOWFALL_STATS_WIND_GUSTING = getString(lang, "command.snowfall.stats.wind-gusting", "gusting");
+		SNOWFALL_STATS_WIND_CALM = getString(lang, "command.snowfall.stats.wind-calm", "calm");
+		SNOWFALL_WINDOW_RANGE = getString(lang, "command.snowfall.window.range", "%start% to %end%");
+		SNOWFALL_WINDOW_DISABLED = getString(lang, "command.snowfall.window.disabled", "disabled in snowfall.yml");
+		SNOWFALL_WINDOW_FORCED = getString(lang, "command.snowfall.window.forced", "forced, it snows whatever the date");
+		SNOWFALL_WINDOW_OPEN = getString(lang, "command.snowfall.window.open", "open (%range%)");
+		SNOWFALL_WINDOW_CLOSED = getString(lang, "command.snowfall.window.closed", "closed (%range%)");
+		SNOWFALL_STATE_ON = getString(lang, "command.snowfall.state-on", "on");
+		SNOWFALL_STATE_OFF = getString(lang, "command.snowfall.state-off", "off");
+		SNOWFALL_RELOAD_FAILED = getString(lang, "command.snowfall.reload-failed", "&cSnowfall could not start, the console says why.");
+		SNOWFALL_PLAYER_REQUIRED = getString(lang, "command.snowfall.player-required", "&cName a player: /%label% %action% <player>");
+		SNOWFALL_PLAYER_NOT_FOUND = getString(lang, "command.snowfall.player-not-found", "&c%player% isn't online.");
+		SNOWFALL_WELCOME_SENT = getString(lang, "command.snowfall.welcome-sent", "&aWelcome swirl sent to &f%player%&a.");
+		SNOWFALL_STAR_SENT = getString(lang, "command.snowfall.star-sent", "&aShooting star sent to &f%player%&a.");
 
 		if (lang.addedDefaultValues() || pathChanges) {
 			try {

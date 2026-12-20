@@ -1,0 +1,162 @@
+# Snowfall: particle snow around each player during the Christmas season. The server only sends particle
+# packets to the player who sees them, nothing touches the world.
+#
+# Tuning with a real client: pick a preset first (/snowfall preset calm|default|magical), then play with the density
+# of each place and the numbers in the tuning section. Edit this file and run /snowfall reload, no restart needed.
+#
+# Snow needs open sky. Nobody gets any under a roof, in a cave or below the surface, and the Nether and the End never
+# get snow. The default lobby (the glass box) is the one exception: snow falls around the walls and above the roof.
+# Servers on 1.8 get a simpler snowfall, the old particle system can't bend flakes in the wind or draw coloured lights well.
+
+# Master switch.
+enabled: true
+
+# calm: lighter and quieter. default: the numbers of this file as they are. magical: denser, more sparkles, brighter lights.
+preset: default
+
+# The days it snows, written MM-DD and compared with the server date once a minute. It can cross the new year.
+window:
+  start: "12-01"
+  end: "01-06"
+
+# Snow whatever the date. Handy to test out of season.
+force: false
+
+# Where it snows. auto is the lobby and the UHC world. You can also list world names, with auto in the list if you
+# want both. Nether and End worlds are skipped even when listed.
+worlds: auto
+
+# How much snow each place gets, 1.0 being the full budget below.
+density:
+  lobby: 1.0
+  playing: 0.35
+  deathmatch: 0.15
+  # The worlds you list by name in "worlds".
+  other-worlds: 1.0
+
+# Dealing or taking damage drops the snow to this density for a few seconds, so it never gets in the way of a fight.
+# It fades back in afterwards. Never raises the density, a place already below this keeps its own.
+combat:
+  density: 0.2
+  seconds: 8
+
+# How far from the player the snow is drawn, in blocks. Clients drop particles past 32 blocks anyway.
+radius: 16
+
+budget:
+  # How often every player is updated. They are spread over the ticks, not all on the same one.
+  updates-per-second: 10
+  # Particle packets per update at density 1.0. If the server or the network suffer, lower this one first.
+  packets-per-update: 4
+  # Particles in each packet of the snow curtain (the near flakes are always one per packet).
+  particles-per-packet: 8
+  # Hard ceiling of packets per update, whatever the gusts, the night and the preset add on top.
+  max-packets-per-update: 8
+  # If snowfall averages more than this per tick, a global density multiplier goes down a little at a time,
+  # and comes back up when there is room again. /snowfall stats shows it.
+  max-ms-per-tick: 2.0
+
+# Fewer particles per player when the server is full. Full snow up to full-until players served, going down
+# in a straight line to the minimum factor at minimum-at players.
+scale:
+  full-until: 40
+  minimum-at: 150
+  minimum: 0.4
+
+wind:
+  # Snow gets pushed around by a wind that depends on the time and the place, so players next to each other see the
+  # same thing. false makes the snow fall straight down.
+  enabled: true
+  # Sideways speed a flake is born with, in blocks per tick. The client slows flakes down 5% every tick, so
+  # the push fades out: 0.06 moves a flake about a block, a gust about three.
+  strength: 0.06
+  # Gusts: a front sweeps through, the wind gets stronger, the snow denser, and the flakes lean the same way.
+  gusts: true
+  gust-interval:
+    # Seconds of calm between gusts, picked at random between the two.
+    min: 25
+    max: 70
+  gust-seconds:
+    # How long a gust lasts for one player once the front reaches him.
+    min: 4
+    max: 8
+  # Wind multiplier at the peak of a gust.
+  gust-strength: 3.0
+  # Density multiplier at the peak of a gust.
+  gust-density: 1.5
+  # How fast the front of a gust travels, in blocks per second.
+  gust-front-speed: 10.0
+  # A very low whistle when a gust reaches the player.
+  sound: true
+  sound-volume: 0.1
+
+# Night is denser, with cold blue sparkles and brighter lights, dusk and dawn sparkle gold. Uses the time of the
+# world the player is in. false keeps the daytime look all the time.
+day-night: true
+
+# END_ROD sparkles and the little coloured lights, like invisible Christmas lights hanging around. false turns both off.
+sparkle: true
+
+# Colours of the lights: RED, GREEN, GOLD, WHITE, BLUE, AQUA, ORANGE, YELLOW, PINK, PURPLE, SILVER or a hex like #FF8800.
+festive-colors:
+  - RED
+  - GREEN
+  - GOLD
+
+# The numbers behind how it looks. Change one at a time and judge it with a real client.
+tuning:
+  # Height of the snow layer above the player's eyes, in blocks. Flakes only live 1 to 4 seconds on the client and
+  # fall about 2 blocks, so a taller layer just gets thinner.
+  height: 9.0
+  # Upwards speed of a new flake, in blocks per tick. Gravity settles flakes at about 1.6 blocks per second whatever
+  # you set, a higher value only keeps them up a little longer.
+  flake-lift: 0.02
+  # How much a flake swings from side to side, in blocks per tick, and how long a full swing takes.
+  # Neighbouring flakes swing out of step, so it looks like a drift and not like a wave.
+  flake-sway: 0.03
+  flake-sway-seconds: 2.5
+  # Share of the packets that are single flakes close to the player (the rest is the curtain farther away).
+  near-share: 0.3
+  # Distance of the near flakes. In a game they stay away from the screen centre so they don't hide an enemy.
+  near-min: 1.5
+  near-max: 8.0
+  near-min-in-game: 5.0
+  # Distance of the snow curtain and how far one packet's flakes scatter.
+  curtain-min: 6.0
+  curtain-max: 16.0
+  curtain-spread: 2.0
+  # Rates per second and player at density 1.0.
+  sparkles-per-second: 0.6
+  lights-per-second: 1.0
+  # Size of a coloured light (a vanilla redstone dust is 1.0). The magical preset makes them bigger.
+  light-size: 0.7
+  # Low streaks of snow on the ground during a gust.
+  streaks-per-second: 6.0
+  # Density multiplier at night, and how many more sparkles there are.
+  night-density: 1.25
+  night-sparkles: 3.0
+
+# A short swirl of snow round a player who joins the lobby, with a little chime and a greeting. It plays at most once
+# a day for each player, and only when the snow is on for them and the date is inside the window. It is never played
+# in the middle of a game. Admins can try it on anyone with /snowfall welcome [player].
+welcome:
+  enabled: true
+  once-per-day: true
+  sound: true
+  # %player% is the name of whoever joined. On 1.8 the line goes to the chat, from 1.9 on to the action bar. Empty for none.
+  message: "&fMerry Christmas, &c%player%&f!"
+
+# Now and then a golden star crosses the sky in front of a player, with a high chime. By default it only appears in
+# the lobby. Try it with /snowfall star [player].
+shooting-star:
+  enabled: true
+  # false lets it fly wherever snow falls, games included.
+  lobby-only: true
+  sound: true
+  interval:
+    # Seconds between stars for each player, picked at random between the two.
+    min: 120
+    max: 300
+
+# Whether a player who never typed /snowfall sees the snow. Players that did keep their choice.
+default-for-new-players: true

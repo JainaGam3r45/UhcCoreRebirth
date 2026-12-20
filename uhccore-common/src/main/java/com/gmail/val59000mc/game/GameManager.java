@@ -23,6 +23,8 @@ import com.gmail.val59000mc.scenarios.ScenarioManager;
 import com.gmail.val59000mc.scenarios.scenariolisteners.TimebombListener;
 import com.gmail.val59000mc.scoreboard.ScoreboardLayout;
 import com.gmail.val59000mc.scoreboard.ScoreboardManager;
+import com.gmail.val59000mc.snowfall.SnowfallCommand;
+import com.gmail.val59000mc.snowfall.SnowfallManager;
 import com.gmail.val59000mc.tasks.BorderWarningTask;
 import com.gmail.val59000mc.tasks.ElapsedTimeTask;
 import com.gmail.val59000mc.tasks.EnablePVPTask;
@@ -69,6 +71,7 @@ public class GameManager{
 	private final ScenarioManager scenarioManager;
 	private final MainConfig config;
 	private final MapLoader mapLoader;
+	private SnowfallManager snowfall;
 
 	// Handlers
 	private final CustomEventHandler customEventHandler;
@@ -135,6 +138,16 @@ public class GameManager{
 
 	public MapLoader getMapLoader(){
 		return mapLoader;
+	}
+
+	public SnowfallManager getSnowfall() {
+		return snowfall;
+	}
+
+	public void stopSnowfall() {
+		if (snowfall != null) {
+			snowfall.stop();
+		}
 	}
 
 	public synchronized GameState getGameState(){
@@ -253,6 +266,7 @@ public class GameManager{
 
 		registerListeners();
 		registerCommands();
+		startSnowfall();
 
 		if(config.get(MainConfig.ENABLE_BUNGEE_SUPPORT)) {
 			UhcCore.getPlugin().getServer().getMessenger().registerOutgoingPluginChannel(UhcCore.getPlugin(), "BungeeCord");
@@ -485,6 +499,16 @@ public class GameManager{
 		registerCommand("team", new TeamCommandExecutor(this));
 		registerCommand("heal", new HealCommandExecutor(playerManager));
 		registerCommand("tl", new TeamCoordsCommandExecutor(this));
+	}
+
+	private void startSnowfall() {
+		try {
+			snowfall = new SnowfallManager(this);
+			snowfall.start();
+			registerCommand("snowfall", new SnowfallCommand(snowfall));
+		} catch (RuntimeException | LinkageError ex) {
+			LOGGER.log(Level.WARNING, "Snowfall failed to start, the game goes on without it", ex);
+		}
 	}
 
 	private void registerCommand(String commandName, CommandExecutor executor){

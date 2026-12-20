@@ -85,6 +85,9 @@ public class UhcCore extends JavaPlugin{
 
 	@Override
 	public void onDisable() {
+		if (gameManager != null) {
+			gameManager.stopSnowfall();
+		}
 		TimebombListener.cleanAll();
 		DeathSnapshot.clear();
 	}

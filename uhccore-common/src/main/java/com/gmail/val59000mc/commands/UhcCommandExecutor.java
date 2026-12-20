@@ -53,6 +53,9 @@ public class UhcCommandExecutor implements CommandExecutor{
 			Bukkit.getServer().resetRecipes();
 			gameManager.loadConfig();
 			UhcItems.refreshLobbyItems();
+			if (gameManager.getSnowfall() != null) {
+				gameManager.getSnowfall().reload();
+			}
 			sender.sendMessage(Lang.COMMAND_UHC_RELOADED);
 			return true;
 		}
